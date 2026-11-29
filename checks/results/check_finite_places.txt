@@ -1,49 +1,62 @@
-Rational directions: local construction at every prime and global assembly
-  [configuration 1] n = 3, 11 primes, rho = 3, T = 35.22, E = 6.26, n T / (rho J) = 1.130, n / rho^2 = 0.333
-  [configuration 2] n = 4, 13 primes, rho = 6, T = 67.17, E = 17.58, n T / (rho J) = 0.839, n / rho^2 = 0.111
-  [configuration 3] n = 5, 26 primes, rho = 10, T = 167.85, E = 29.63, n T / (rho J) = 0.660, n / rho^2 = 0.050
-  [configuration 4] n = 6, 29 primes, rho = 15, T = 194.32, E = 24.41, n T / (rho J) = 0.495, n / rho^2 = 0.027
-  [configuration 5] n = 7, 41 primes, rho = 21, T = 333.84, E = 37.51, n T / (rho J) = 0.449, n / rho^2 = 0.016
-  [configuration 6] n = 8, 39 primes, rho = 28, T = 382.02, E = 94.30, n T / (rho J) = 0.371, n / rho^2 = 0.010
-  [configuration 7] n = 9, 57 primes, rho = 36, T = 570.83, E = 89.97, n T / (rho J) = 0.336, n / rho^2 = 0.007
-  [configuration 8] n = 4, 26 primes, rho = 6, T = 137.26, E = 14.81, n T / (rho J) = 0.868, n / rho^2 = 0.111
-  [configuration 9] n = 6, 44 primes, rho = 15, T = 273.88, E = 59.55, n T / (rho J) = 0.568, n / rho^2 = 0.027
-  [configuration 10] n = 8, 61 primes, rho = 28, T = 528.70, E = 69.61, n T / (rho J) = 0.408, n / rho^2 = 0.010
-  [configuration 11] n = 5, 16 primes, rho = 10, T = 107.31, E = 15.19, n T / (rho J) = 0.611, n / rho^2 = 0.050
-  [configuration 12] n = 10, 69 primes, rho = 45, T = 770.25, E = 209.92, n T / (rho J) = 0.301, n / rho^2 = 0.005
+Rational unit vectors: local construction at every prime and global assembly
+  [unit vectors 1] n = 3, 11 primes, rho = 3, T = 35.22, E = 6.26, n T / (rho J) = 1.130, n / rho^2 = 0.333
+  [unit vectors 2] n = 4, 15 primes, rho = 6, T = 73.41, E = 3.56, n T / (rho J) = 0.889, n / rho^2 = 0.111
+  [unit vectors 3] n = 5, 23 primes, rho = 10, T = 143.13, E = 13.65, n T / (rho J) = 0.642, n / rho^2 = 0.050
+  [unit vectors 4] n = 6, 24 primes, rho = 15, T = 188.89, E = 61.68, n T / (rho J) = 0.483, n / rho^2 = 0.027
+  [unit vectors 5] n = 7, 39 primes, rho = 21, T = 324.97, E = 35.71, n T / (rho J) = 0.462, n / rho^2 = 0.016
+  [unit vectors 6] n = 8, 51 primes, rho = 28, T = 504.02, E = 137.60, n T / (rho J) = 0.411, n / rho^2 = 0.010
+  [unit vectors 7] n = 9, 54 primes, rho = 35, T = 513.34, E = 70.25, n T / (rho J) = 0.331, n / rho^2 = 0.007
+  [unit vectors 8] n = 4, 30 primes, rho = 6, T = 131.80, E = 14.06, n T / (rho J) = 0.843, n / rho^2 = 0.111
+  [unit vectors 9] n = 6, 33 primes, rho = 15, T = 228.52, E = 17.76, n T / (rho J) = 0.534, n / rho^2 = 0.027
+  [unit vectors 10] n = 8, 78 primes, rho = 28, T = 652.22, E = 46.40, n T / (rho J) = 0.413, n / rho^2 = 0.010
+  [unit vectors 11] n = 5, 14 primes, rho = 9, T = 100.28, E = 15.35, n T / (rho J) = 0.699, n / rho^2 = 0.062
+  [unit vectors 12] n = 10, 56 primes, rho = 40, T = 648.66, E = 89.83, n T / (rho J) = 0.319, n / rho^2 = 0.006
+Rational slopes (directions of integer points): finite places of Q only
+  [rational slopes 1] n = 3, 8 primes, rho = 3, T = 16.48, E = 1.79, n T / (rho J) = 1.201, n / rho^2 = 0.333
+  [rational slopes 2] n = 4, 11 primes, rho = 6, T = 44.13, E = 1.10, n T / (rho J) = 0.974, n / rho^2 = 0.111
+  [rational slopes 3] n = 5, 16 primes, rho = 10, T = 76.60, E = 12.05, n T / (rho J) = 0.692, n / rho^2 = 0.050
+  [rational slopes 4] n = 6, 17 primes, rho = 15, T = 104.02, E = 18.45, n T / (rho J) = 0.577, n / rho^2 = 0.027
+  [rational slopes 5] n = 7, 28 primes, rho = 21, T = 173.86, E = 7.98, n T / (rho J) = 0.445, n / rho^2 = 0.016
+  [rational slopes 6] n = 8, 26 primes, rho = 24, T = 195.19, E = 20.29, n T / (rho J) = 0.443, n / rho^2 = 0.014
+  [rational slopes 7] n = 9, 26 primes, rho = 26, T = 243.95, E = 32.35, n T / (rho J) = 0.493, n / rho^2 = 0.013
+  [rational slopes 8] n = 4, 20 primes, rho = 6, T = 70.57, E = 2.94, n T / (rho J) = 0.900, n / rho^2 = 0.111
+  [rational slopes 9] n = 6, 25 primes, rho = 15, T = 138.20, E = 1.79, n T / (rho J) = 0.624, n / rho^2 = 0.027
+  [rational slopes 10] n = 8, 30 primes, rho = 25, T = 225.14, E = 13.25, n T / (rho J) = 0.439, n / rho^2 = 0.013
+  [rational slopes 11] n = 5, 12 primes, rho = 10, T = 56.43, E = 4.38, n T / (rho J) = 0.756, n / rho^2 = 0.050
+  [rational slopes 12] n = 10, 47 primes, rho = 41, T = 450.19, E = 36.45, n T / (rho J) = 0.367, n / rho^2 = 0.006
+Places examined: 719, of which 85 have an odd d_i (half-integer valuations)
 Summary of the individual tests (number of instances, failures):
-  [PASS] unit vectors in the band sqrt(3)/2 <= c_ij < 1  (12 instances, 0 failures)
-  [PASS] exponents m_i are nonnegative  (444 instances, 0 failures)
-  [PASS] d_i = 2 m_i  (444 instances, 0 failures)
-  [PASS] Lemma 5.1(c)  (10898 instances, 0 failures)
-  [PASS] Lemma 5.1(a)  (84322 instances, 0 failures)
-  [PASS] Lemma 5.1(b)  (73424 instances, 0 failures)
-  [PASS] Q = R - C  (444 instances, 0 failures)
-  [PASS] Lemma 5.2(i)  (21646 instances, 0 failures)
-  [PASS] Lemma 5.2(ii)  (21646 instances, 0 failures)
-  [PASS] W = V - (d_i + d_j)/2  (444 instances, 0 failures)
-  [PASS] W = C - K, C = W_+, K = (-W)_+  (444 instances, 0 failures)
-  [PASS] K is a pseudometric  (444 instances, 0 failures)
-  [PASS] gap  Q_ij <= ord(Delta_ij) - ord(c_ij)  (444 instances, 0 failures)
-  [PASS] Q is positive semidefinite  (444 instances, 0 failures)
-  [PASS] W + Q/2 >= 0 on zero-sum vectors  (444 instances, 0 failures)
-  [PASS] trace  tr Q <= E/2 + (5/2) m(W)  (444 instances, 0 failures)
-  [PASS] spreading  n m_-(W) <= sum K  (444 instances, 0 failures)
-  [PASS] joint  sum K + 3 sum W <= 6 (E + Z), with a witness for Z  (444 instances, 0 failures)
-  [PASS] joint  n m_-(W) + 3 sum W <= 6 (E + Z), with a witness for Z  (444 instances, 0 failures)
-  [PASS] W = 0 implies Q = 0  (109 instances, 0 failures)
-  [PASS] root level is d_i + 1  (954 instances, 0 failures)
-  [PASS] Lemma 5.2(iv)  (360 instances, 0 failures)
-  [PASS] signs are constant on classes and opposite on the two classes  (461 instances, 0 failures)
-  [PASS] Lemma 5.2(iii)  (1436 instances, 0 failures)
-  [PASS] primes outside the support give W = 0  (12 instances, 0 failures)
-  [PASS] product formula  sum_p log p W_p = log c  (12 instances, 0 failures)
-  [PASS] gap  Q_ij <= -log cot|theta_i - theta_j| <= -g  (12 instances, 0 failures)
-  [PASS] sum_p log p Q_p is positive semidefinite  (12 instances, 0 failures)
-  [PASS] dimension of the span of the W_p is at most rho  (12 instances, 0 failures)
-  [PASS] matching budget  sum mu m(W_p) <= (2 rho / n) J  (12 instances, 0 failures)
-  [PASS] joint budget  J <= 7 C_2 rho T  (C_2 = 6)  (12 instances, 0 failures)
-  [PASS] quadratic budget  sum mu Z(W_p) <= 3 rho T, with witnesses for Z  (12 instances, 0 failures)
-  [PASS] summed trace  T <= E/2 + (5/2) sum mu m(W_p)  (12 instances, 0 failures)
-  [PASS] conclusion  n <= 420 rho^2  (12 instances, 0 failures)
+  [PASS] directions in the band sqrt(3)/2 <= c_ij < 1  (24 instances, 0 failures)
+  [PASS] unit vectors: exponents m_i are nonnegative and d_i = 2 m_i  (440 instances, 0 failures)
+  [PASS] Lemma 5.1(c)  (17212 instances, 0 failures)
+  [PASS] Lemma 5.1(a)  (132328 instances, 0 failures)
+  [PASS] Lemma 5.1(b)  (115116 instances, 0 failures)
+  [PASS] Q = R - C  (719 instances, 0 failures)
+  [PASS] Lemma 5.2(i)  (34404 instances, 0 failures)
+  [PASS] Lemma 5.2(ii)  (34404 instances, 0 failures)
+  [PASS] unit vectors: W_ij = ord(c_ij) and the gap bound is ord(Delta_ij) - ord(c_ij)  (440 instances, 0 failures)
+  [PASS] W = C - K, C = W_+, K = (-W)_+  (719 instances, 0 failures)
+  [PASS] K is a pseudometric  (719 instances, 0 failures)
+  [PASS] gap  Q_ij <= D_ij - V_ij  (719 instances, 0 failures)
+  [PASS] Q is positive semidefinite  (719 instances, 0 failures)
+  [PASS] W + Q/2 >= 0 on zero-sum vectors  (719 instances, 0 failures)
+  [PASS] trace  tr Q <= E/2 + (5/2) m(W)  (719 instances, 0 failures)
+  [PASS] spreading  n m_-(W) <= sum K  (719 instances, 0 failures)
+  [PASS] joint  sum K + 3 sum W <= 6 (E + Z), with a witness for Z  (719 instances, 0 failures)
+  [PASS] joint  n m_-(W) + 3 sum W <= 6 (E + Z), with a witness for Z  (719 instances, 0 failures)
+  [PASS] W = 0 implies Q = 0  (161 instances, 0 failures)
+  [PASS] root level is d_i + 1  (1492 instances, 0 failures)
+  [PASS] Lemma 5.2(iv)  (581 instances, 0 failures)
+  [PASS] signs are constant on classes and opposite on the two classes  (784 instances, 0 failures)
+  [PASS] Lemma 5.2(iii)  (2178 instances, 0 failures)
+  [PASS] primes outside the support give W = 0  (25 instances, 0 failures)
+  [PASS] product formula  sum_p log p W_p = log c  (24 instances, 0 failures)
+  [PASS] gap  Q_ij <= -log cot|theta_i - theta_j| <= -g  (24 instances, 0 failures)
+  [PASS] sum_p log p Q_p is positive semidefinite  (24 instances, 0 failures)
+  [PASS] dimension of the span of the W_p is at most rho  (24 instances, 0 failures)
+  [PASS] matching budget  sum mu m(W_p) <= (2 rho / n) J  (24 instances, 0 failures)
+  [PASS] joint budget  J <= 7 C_2 rho T  (C_2 = 6)  (24 instances, 0 failures)
+  [PASS] quadratic budget  sum mu Z(W_p) <= 3 rho T, with witnesses for Z  (24 instances, 0 failures)
+  [PASS] summed trace  T <= E/2 + (5/2) sum mu m(W_p)  (24 instances, 0 failures)
+  [PASS] conclusion  n <= 420 rho^2  (24 instances, 0 failures)
 ALL CHECKS PASSED

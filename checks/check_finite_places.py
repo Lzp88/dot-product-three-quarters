@@ -1,10 +1,15 @@
-"""Checks for Sections 4 and 5 on rational directions, in exact arithmetic.
+"""Checks for Sections 4 and 5 where only finite places are needed, in exact arithmetic.
 
-For unit vectors with rational coordinates the number field is Q, so there
-are only finite places, and the whole proof of the angular rank theorem can
-be followed on examples (Remark 4.4).  For every prime p this script builds
-the classes modulo p^k, the fixed tree, the mixed orbits and the signed
-forest of Section 5, and tests
+Two families of directions are used (Remark 4.4):
+
+  rational unit vectors      the number field is Q;
+  rational slopes            directions of integer points; the unit vectors lie
+                             in a totally real field, every embedding maps them
+                             to +-themselves, and the construction can be run
+                             over Q with half-integer valuations of the cosines.
+
+For every prime p the script builds the classes modulo p^k, the fixed tree,
+the mixed orbits and the signed forest of Section 5, and tests
 
   Lemma 5.1    the three congruence facts (a), (b), (c);
   Lemma 5.2    V = B + C,  R + B <= D,  C_ij > 0 => K_ij = 0,  and the
@@ -34,6 +39,7 @@ from sympy import factorint
 rng = random.Random(20261128)
 FAILURES = []
 STATS = {}
+COUNTS = {"places": 0, "places with an odd d_i": 0}
 
 
 def flag(name, ok):
@@ -111,16 +117,26 @@ def iota(cls, q, p):
     return canonical(-cls[1], cls[0], q, p)
 
 
-def local_place(u, c, delta, p):
-    """The construction of Section 5 at the prime p.  Returns W, Q, K and checks."""
-    n = len(u)
-    m = [-min(ordp(u[i][0], p), ordp(u[i][1], p)) for i in range(n)]
-    flag("exponents m_i are nonnegative", all(mi >= 0 for mi in m))
-    v = [(u[i][0] * Fraction(p) ** m[i], u[i][1] * Fraction(p) ** m[i]) for i in range(n)]
+def local_place(vecs, p, unit):
+    """The construction of Section 5 at the prime p.
+
+    `vecs` are nonzero vectors with rational coordinates spanning the
+    directions.  They are scaled to primitive vectors v_i, and
+    W_ij = V_ij - (d_i + d_j)/2 is the valuation of the cosine (a half-integer
+    when d_i + d_j is odd).  If `unit` is true the vectors are unit vectors and
+    the statements specific to that case are tested as well.
+    """
+    n = len(vecs)
+    m = [-min(ordp(vecs[i][0], p), ordp(vecs[i][1], p)) for i in range(n)]
+    v = [(vecs[i][0] * Fraction(p) ** m[i], vecs[i][1] * Fraction(p) ** m[i]) for i in range(n)]
     dot = lambda a, b: a[0] * b[0] + a[1] * b[1]
     det = lambda a, b: a[0] * b[1] - a[1] * b[0]
     d = [ordp(dot(v[i], v[i]), p) for i in range(n)]
-    flag("d_i = 2 m_i", all(d[i] == 2 * m[i] for i in range(n)))
+    COUNTS["places"] += 1
+    COUNTS["places with an odd d_i"] += any(x % 2 for x in d)
+    if unit:
+        flag("unit vectors: exponents m_i are nonnegative and d_i = 2 m_i",
+             all(m[i] >= 0 and d[i] == 2 * m[i] for i in range(n)))
     V = [[ordp(dot(v[i], v[j]), p) for j in range(n)] for i in range(n)]
     D = [[ordp(det(v[i], v[j]), p) if i != j else math.inf for j in range(n)] for i in range(n)]
     H = 1 + max([d[i] for i in range(n)] +
@@ -160,7 +176,6 @@ def local_place(u, c, delta, p):
             if len(members) == 2:
                 nodes.append((k, members))
     eps = [1] * n
-    in_node = [False] * n
     for k, members in nodes:
         some = next(iter(members.values()))[0]
         is_root = cls[some][k - 1] == io[some][k - 1]
@@ -170,7 +185,6 @@ def local_place(u, c, delta, p):
             for i in everyone:
                 flag("root level is d_i + 1", k == d[i] + 1)
                 eps[i] = 1 if cls[i][k] == positive else -1
-                in_node[i] = True
             flag("Lemma 5.2(iv)", len({(d[i], cls[i][d[i]]) for i in everyone}) == 1)
     M = [[0] * n for _ in range(n)]
     C = [[0] * n for _ in range(n)]
@@ -202,19 +216,20 @@ def local_place(u, c, delta, p):
                      and K[i][j] == 0)
 
     # Theorem 4.1
-    W = [[Fraction(ordp(c[i][j], p)) if i != j else Fraction(0) for j in range(n)]
+    W = [[V[i][j] - Fraction(d[i] + d[j], 2) if i != j else Fraction(0) for j in range(n)]
          for i in range(n)]
-    flag("W = V - (d_i + d_j)/2",
-         all(W[i][j] == V[i][j] - Fraction(d[i] + d[j], 2)
-             for i in range(n) for j in range(n) if i != j))
+    if unit:
+        flag("unit vectors: W_ij = ord(c_ij) and the gap bound is ord(Delta_ij) - ord(c_ij)",
+             all(W[i][j] == ordp(dot(vecs[i], vecs[j]), p) and
+                 D[i][j] - V[i][j] == ordp(det(vecs[i], vecs[j]), p) - ordp(dot(vecs[i], vecs[j]), p)
+                 for i in range(n) for j in range(n) if i != j))
     flag("W = C - K, C = W_+, K = (-W)_+",
          all(W[i][j] == C[i][j] - K[i][j] and C[i][j] == max(W[i][j], 0)
              and K[i][j] == max(-W[i][j], 0) for i in range(n) for j in range(n)))
     flag("K is a pseudometric",
          all(K[i][j] <= K[i][k] + K[k][j] for i in range(n) for j in range(n) for k in range(n)))
-    flag("gap  Q_ij <= ord(Delta_ij) - ord(c_ij)",
-         all(Q[i][j] <= ordp(delta[i][j], p) - ordp(c[i][j], p)
-             for i in range(n) for j in range(n) if i != j))
+    flag("gap  Q_ij <= D_ij - V_ij",
+         all(Q[i][j] <= D[i][j] - V[i][j] for i in range(n) for j in range(n) if i != j))
     Qf = np.array(Q, dtype=float)
     Wf = np.array([[float(x) for x in row] for row in W])
     flag("Q is positive semidefinite", np.linalg.eigvalsh(Qf).min() >= -1e-9)
@@ -262,62 +277,78 @@ def local_place(u, c, delta, p):
     return W, Q, mW, mminus, zlow
 
 
-def rational_configuration(n, bmax):
-    """n distinct rational unit vectors with angles in (0, pi/6]."""
-    limit = math.tan(math.pi / 12)
+def configuration(kind, n, bmax):
+    """n distinct directions with angles in an interval of width at most pi/6."""
     slopes = set()
+    if kind == "unit":
+        # u = ((1 - s^2)/(1 + s^2), 2s/(1 + s^2)) has angle 2 arctan s <= pi/6
+        while len(slopes) < n:
+            b = rng.randint(4, bmax)
+            a = rng.randint(1, max(1, int(0.26 * b)))
+            if Fraction(a, b) <= Fraction(26, 100):
+                slopes.add(Fraction(a, b))
+        vecs = []
+        for s in sorted(slopes):
+            a, b = s.numerator, s.denominator
+            vecs.append((Fraction(b * b - a * a, a * a + b * b), Fraction(2 * a * b, a * a + b * b)))
+        return vecs
+    # primitive integer vectors (b, a) with slope a/b <= 0.57 < tan(pi/6)
     while len(slopes) < n:
-        b = rng.randint(4, bmax)
-        a = rng.randint(1, max(1, int(limit * b)))
-        if Fraction(a, b) <= Fraction(26, 100):
+        b = rng.randint(2, bmax)
+        a = rng.randint(1, max(1, int(0.57 * b)))
+        if Fraction(a, b) <= Fraction(57, 100):
             slopes.add(Fraction(a, b))
-    u = []
-    for s in sorted(slopes):
-        a, b = s.numerator, s.denominator
-        u.append((Fraction(b * b - a * a, a * a + b * b), Fraction(2 * a * b, a * a + b * b)))
-    return u
+    return [(Fraction(s.denominator), Fraction(s.numerator)) for s in sorted(slopes)]
 
 
-def run_configuration(n, bmax, label):
-    u = rational_configuration(n, bmax)
-    c = [[u[i][0] * u[j][0] + u[i][1] * u[j][1] for j in range(n)] for i in range(n)]
-    delta = [[u[i][0] * u[j][1] - u[i][1] * u[j][0] for j in range(n)] for i in range(n)]
-    flag("unit vectors in the band sqrt(3)/2 <= c_ij < 1",
-         all(u[i][0] ** 2 + u[i][1] ** 2 == 1 for i in range(n)) and
-         all(4 * c[i][j] ** 2 >= 3 and c[i][j] < 1 for i in range(n) for j in range(n) if i != j))
+def run_configuration(kind, n, bmax, label):
+    vecs = configuration(kind, n, bmax)
+    unit = kind == "unit"
+    g = [[vecs[i][0] * vecs[j][0] + vecs[i][1] * vecs[j][1] for j in range(n)] for i in range(n)]
+    dt = [[vecs[i][0] * vecs[j][1] - vecs[i][1] * vecs[j][0] for j in range(n)] for i in range(n)]
+    # squared cosines and squared cotangents are rational in both cases
+    cos2 = [[g[i][j] ** 2 / (g[i][i] * g[j][j]) for j in range(n)] for i in range(n)]
+    cot2 = [[g[i][j] ** 2 / dt[i][j] ** 2 if i != j else None for j in range(n)] for i in range(n)]
+    flag("directions in the band sqrt(3)/2 <= c_ij < 1",
+         all(g[i][j] > 0 and 4 * cos2[i][j] >= 3 and cos2[i][j] < 1
+             for i in range(n) for j in range(n) if i != j)
+         and (not unit or all(g[i][i] == 1 for i in range(n))))
     primes = set()
     for i in range(n):
-        for x in u[i]:
+        for x in vecs[i]:
             if x != 0:
-                primes |= set(factorint(x.numerator)) | set(factorint(x.denominator))
-        for j in range(i + 1, n):
-            for x in (c[i][j], delta[i][j]):
                 primes |= set(factorint(abs(x.numerator))) | set(factorint(x.denominator))
+        for j in range(i, n):
+            for x in (g[i][j], dt[i][j]):
+                if x != 0:
+                    primes |= set(factorint(abs(x.numerator))) | set(factorint(x.denominator))
     primes.discard(1)
     primes = sorted(primes)
     outside = [q for q in (3, 7, 11, 13, 10007) if q not in primes][:2]
-    local = {p: local_place(u, c, delta, p) for p in primes + outside}
+    local = {p: local_place(vecs, p, unit) for p in primes + outside}
     for q in outside:
         flag("primes outside the support give W = 0",
              all(x == 0 for row in local[q][0] for x in row))
 
-    # Section 4.3: sum over the places with weights log p
+    # Section 4.3: sum over the primes with weights log p
     logp = {p: math.log(p) for p in primes}
     Wsum = sum(logp[p] * np.array([[float(x) for x in row] for row in local[p][0]])
                for p in primes)
     Qsum = sum(logp[p] * np.array(local[p][1], dtype=float) for p in primes)
-    logc = np.array([[math.log(c[i][j]) if i != j else 0.0 for j in range(n)] for i in range(n)])
+    logc = np.array([[0.5 * math.log(cos2[i][j]) if i != j else 0.0 for j in range(n)]
+                     for i in range(n)])
     flag("product formula  sum_p log p W_p = log c", np.abs(Wsum - logc).max() < 1e-9)
-    cot = np.array([[math.log(float(c[i][j] / abs(delta[i][j]))) if i != j else 0.0
-                     for j in range(n)] for i in range(n)])
+    cot = np.array([[0.5 * math.log(float(cot2[i][j])) if i != j else 0.0 for j in range(n)]
+                    for i in range(n)])
     off = ~np.eye(n, dtype=bool)
-    g = 0.5 * math.log(3)
+    gap = 0.5 * math.log(3)
     flag("gap  Q_ij <= -log cot|theta_i - theta_j| <= -g",
-         (Qsum[off] <= -cot[off] + 1e-9).all() and (-cot[off] <= -g + 1e-12).all())
+         (Qsum[off] <= -cot[off] + 1e-9).all() and (-cot[off] <= -gap + 1e-12).all())
     flag("sum_p log p Q_p is positive semidefinite", np.linalg.eigvalsh(Qsum).min() >= -1e-9)
     pairs = [(i, j) for i in range(n) for j in range(i + 1, n)]
-    rho = rank([[ordp(c[i][j], p) for p in primes] for (i, j) in pairs])
-    r = rank([[ordp(c[i][j], p) for (i, j) in pairs] for p in primes])
+    # the rank of the cosines equals the rank of their squares
+    rho = rank([[ordp(cos2[i][j], p) for p in primes] for (i, j) in pairs])
+    r = rank([[ordp(cos2[i][j], p) for (i, j) in pairs] for p in primes])
     flag("dimension of the span of the W_p is at most rho", r <= rho and rho >= 1)
     T = float(np.trace(Qsum))
     E = float(Qsum.sum())
@@ -336,11 +367,16 @@ def run_configuration(n, bmax, label):
 
 
 if __name__ == "__main__":
-    print("Rational directions: local construction at every prime and global assembly")
     cases = [(3, 12), (4, 15), (5, 20), (6, 25), (7, 30), (8, 40), (9, 40),
              (4, 60), (6, 60), (8, 80), (5, 9), (10, 45)]
+    print("Rational unit vectors: local construction at every prime and global assembly")
     for number, (n, bmax) in enumerate(cases, 1):
-        run_configuration(n, bmax, f"configuration {number}")
+        run_configuration("unit", n, bmax, f"unit vectors {number}")
+    print("Rational slopes (directions of integer points): finite places of Q only")
+    for number, (n, bmax) in enumerate(cases, 1):
+        run_configuration("slope", n, bmax, f"rational slopes {number}")
+    print(f"Places examined: {COUNTS['places']}, of which "
+          f"{COUNTS['places with an odd d_i']} have an odd d_i (half-integer valuations)")
     print("Summary of the individual tests (number of instances, failures):")
     for name, (count, bad) in STATS.items():
         print(f"  [{'PASS' if bad == 0 else 'FAIL'}] {name}  ({count} instances, {bad} failures)")

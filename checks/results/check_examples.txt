@@ -1,0 +1,16 @@
+Grid directions in the sector 0 < y/x <= 1/2
+  [PASS] p = ka + h with (a, h) in the sector, and the ratio of squared cosines
+  [PASS] number of independent elements grows like m^2 / log m  (m=16: 3 primes, m^2/log m = 92, m=40: 32 primes, m^2/log m = 434, m=100: 163 primes, m^2/log m = 2171, m=409: 2010 primes, m^2/log m = 27817)
+  [PASS] m = 8: exact rank  (D = 11, rho = 18, primes up to 2m^2 that occur: 18)
+  [PASS] m = 12: exact rank  (D = 23, rho = 35, primes up to 2m^2 that occur: 35)
+  [PASS] m = 16: exact rank  (D = 40, rho = 58, primes up to 2m^2 that occur: 58)
+Cyclotomic directions
+  [PASS] 2 cos(2 pi j / M) = zeta^(-j) (1 + zeta^(2j)) is a unit for odd M
+Remark 4.5: three directions of rank one with unbounded field degree
+  [PASS] root in (0,1) and gamma^(-2a) = 1 + sqrt(1 - gamma)
+  [PASS] cos(2 alpha) = gamma^(4a+1) and gamma = cos(2 alpha)/cos(alpha)^4
+  [PASS] the roots increase to 1  (gamma_1 = 0.848375, gamma_12 = 0.998335)
+  [PASS] the configuration lies in the band for large a  (cos(2 alpha) >= sqrt(3)/2 from a = 7 on)
+  [PASS] all roots of the polynomial have modulus < 3
+  [PASS] the degree of gamma_a grows  (a=1: 4, a=2: 8, a=3: 12, a=4: 16, a=5: 20, a=6: 24, a=7: 28, a=8: 32)
+ALL CHECKS PASSED

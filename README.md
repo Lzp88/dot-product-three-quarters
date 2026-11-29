@@ -37,6 +37,9 @@ angle `π/6`, and let `t` be the number of dot products.
   ([tadamcz/erdos126](https://github.com/tadamcz/erdos126)). The infinite
   places are new: the cells of a random dyadic grid in the plane replace
   the residue classes.
+* For directions of rational slope the finite places suffice, with the
+  explicit bound `D ≤ 420 ρ²`; so for point sets `P ⊂ ℚ²` the proof of the
+  main result uses only the finite places.
 * A bound `D ≪ ρ^β` with `1 < β ≤ 2` would give the exponent
   `(2β − 1)/(3β − 2)`. We do not know whether any `β < 2` holds.
 
@@ -54,10 +57,12 @@ paper/    LaTeX source and compiled PDF of the paper
 checks/   Python scripts testing statements of the paper on examples
   check_reduction.py       Section 2: coset counting, exact
   check_forests.py         Section 3: maximal inequality, signed forests, exact
-  check_finite_places.py   Sections 4-5: every prime of rational directions, and
-                           the assembly over all primes, exact
+  check_finite_places.py   Sections 4-5: every prime, for rational unit vectors
+                           and for rational slopes, and the assembly over all
+                           primes, exact
+  check_examples.py        the examples of the introduction and of Remark 4.5
   check_grid.py            Section 6: the random dyadic grid, by simulation
-  results/                 captured outputs of the four scripts
+  results/                 captured outputs of the five scripts
   README.md                what each script tests and what it does not
 ```
 
@@ -68,6 +73,7 @@ pip install numpy scipy sympy
 python checks/check_reduction.py
 python checks/check_forests.py
 python checks/check_finite_places.py
+python checks/check_examples.py
 python checks/check_grid.py
 
 cd paper && pdflatex dot_products_three_quarters.tex   # run twice

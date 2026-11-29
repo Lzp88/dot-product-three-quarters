@@ -14,4 +14,5 @@ jobs:
       - run: python checks/check_reduction.py
       - run: python checks/check_forests.py
       - run: python checks/check_finite_places.py
+      - run: python checks/check_examples.py
       - run: python checks/check_grid.py
