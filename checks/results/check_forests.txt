@@ -1,0 +1,18 @@
+Lemma 3.1 (maximal inequality)
+  [PASS] sum_l mu_l lambda*(l) <= r for the sharp envelope  (max ratio 1.000000)
+  [PASS] inequality for random families  (max ratio 1.0000)
+Lemma 3.3 (spreading)
+  [PASS] n m_-(W) <= sum_{i,j} K_ij  (min slack 0.000)
+Lemma 3.5 (signed forests), exact arithmetic
+  [PASS] (i) trace, quadratic form and opposite mass
+  [PASS] (ii) every node contains exactly min(a_U, b_U) pairs
+  [PASS] (iii) trace inequality  (min slack 0.000)
+  [PASS] (iv) balanced witness
+Lemma 3.6 (projection to the indices), exact arithmetic
+  [PASS] J <= (2m-1) m(W)
+  [PASS] first inequality (trace) after projection
+  [PASS] kept pairs project to a matching of weight <= m(W)
+  [PASS] each pair is kept with probability >= 1/(2m-1) (Monte Carlo)  (min margin incl. 4 sigma 0.069)
+  [PASS] chain  m^2 E[-v~ W v~] >= -v C v - H >= sum C/2 - 1Q1/4 - H
+  [PASS] second inequality with Z(W) replaced by the best explicit witness
+ALL CHECKS PASSED

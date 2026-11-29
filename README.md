@@ -1,0 +1,95 @@
+# Distinct dot products and the multiplicative rank of directions
+
+Companion repository for the paper
+
+> Zhipeng Lu, *Distinct dot products and the multiplicative rank of
+> directions* (2026). [`paper/dot_products_three_quarters.pdf`](paper/dot_products_three_quarters.pdf)
+
+**Main result.** For every finite `P ⊂ ℝ²`,
+
+```
+|{p·q : p, q ∈ P}| ≫ |P|^(3/4),
+```
+
+with an absolute constant. The previous exponents were
+`199/295 = 2/3 + 7/885` ([arXiv:2609.06730](https://arxiv.org/abs/2609.06730)),
+`2/3 + 7/1425` (Kokkinos, Discrete Math. 2027), and `2/3 + 1/3057`
+(Hanson–Roche-Newton–Senger, J. Lond. Math. Soc. 2023).
+
+## How the proof goes
+
+Let `P` have `N` points on `D` rays through the origin, inside a sector of
+angle `π/6`, and let `t` be the number of dot products.
+
+* The Szemerédi–Trotter theorem gives `t ≫ √(ND)`. This is strong when
+  there are many directions.
+* The new inequality goes in the opposite direction: `N ≪ t√D`. Few dot
+  products force many directions. Together the two bounds give
+  `N³ ≪ t⁴`.
+* The new inequality rests on the **angular rank theorem**: if
+  `u_1, …, u_D` are distinct unit vectors whose angles lie in an interval
+  of width `π/6`, and `ρ` is the rank of the multiplicative group generated
+  by the cosines `u_i·u_j`, then `D ≪ ρ²`.
+* The angular rank theorem is proved place by place in a number field: the
+  product formula, a positive semidefinite correction at every place, and
+  two budgets paid for by the rank. The finite places adapt the mechanism
+  of the Lean proof of Erdős problem 126
+  ([tadamcz/erdos126](https://github.com/tadamcz/erdos126)). The infinite
+  places are new: the cells of a random dyadic grid in the plane replace
+  the residue classes.
+* A bound `D ≪ ρ^β` with `1 < β ≤ 2` would give the exponent
+  `(2β − 1)/(3β − 2)`. We do not know whether any `β < 2` holds.
+
+## Status
+
+This is a preprint. It has not been peer reviewed, and no part of the
+proof has been formalized. The scripts in [`checks/`](checks/) test the
+statements of the paper on examples; they are consistency tests, not a
+proof. Comments and corrections are welcome: please open an issue.
+
+## Repository layout
+
+```
+paper/    LaTeX source and compiled PDF of the paper
+checks/   Python scripts testing statements of the paper on examples
+  check_reduction.py       Section 2: coset counting, exact
+  check_forests.py         Section 3: maximal inequality, signed forests, exact
+  check_finite_places.py   Sections 4-5: every prime of rational directions, and
+                           the assembly over all primes, exact
+  check_grid.py            Section 6: the random dyadic grid, by simulation
+  results/                 captured outputs of the four scripts
+  README.md                what each script tests and what it does not
+```
+
+## Reproducing
+
+```
+pip install numpy scipy sympy
+python checks/check_reduction.py
+python checks/check_forests.py
+python checks/check_finite_places.py
+python checks/check_grid.py
+
+cd paper && pdflatex dot_products_three_quarters.tex   # run twice
+```
+
+Each script prints `PASS` lines and exits 0.
+
+## Use of AI
+
+The initial ideas and the research direction are due to the author. The
+finite-place construction and the two-budget strategy adapt the mechanism
+of the Lean proof of Erdős problem 126, found by a language model in the
+FrontierMath Erdős project
+([arXiv:2609.25050](https://arxiv.org/abs/2609.25050)). The majority of the
+technical work was carried out by large language model agents under the
+author's direction and review, in sessions of **OpenAI Codex** and
+**ChatGPT** and of **Anthropic Claude Code**: the agents were used in
+developing, simplifying, and checking the arguments, and in preparing the
+manuscript and the check scripts. The author takes full responsibility for
+the correctness and integrity of the results. See the corresponding
+statement in the paper.
+
+## License
+
+MIT; see [`LICENSE`](LICENSE).

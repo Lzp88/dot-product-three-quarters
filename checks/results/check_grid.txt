@@ -1,0 +1,58 @@
+Part 1: the function F and Lemma 6.1
+  [PASS] 0 <= F <= 1 and F(v) >= 1 - 2v
+  [PASS] F(v) = 0 for v >= sqrt 2
+  [PASS] truncated integral: 0 <= eta <= 2r/S  (c_F = -1.110610, max eta S/(2r) = 0.636)
+  [PASS] integral of F(r/s) - F(r'/s) equals log(r'/r)
+Part 2: exact identities
+  [PASS] sigma(c_ij), sigma(Delta_ij) and W_sigma in terms of the points z_i
+  [PASS] 2 W_ij identity, W = Y - K, Y >= 0, K >= (-W)_+
+Part 3: Monte Carlo over the random grid
+ configuration A: n = 6, 1500 grid samples, max W = 7.98, tr Q = 41.42, E = 37.26
+  [PASS] Lemma 6.2(b)  Q_ij = log|z_i+z_j|/|z_i-z_j|  (max error 0.042, tolerance 0.3)
+  [PASS] Lemma 6.2(c)  2W + (Q - I) equals the psi-sum on zero-sum vectors  (max error 0.088; estimated min eigenvalue of W + Q/2 on zero-sum vectors 0.487, the lemma needs >= 0)
+  [PASS] Lemma 6.4  D <= w sum over occupied cells (per sample)
+  [PASS] Lemma 6.4  E D <= 2(E - n)  (13.00 <= 62.52)
+  [PASS] Lemma 6.4  2 tr(Q - I) - E N <= 2wn(log2(4/b_0) + 2)  (57.69 <= 97.02)
+  [PASS] Lemma 6.5(i)  L(z_i,-z_j) <= W_ij in a common Whitney cell (per sample)
+  [PASS] Lemma 6.5(ii)  W_ij <= c_0 for equal signs in a common Whitney cell (per sample)
+  [PASS] Lemma 6.5(iii)  Y_ij <= E L(z_i,-z_j) + c_1  (max(Y - E L) = 6.33, c_1 = 9.47)
+  [PASS] Lemma 6.6  w S <= D + 2B + 2wn (per sample)
+  [PASS] Theorem 4.2  trace: 2 tr Q - C n <= E + (15/2) m(W)  (-26.19 <= 107.84)
+  [PASS] Theorem 4.2  joint: sum K + n^2 + 3 sum W <= (3/2) E B + (1+3c_1) #near pairs  (122.35 <= 1068.86)
+ configuration B: n = 8, 1500 grid samples, max W = 10.54, tr Q = 72.21, E = 54.85
+  [PASS] Lemma 6.2(b)  Q_ij = log|z_i+z_j|/|z_i-z_j|  (max error 0.085, tolerance 0.3)
+  [PASS] Lemma 6.2(c)  2W + (Q - I) equals the psi-sum on zero-sum vectors  (max error 0.049; estimated min eigenvalue of W + Q/2 on zero-sum vectors 0.463, the lemma needs >= 0)
+  [PASS] Lemma 6.4  D <= w sum over occupied cells (per sample)
+  [PASS] Lemma 6.4  E D <= 2(E - n)  (27.26 <= 93.69)
+  [PASS] Lemma 6.4  2 tr(Q - I) - E N <= 2wn(log2(4/b_0) + 2)  (84.86 <= 129.36)
+  [PASS] Lemma 6.5(i)  L(z_i,-z_j) <= W_ij in a common Whitney cell (per sample)
+  [PASS] Lemma 6.5(ii)  W_ij <= c_0 for equal signs in a common Whitney cell (per sample)
+  [PASS] Lemma 6.5(iii)  Y_ij <= E L(z_i,-z_j) + c_1  (max(Y - E L) = 6.44, c_1 = 9.47)
+  [PASS] Lemma 6.6  w S <= D + 2B + 2wn (per sample)
+  [PASS] Theorem 4.2  trace: 2 tr Q - C n <= E + (15/2) m(W)  (-0.93 <= 211.33)
+  [PASS] Theorem 4.2  joint: sum K + n^2 + 3 sum W <= (3/2) E B + (1+3c_1) #near pairs  (260.71 <= 1927.38)
+ configuration C: n = 5, 1500 grid samples, max W = 12.08, tr Q = 54.02, E = 54.10
+  [PASS] Lemma 6.2(b)  Q_ij = log|z_i+z_j|/|z_i-z_j|  (max error 0.060, tolerance 0.3)
+  [PASS] Lemma 6.2(c)  2W + (Q - I) equals the psi-sum on zero-sum vectors  (max error 0.080; estimated min eigenvalue of W + Q/2 on zero-sum vectors 0.459, the lemma needs >= 0)
+  [PASS] Lemma 6.4  D <= w sum over occupied cells (per sample)
+  [PASS] Lemma 6.4  E D <= 2(E - n)  (44.46 <= 98.20)
+  [PASS] Lemma 6.4  2 tr(Q - I) - E N <= 2wn(log2(4/b_0) + 2)  (53.20 <= 80.85)
+  [PASS] Lemma 6.5(i)  L(z_i,-z_j) <= W_ij in a common Whitney cell (per sample)
+  [PASS] Lemma 6.5(ii)  W_ij <= c_0 for equal signs in a common Whitney cell (per sample)
+  [PASS] Lemma 6.5(iii)  Y_ij <= E L(z_i,-z_j) + c_1  (max(Y - E L) = 6.48, c_1 = 9.47)
+  [PASS] Lemma 6.6  w S <= D + 2B + 2wn (per sample)
+  [PASS] Theorem 4.2  trace: 2 tr Q - C n <= E + (15/2) m(W)  (17.19 <= 150.95)
+  [PASS] Theorem 4.2  joint: sum K + n^2 + 3 sum W <= (3/2) E B + (1+3c_1) #near pairs  (84.40 <= 769.25)
+ configuration D: n = 7, 1500 grid samples, max W = 10.06, tr Q = 66.22, E = 41.62
+  [PASS] Lemma 6.2(b)  Q_ij = log|z_i+z_j|/|z_i-z_j|  (max error 0.046, tolerance 0.3)
+  [PASS] Lemma 6.2(c)  2W + (Q - I) equals the psi-sum on zero-sum vectors  (max error 0.069; estimated min eigenvalue of W + Q/2 on zero-sum vectors 0.444, the lemma needs >= 0)
+  [PASS] Lemma 6.4  D <= w sum over occupied cells (per sample)
+  [PASS] Lemma 6.4  E D <= 2(E - n)  (30.78 <= 69.23)
+  [PASS] Lemma 6.4  2 tr(Q - I) - E N <= 2wn(log2(4/b_0) + 2)  (81.13 <= 113.19)
+  [PASS] Lemma 6.5(i)  L(z_i,-z_j) <= W_ij in a common Whitney cell (per sample)
+  [PASS] Lemma 6.5(ii)  W_ij <= c_0 for equal signs in a common Whitney cell (per sample)
+  [PASS] Lemma 6.5(iii)  Y_ij <= E L(z_i,-z_j) + c_1  (max(Y - E L) = 6.43, c_1 = 9.47)
+  [PASS] Lemma 6.6  w S <= D + 2B + 2wn (per sample)
+  [PASS] Theorem 4.2  trace: 2 tr Q - C n <= E + (15/2) m(W)  (5.25 <= 194.29)
+  [PASS] Theorem 4.2  joint: sum K + n^2 + 3 sum W <= (3/2) E B + (1+3c_1) #near pairs  (234.14 <= 1474.16)
+ALL CHECKS PASSED
