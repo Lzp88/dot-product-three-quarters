@@ -45,10 +45,12 @@ angle `π/6`, and let `t` be the number of dot products.
 
 ## Status
 
-This is a preprint. It has not been peer reviewed, and no part of the
-proof has been formalized. The scripts in [`checks/`](checks/) test the
-statements of the paper on examples; they are consistency tests, not a
-proof. Comments and corrections are welcome: please open an issue.
+This is a preprint. It has not been peer reviewed. Proposition 3.4 (the
+two-budget proposition, which produces the exponent) is formalized in
+Lean 4 in [`lean/`](lean/), with Auerbach's lemma as a hypothesis; no
+other part of the proof has been formalized. The scripts in
+[`checks/`](checks/) test the statements of the paper on examples; they
+are consistency tests, not a proof. Comments and corrections are welcome: please open an issue.
 
 ## Repository layout
 
@@ -64,6 +66,7 @@ checks/   Python scripts testing statements of the paper on examples
   check_grid.py            Section 6: the random dyadic grid, by simulation
   results/                 captured outputs of the five scripts
   README.md                what each script tests and what it does not
+lean/     Lean 4 / mathlib proof of Proposition 3.4 (see lean/README.md)
 ```
 
 ## Reproducing
@@ -77,6 +80,8 @@ python checks/check_examples.py
 python checks/check_grid.py
 
 cd paper && pdflatex dot_products_three_quarters.tex   # run twice
+
+cd lean && lake exe cache get && lake build             # Lean 4.33.0
 ```
 
 Each script prints `PASS` lines and exits 0.
@@ -92,7 +97,7 @@ technical work was carried out by large language model agents under the
 author's direction and review, in sessions of **OpenAI Codex** and
 **ChatGPT** and of **Anthropic Claude Code**: the agents were used in
 developing, simplifying, and checking the arguments, and in preparing the
-manuscript and the check scripts. The author takes full responsibility for
+manuscript, the check scripts, and the Lean formalization. The author takes full responsibility for
 the correctness and integrity of the results. See the corresponding
 statement in the paper.
 

@@ -1,0 +1,3 @@
+'AngularRank.two_budgets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularRank.maximal_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularRank.two_budgets_hypotheses_satisfiable' depends on axioms: [propext, Classical.choice, Quot.sound]
