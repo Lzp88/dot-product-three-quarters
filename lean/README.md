@@ -1,69 +1,55 @@
 # Lean 4 formalization
 
-This directory contains a Lean 4 / mathlib formalization of two parts of the
-paper.
+This directory contains a Lean 4 / mathlib formalization of the proofs of the
+two theorems of the paper.
 
-1. **Proposition 3.4** (the two-budget proposition): certificates at every
-   place, a negative gap of the summed correction matrix, and a bound `ρ` for
-   the dimension of the span of the matrices `W_ℓ` give
+* **Theorem 1.2** (the angular rank theorem) is proved with no hypothesis.
+* **Theorem 1.1** (`|Λ(P)| ≥ c |P|^{3/4}`) is proved from two classical
+  results that are not available in mathlib and are taken as hypotheses:
+  the Szemerédi–Trotter theorem and Freiman's lemma.
 
-   ```
-   (1 - θ) n ≤ 14 C₁ C₂ ρ².
-   ```
-
-   This is the step that produces the exponent `2` of the angular rank
-   theorem, and hence the exponent `3/4`.
-
-2. **The deduction of Theorem 1.2 in Section 4**: the angular rank theorem
-   follows from the two local theorems (Theorems 4.1 and 4.2), Proposition
-   3.4, the product formula, and the specialization lemma (Lemma 4.3), with
-   the explicit constant
-
-   ```
-   n ≤ 28 · max(5/2, C) · max(6, C) · ρ²,
-   ```
-
-   where `C` is the constant of Theorem 4.2.
-
-## What is and is not verified
-
-Verified (kernel-checked, no `sorry`):
-
-* `AngularRank.two_budgets` — Proposition 3.4, with the existence of an
-  Auerbach basis for the weighted `ℓ¹` norm as a hypothesis.
-* `AngularRank.maximal_inequality` — Lemma 3.1, derived from the same
-  hypothesis.
-* `AngularRank.two_budgets_hypotheses_satisfiable` — an explicit instance
-  (`n = 2`, one place) in which all hypotheses of `two_budgets` hold, so the
-  proposition is not vacuous.
-* `AngularRank.angular_rank_algebraic` — Section 4.3: the angular rank
-  theorem for unit vectors with coordinates in a number field.
-* `AngularRank.angular_rank_band` and `AngularRank.angular_rank` — Section
-  4.4: the theorem for arbitrary real unit vectors, and Theorem 1.2 as
-  stated in the paper, with the angles.
-
-The last three theorems take four results as hypotheses. Each is stated as a
-proposition in Lean and is not proved here:
-
-| Hypothesis | Statement | Where it is proved |
-| --- | --- | --- |
-| `AuerbachLemma` | Auerbach's lemma for weighted `ℓ¹` norms | classical |
-| `FinitePlaceCertificates` | Theorem 4.1 (finite places) | Section 5 of the paper |
-| `InfinitePlaceCertificates C` | Theorem 4.2 (infinite places), with its constant `C` | Section 6 of the paper |
-| `SpecializationLemma` | Lemma 4.3 (finite exact specialization) | Section 4.4 of the paper |
-
-The product formula is not a hypothesis; it is taken from mathlib
+Everything else is proved here, including Auerbach's lemma, the two local
+theorems (Theorems 4.1 and 4.2) and the specialization lemma (Lemma 4.3).
+The product formula for number fields is taken from mathlib
 (`NumberField.prod_abs_eq_one`).
 
-Not formalized: the proofs of Theorems 4.1 and 4.2 (Sections 5 and 6, which
-use Lemmas 3.3, 3.5 and 3.6), the proof of Lemma 4.3, Auerbach's lemma, and
-the reduction of the main theorem to the angular rank theorem (Sections 2
-and 7). The formalization shows that the two local theorems imply the
-angular rank theorem; it does not show that the local theorems hold. Unlike
-the hypotheses of `two_budgets`, the four hypotheses above are not shown to
-be satisfiable in Lean: this rests on the proofs in the paper.
+## The final statements
 
-## Theorem 1.2 in Lean
+`AngularRank/Statements.lean` imports mathlib and the four definition files
+(`Defs`, `AssemblyDefs`, `RealDefs`, `MainDefs`) and nothing else, and states
+the results as propositions:
+
+```lean
+/-- Theorem 1.2 of the paper: the angular rank theorem. -/
+def AngularRankTheorem : Prop :=
+  ∃ K : ℝ, ∀ (n : ℕ) (θ : Fin n → ℝ) (a : ℝ), 2 ≤ n → Function.Injective θ →
+    (∀ i, a ≤ θ i ∧ θ i ≤ a + Real.pi / 6) →
+    (n : ℝ) ≤ K * (mulRank (angleCosineSet θ) : ℝ) ^ 2
+
+/-- Theorem 1.1 of the paper, from the Szemerédi–Trotter theorem and Freiman's
+lemma. -/
+def DistinctDotProducts : Prop :=
+  ∀ C : ℝ, SzemerediTrotter C → FreimanLemma →
+    ∃ c : ℝ, 0 < c ∧ ∀ P : Finset (ℝ × ℝ), 2 ≤ P.card →
+      c * (P.card : ℝ) ^ (3 / 4 : ℝ) ≤ ((dotSet P).card : ℝ)
+```
+
+together with `DistinctDotProductsRational` (Theorem 1.1 for point sets with
+rational coordinates) and `RationalSlopeBound` (Remark 4.4: `n ≤ 420 ρ²` for
+directions of rational slope). `AngularRank/Verify.lean` proves the four
+propositions:
+
+| Proposition | Proof | Hypotheses |
+| --- | --- | --- |
+| `Statements.AngularRankTheorem` | `verified_angular_rank_theorem` | none |
+| `Statements.RationalSlopeBound` | `verified_rational_slope_bound` | none |
+| `Statements.DistinctDotProducts` | `verified_distinct_dot_products` | Szemerédi–Trotter, Freiman |
+| `Statements.DistinctDotProductsRational` | `verified_distinct_dot_products_rational` | Szemerédi–Trotter, Freiman |
+
+The two statements for rational directions and rational points do not use
+Section 6 or Lemma 4.3: there the finite places suffice.
+
+The definitions that the statements use:
 
 ```lean
 def mulRank (S : Set ℝ) : ℕ :=
@@ -72,83 +58,128 @@ def mulRank (S : Set ℝ) : ℕ :=
 def angleCosineSet {n : ℕ} (θ : Fin n → ℝ) : Set ℝ :=
   {t | ∃ i j, i ≠ j ∧ t = Real.cos (θ i - θ j)}
 
-theorem angular_rank {C : ℝ}
-    (hAuerbach : AuerbachLemma)
-    (hFinite : FinitePlaceCertificates)
-    (hInfinite : InfinitePlaceCertificates C)
-    (hSpecialization : SpecializationLemma)
-    {n : ℕ} (hn : 2 ≤ n) (θ : Fin n → ℝ) (a : ℝ)
-    (hdistinct : Function.Injective θ)
-    (harc : ∀ i, a ≤ θ i ∧ θ i ≤ a + Real.pi / 6) :
-    (n : ℝ) ≤ 28 * max (5 / 2) C * max 6 C *
-      (mulRank (angleCosineSet θ) : ℝ) ^ 2
+def dotSet (P : Finset (ℝ × ℝ)) : Finset ℝ :=
+  (P ×ˢ P).image fun pq => pq.1.1 * pq.2.1 + pq.1.2 * pq.2.2
 ```
 
-The hypotheses are in `AngularRank/AssemblyDefs.lean` and
-`AngularRank/RealDefs.lean`.
+## The two hypotheses
+
+Both are stated in `AngularRank/MainDefs.lean`:
+
+```lean
+def IsLine (l : Set (ℝ × ℝ)) : Prop :=
+  ∃ a b c : ℝ, (a ≠ 0 ∨ b ≠ 0) ∧ l = {x | a * x.1 + b * x.2 = c}
+
+/-- The Szemerédi–Trotter theorem, with its constant `C`. -/
+def SzemerediTrotter (C : ℝ) : Prop :=
+  ∀ (P : Finset (ℝ × ℝ)) (L : Finset (Set (ℝ × ℝ))), (∀ l ∈ L, IsLine l) →
+    (((P ×ˢ L).filter fun pl => pl.1 ∈ pl.2).card : ℝ) ≤
+      C * ((P.card : ℝ) ^ (2 / 3 : ℝ) * (L.card : ℝ) ^ (2 / 3 : ℝ) + P.card + L.card)
+
+/-- Freiman's lemma (Tao–Vu, Lemma 5.13). -/
+def FreimanLemma : Prop :=
+  ∀ (r : ℕ) (A : Finset (Fin r → ℝ)), affineSpan ℝ (A : Set (Fin r → ℝ)) = ⊤ →
+    ((r : ℝ) + 1) * A.card - (r : ℝ) * (r + 1) / 2 ≤ ((A + A).card : ℝ)
+```
+
+They are hypotheses of the theorems, not axioms: the axiom report of every
+theorem lists only `propext`, `Classical.choice` and `Quot.sound`.
+
+## What is not formalized
+
+The remarks other than Remark 4.4, the examples of the introduction (the
+cyclotomic directions, the grid, the conditional exponent
+`(2β − 1)/(3β − 2)`), and the two classical results above.
 
 ## Correspondence with the paper
 
-Proposition 3.4:
+Names are relative to `AngularRank`. Those of Section 5 lie further inside
+`LocalProjective` or `FiniteLocal`.
 
-| Paper | Lean |
-| --- | --- |
-| `m(W)`, `m₋(W)`, `Z(W)` (end of the introduction) | `matchingMax (fun i j => \|W i j\|)`, `matchingMax (fun i j => max (-(W i j)) 0)`, `zValue W`; attained or bounded by `matchingMax_attained`, `zValue_le`, `neg_quad_le_zValue` |
-| Lemma 3.1 (maximal inequality) | `HasAuerbachBasis.exists_envelope`, `maximal_inequality_of_bound`, `maximal_inequality` |
-| Definition 3.2 (certificate) | `Certificate` with fields `psd`, `defect_nonneg`, `conditional_pos`, `trace_le`, `joint_le` |
-| `dim span {W_ℓ} ≤ ρ` | `((placeTable W).rank : ℝ) ≤ ρ`; `finrank_rowSpan_placeTable` identifies the rank with the dimension of the space `V` of the proof |
-| Display (6) | `Budgets.trace_pos`, `Budgets.total_le_trace`, `Budgets.sum_abs_le_two_trace`, `Budgets.F_nonneg`, `Budgets.total_F_le_trace`, `Budgets.finrank_le` |
-| Display (7), quadratic budget | `Budgets.hquad_mem`, `Budgets.hquad_L1`, `Budgets.quadratic_budget` |
-| Display (8), joint budget | `Budgets.J_nonneg`, `Budgets.D_nonneg`, `Budgets.joint_budget` |
-| Display (9) | `Budgets.pair_le` |
-| Display (10), matching budget | `Budgets.hsigned_mem`, `Budgets.hsigned_L1`, `Budgets.matching_budget` |
-| Summed trace inequality and the final chain | `Budgets.summed_trace`, `Budgets.trace_chain` |
-| Proposition 3.4 | `two_budgets` |
+| Paper | Lean | File |
+| --- | --- | --- |
+| Section 2: removal of the origin, sectors, rays, display (5) | `Reduction.exists_sector`, `Reduction.Rays`, `Reduction.Rays.products` | `Rays.lean` |
+| Lemma 2.1 (directional incidence bound) | `Reduction.directional_incidence_bound` | `DirectionalIncidence.lean` |
+| Lemma 2.2 (weak form of Freiman's lemma) | `Reduction.weak_freiman` | `WeakFreiman.lean` |
+| Lemma 2.3 (dot products pay for rank) | `Reduction.dot_products_pay_for_rank` | `RankCost.lean` |
+| Lemma 2.4 (prefix sum) | `Reduction.prefix_sum` | `PrefixSum.lean` |
+| `m(W)`, `m₋(W)`, `Z(W)`; Definition 3.2 | `matchingMax`, `zValue`, `Certificate` | `Defs.lean`, `Basic.lean` |
+| Auerbach's lemma | `auerbachLemma` | `Auerbach.lean` |
+| Lemma 3.1 (maximal inequality) | `maximal_inequality` | `Maximal.lean` |
+| Lemma 3.3 (spreading) | `spreading` | `Spreading.lean` |
+| Proposition 3.4 (two budgets), displays (6) to (10) | `two_budgets`, `Budgets.*` | `Budgets.lean`, `Matching.lean`, `TwoBudgets.lean` |
+| Lemma 3.5 (signed forests) | `SignedForest.signed_forests` | `Forest.lean` |
+| Lemma 3.6 (projection to the indices) | `SignedForest.projection` | `Forest.lean` |
+| Section 4, setup: unit vectors in the band | `BandConfiguration`, `cosL`, `detL` | `AssemblyDefs.lean`, `Places.lean` |
+| Displays (14), (15), (16) | `log_product_formula_on`, `Assembly.neg_weighted_cosine`, `BandConfiguration.embeddingZ_formulas` | `Places.lean`, `AssemblyProof.lean` |
+| "The gap", display (17); "The dimension" | `Assembly.correction_gap`, `BandConfiguration.rank_place_evaluations` | `AssemblyProof.lean`, `RankBound.lean` |
+| Section 4.3 (algebraic coordinates) | `angular_rank_algebraic` | `Assembly.lean` |
+| Lemma 4.3 (finite exact specialization) | `specializationLemma` | `SpecializationProof.lean`, `Specialization*.lean` |
+| Section 4.4, proof of Theorem 1.2 | `Specialization.exists_relations`, `Specialization.algebraic_configuration`, `angular_rank_band`, `angular_rank` | `CosineRelations.lean`, `Specialization.lean`, `Real.lean` |
+| Remark 4.4 | `angular_rank_totally_real`, `angular_rank_rational_slope` | `TotallyRealPlaces.lean`, `RationalCoordinates.lean`, `RationalSlopes.lean` |
+| Section 5: primitive vectors, classes, Lemma 5.1 | `Point.rel_iff_det`, `twist_cls_eq`, `primitive_power`, `finite_log_eq` | `LocalProjective.lean`, `LocalValuation.lean` |
+| Lemma 5.2 (levels), the forest of mixed orbits | `Tower.levels_counts`, `Tower.common_endpoints`, `Tower.forest` | `LocalTower.lean`, `LocalLevels.lean`, `LocalTreeMetric.lean`, `LocalHistory.lean` |
+| `W = C − K`, the gap, the certificate | `Tower.W_eq`, `Tower.gap`, `Tower.certificate`, `Certificate.scale_zero` | `LocalCertificate.lean`, `FiniteScaling.lean` |
+| Theorem 4.1 | `finitePlaceCertificates` | `FiniteConstruction.lean`, `FinitePlaces.lean` |
+| Section 6.1: the random grid | `Grid.uniform_sameCell`, `Grid.nested_cells`, `Grid.sameCell_probability`, `Grid.phase_integral` | `GridShift.lean`, `GridNested.lean`, `GridProfile.lean`, `GridPlane.lean`, `GridPhase.lean` |
+| Lemma 6.1 (the grid represents the logarithm) | `Grid.grid_log_trunc`, `Grid.grid_log_diff` | `GridLog.lean` |
+| Section 6.2: the correction matrix, Lemma 6.2 | `Grid.correction`, `Grid.mass_eq_expected_count`, `Grid.kernel_identities` | `GridOccupied.lean`, `GridKernel.lean` |
+| Section 6.3: the Whitney forest, Lemmas 6.4 and 6.5 | `Whitney.forest_and_grid`, `Whitney.forest_and_W` | `Whitney*.lean` |
+| Lemma 6.6 (opposite mass and root occupancy) | `Whitney.opposite_mass_root_occupancy` | `WhitneyOccupancy.lean`, `WhitneyAnnuli.lean`, `WhitneyPacking.lean` |
+| Theorem 4.2 | `exists_infinitePlaceCertificates` | `WhitneyCertificate.lean`, `InfinitePlaces.lean` |
+| Section 7 | `distinct_dot_products_of_rank_bound` | `Reduction.lean` |
+| Theorems 1.1 and 1.2 | `distinct_dot_products`, `angular_rank_theorem` | `MainTheorem.lean` |
+| Theorem 1.1 for rational points | `distinct_dot_products_rational` | `RationalPoints.lean` |
 
-Section 4:
+## Constants
 
-| Paper | Lean |
-| --- | --- |
-| Setup of Section 4: unit vectors, the band, `c_ij`, `Δ_ij` | `BandConfiguration`, `cosL`, `detL`; `BandConfiguration.det_sq`, `cos_ne_zero`, `det_ne_zero`, `neg_log_cos_bounds`, `log_cos_div_abs_det_ge`, `band_gap_constants` |
-| Multiplicative rank of the cosines | `mulRank (cosineSet σ₀ x y)` |
-| The places other than `σ₀` and their weights | `Assembly.PlaceIndex`, `Assembly.weight`, `Assembly.abv`, `distinguishedPlace` |
-| Display (14), product formula | `NumberField.prod_abs_eq_one` (mathlib), `log_product_formula_erase`, `log_product_formula_on`, `Assembly.sum_place_log` |
-| Display (15) | `Assembly.neg_weighted_cosine` |
-| Display (16) and the matrix `W_σ` | `embeddingZ`, `BandConfiguration.embeddingZ_formulas`, `embeddingZ_ne_zero`, `embeddingZ_distinct`, `norm_embeddingZ_ratio`, `log_embeddingZ_ratio`, `planarW_embeddingZ` |
-| Theorem 4.1, Theorem 4.2 | hypotheses `FinitePlaceCertificates`, `InfinitePlaceCertificates C` |
-| Common constants `(1/2, C₁, C₂)` | `Certificate.mono`, `Assembly.local_correction` |
-| "The gap", display (17) | `Assembly.exists_place_support`, `Assembly.correction_gap` |
-| "The dimension" | `neg_log_abv_mul`, `BandConfiguration.rank_place_evaluations`, `BandConfiguration.one_le_mulRank` |
-| End of Section 4.3 | `angular_rank_algebraic` |
-| Lemma 4.3 | hypothesis `SpecializationLemma` |
-| Relations among the cosines | `Specialization.Relation`, `Specialization.exists_relations`, `Specialization.mulRank_le_of_relations` |
-| Specialization of the configuration | `Specialization.algebraic_configuration`, `Specialization.coordinate_field` |
-| Proof of Theorem 1.2 | `angular_rank_band`, `angular_rank` |
+The constants are explicit. Theorem 4.1 holds with `(1/2, 5/2, 6)`, as in
+the paper. The constant of Theorem 4.2 obtained here is
+`Whitney.certificateConstant ≈ 1.7 · 10¹³`, and Theorem 1.2 holds with
+`K = 28 · max(5/2, C) · max(6, C)`. In the reduction, with the constant `C`
+of the Szemerédi–Trotter theorem and a rank bound `n ≤ K ρ²`, one gets
+`c = 1 / (24^{3/4} √(A B))` with `A = (3 max(1, C))²` and
+`B = 4 √(max(1, K))`. For directions of rational slope `K = 420`.
 
 ## Differences from the text of the paper
 
 None of these changes the mathematics.
 
-Proposition 3.4:
+Section 2:
+
+* Finite point sets are `Finset (ℝ × ℝ)`. The sector is chosen with the
+  complex argument, and the rays are sorted by occupancy when they are
+  constructed.
+* In Lemma 2.3 both coset counts take place in additive groups of
+  logarithms, and the conclusion is stated as `(ρ + 2) h ≤ 2 |T|`.
+* The reduction theorem carries a property `S` of directions that is
+  invariant under positive scaling. With `S` true it is the passage from
+  Theorem 1.2 to Theorem 1.1; with `S` the property of being parallel to an
+  integer vector it gives the statement for rational points.
+
+Section 3:
 
 * Places are indexed by `Fin m` and matrix indices by `Fin n`. A matching is
   a finite set of pairs with the smaller endpoint first.
-* `ρ` is a real number with `1 ≤ ρ`; the paper applies the proposition with
-  an integer.
-* The proof never uses the symmetry of the matrices `W_ℓ`, which is a
-  hypothesis of the statement as in the paper.
-* The matching budget is proved in the division-free form
-  `n M ≤ 2 ρ J`.
-* Lemma 3.1 is used through the pointwise envelope of its proof.
+* In Proposition 3.4, `ρ` is a real number with `1 ≤ ρ`; the proof never
+  uses the symmetry of the matrices `W_ℓ`; the matching budget is proved in
+  the division-free form `n M ≤ 2 ρ J`; Lemma 3.1 is used through the
+  pointwise envelope of its proof.
+* A signed forest stores its signs as the set of positive labels, and a
+  pairing as a set of pairs oriented from the positive to the negative
+  element.
+* In Lemma 3.6 the random priorities are a uniformly distributed order of
+  the matching edges, and the random root signs are averaged over the
+  finitely many sign assignments.
 
-Section 4.3:
+Section 4:
 
 * A finite place `v` is used with weight one and the matrix
   `-log |c_ij|_v = (log N𝔭) ord_𝔭(c_ij)`, instead of weight `log N𝔭` and
   the matrix `ord_𝔭(c_ij)`. The two conventions are equivalent because the
-  conditions of a certificate with defect zero are homogeneous. In this
-  normalization the bound of Theorem 4.1 reads
-  `Q_ij ≤ log |c_ij|_v - log |Δ_ij|_v`.
+  conditions of a certificate with defect zero are homogeneous
+  (`Certificate.scale_zero`). In this normalization the bound of Theorem 4.1
+  reads `Q_ij ≤ log |c_ij|_v - log |Δ_ij|_v`.
 * An infinite place is used once, with weight `1` or `2`, instead of
   counting the two embeddings of a complex place separately.
 * The setup is a number field `L` with a ring homomorphism `σ₀ : L →+* ℝ`
@@ -163,17 +194,46 @@ Section 4.3:
 * In "The dimension", integer relations among the logarithms of the cosines
   are transferred to the rows of the table of the matrices `W_ℓ`, without
   choosing generators of the group.
+* In Section 4.4, Lemma 4.3 is applied with the whole space as the
+  neighborhood. `angular_rank_band` is the theorem for unit vectors in the
+  band; `angular_rank` derives the band from the hypothesis on the angles.
+* Lemma 4.3 is proved along the route of the paper
+  (`FiniteSpecialization.exists_local_model`, `common_denominator`,
+  `localize_model`, `nearby_root`, `fiber_solution`). The field `ℚ(t)` is
+  the subfield of `ℚ(x)` generated by the transcendence basis, and the
+  identities `H_k(R) = P U_k` are established over the localization
+  `ℚ[T, 1/B]`, whose evaluation at `t` is injective by algebraic
+  independence. The case in which all coordinates are algebraic is treated
+  first.
 
-Section 4.4:
+Section 5:
 
-* Lemma 4.3 is applied with the whole space as the neighborhood.
-* `angular_rank_band` is the theorem for unit vectors in the band;
-  `angular_rank` derives the band from the hypothesis on the angles, as in
-  the first paragraph of Section 4.
+* The forest stores the occupied orbits up to a finite cutoff that is
+  proved to suffice, and counts repeated nodes by their multiplicity.
+* Primitive vectors are obtained by rescaling by a local unit after choosing
+  a coordinate of greatest absolute value, which covers zero coordinates
+  and coordinates with denominators.
 
-The definitions and the statements of the six theorems listed above were
-fixed before the proofs were written and were not changed afterwards, apart
-from imports.
+Section 6:
+
+* The offsets of the random grid at all scales are realized by the Haar
+  probability measure on the compact group of sequences in the circle with
+  `u_k = 2 u_{k+1}`; this is the binary construction of the paper in circle
+  coordinates. Each offset is uniform, and the grids are nested.
+* Expectations are integrals over this probability space, over a uniform
+  rotation, and over the phase of the scale.
+* The correction matrix groups the cells by the exact set of signed points
+  they contain.
+
+## How the statements were fixed
+
+The four definition files, and the statements of the main theorems
+(Proposition 3.4, Auerbach's lemma, Theorems 4.1 and 4.2, Lemma 4.3, the
+theorems of Sections 4.3 and 4.4, Remark 4.4, the reduction, and the final
+theorems), were written before their proofs and were not changed
+afterwards, apart from imports. The statements of the intermediate lemmas
+were written together with their proofs. `Statements.lean` and
+`Verify.lean` make the final statements independent of every proof file.
 
 ## Building
 
@@ -187,38 +247,23 @@ lake exe cache get   # downloads prebuilt mathlib oleans
 lake build
 ```
 
-The build prints, from `AngularRank/Check.lean`,
+The build prints the axiom reports of `AngularRank/Check.lean`, which are
+recorded in `AXIOMS.txt`; each of them is
 
 ```
-'AngularRank.two_budgets' depends on axioms: [propext, Classical.choice, Quot.sound]
-'AngularRank.maximal_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
-'AngularRank.two_budgets_hypotheses_satisfiable' depends on axioms: [propext, Classical.choice, Quot.sound]
-'AngularRank.angular_rank_algebraic' depends on axioms: [propext, Classical.choice, Quot.sound]
-'AngularRank.angular_rank_band' depends on axioms: [propext, Classical.choice, Quot.sound]
-'AngularRank.angular_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-and no `sorry` warning.
+and there is no `sorry` warning.
 
 ## Files
 
 ```
-AngularRank/Defs.lean             definitions for Proposition 3.4; Auerbach bases
-AngularRank/Basic.lean            matchings, the quantity Z, weighted sums
-AngularRank/Maximal.lean          Lemma 3.1 from an Auerbach basis; rank of the table
-AngularRank/Budgets.lean          displays (6), (7), (8)
-AngularRank/Matching.lean         displays (9), (10)
-AngularRank/TwoBudgets.lean       the final chain and Proposition 3.4
-AngularRank/Example.lean          the hypotheses of Proposition 3.4 are satisfiable
-AngularRank/AssemblyDefs.lean     definitions for Section 4; Theorems 4.1, 4.2 as hypotheses
-AngularRank/CertificateMono.lean  certificates with larger constants
-AngularRank/Places.lean           the band, display (16), the product formula
-AngularRank/RankBound.lean        "The dimension"
-AngularRank/AssemblyProof.lean    the family of places, displays (15), (17)
-AngularRank/Assembly.lean         Section 4.3: algebraic coordinates
-AngularRank/RealDefs.lean         Lemma 4.3 as a hypothesis
-AngularRank/CosineRelations.lean  monomial relations among the cosines
-AngularRank/Specialization.lean   the specialized configuration and its field
-AngularRank/Real.lean             Section 4.4 and Theorem 1.2
-AngularRank/Check.lean            axiom reports
+AngularRank/Statements.lean, Verify.lean, Check.lean   final statements and axiom reports
+AngularRank/Defs.lean, AssemblyDefs.lean, RealDefs.lean, MainDefs.lean   definitions
+AngularRank/Rays.lean … Reduction.lean, RationalPoints.lean, MainTheorem.lean   Sections 2 and 7
+AngularRank/Basic.lean … TwoBudgets.lean, Auerbach.lean, Spreading.lean, Forest.lean, Example.lean   Section 3
+AngularRank/Places.lean … Real.lean, Specialization*.lean, CosineRelations.lean, RationalSlopes.lean   Section 4
+AngularRank/Local*.lean, Finite*.lean   Section 5
+AngularRank/Grid*.lean, Whitney*.lean, InfinitePlaces.lean   Section 6
 ```

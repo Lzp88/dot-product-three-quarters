@@ -45,13 +45,13 @@ angle `π/6`, and let `t` be the number of dot products.
 
 ## Status
 
-This is a preprint. It has not been peer reviewed. Two parts are
-formalized in Lean 4 in [`lean/`](lean/): Proposition 3.4 (the two-budget
-proposition, which produces the exponent), and the deduction of the
-angular rank theorem from it in Section 4. The formalization takes the two
-local theorems (Theorems 4.1 and 4.2), the specialization lemma (Lemma
-4.3), and Auerbach's lemma as hypotheses; no other part of the proof has
-been formalized. The scripts in
+This is a preprint. It has not been peer reviewed. The proofs of both
+theorems are formalized in Lean 4 in [`lean/`](lean/): the angular rank
+theorem with no hypothesis, and the main theorem with the
+Szemerédi–Trotter theorem and Freiman's lemma as hypotheses, since neither
+is available in mathlib. For point sets with rational coordinates the
+formal proof uses only the finite places. The remarks other than Remark
+4.4 and the examples of the introduction are not formalized. The scripts in
 [`checks/`](checks/) test the statements of the paper on examples; they
 are consistency tests, not a proof. Comments and corrections are welcome: please open an issue.
 
@@ -69,8 +69,8 @@ checks/   Python scripts testing statements of the paper on examples
   check_grid.py            Section 6: the random dyadic grid, by simulation
   results/                 captured outputs of the five scripts
   README.md                what each script tests and what it does not
-lean/     Lean 4 / mathlib proof of Proposition 3.4 and of the deduction of
-          Theorem 1.2 in Section 4 (see lean/README.md)
+lean/     Lean 4 / mathlib formalization of the proofs of Theorems 1.1 and
+          1.2 (see lean/README.md)
 ```
 
 ## Reproducing
