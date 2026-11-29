@@ -27,6 +27,6 @@ jobs:
       - name: Get mathlib cache
         working-directory: lean
         run: lake exe cache get
-      - name: Build (kernel-checks Proposition 3.4; prints axiom reports)
+      - name: Build (kernel-checks the Lean proofs; prints axiom reports)
         working-directory: lean
         run: lake build
