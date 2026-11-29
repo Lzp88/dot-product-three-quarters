@@ -1,12 +1,18 @@
 # Lean 4 formalization
 
 This directory contains a Lean 4 / mathlib formalization of the proofs of the
-two theorems of the paper.
+four theorems of the introduction of the paper.
 
 * **Theorem 1.2** (the angular rank theorem) is proved with no hypothesis.
 * **Theorem 1.1** (`|Λ(P)| ≥ c |P|^{3/4}`) is proved from two classical
   results that are not available in mathlib and are taken as hypotheses:
   the Szemerédi–Trotter theorem and Freiman's lemma.
+* **Theorem 1.4** (rank and height: for the directions of integer vectors
+  the rank enters linearly) is proved with no hypothesis.
+* **Theorem 1.3** (integer points with coordinates at most `X` in absolute
+  value: `|Λ(P)| ≥ c |P| / (log(2X) log(2|P|))`, with `c = 1/5760`) is
+  proved from Freiman's lemma alone; the Szemerédi–Trotter theorem is not
+  used.
 
 Everything else is proved here, including Auerbach's lemma, the two local
 theorems (Theorems 4.1 and 4.2) and the specialization lemma (Lemma 4.3).
@@ -15,9 +21,9 @@ The product formula for number fields is taken from mathlib
 
 ## The final statements
 
-`AngularRank/Statements.lean` imports mathlib and the four definition files
-(`Defs`, `AssemblyDefs`, `RealDefs`, `MainDefs`) and nothing else, and states
-the results as propositions:
+`AngularRank/Statements.lean` imports mathlib and the five definition files
+(`Defs`, `AssemblyDefs`, `RealDefs`, `MainDefs`, `IntegerDefs`) and nothing
+else, and states the results as propositions:
 
 ```lean
 /-- Theorem 1.2 of the paper: the angular rank theorem. -/
@@ -32,11 +38,32 @@ def DistinctDotProducts : Prop :=
   ∀ C : ℝ, SzemerediTrotter C → FreimanLemma →
     ∃ c : ℝ, 0 < c ∧ ∀ P : Finset (ℝ × ℝ), 2 ≤ P.card →
       c * (P.card : ℝ) ^ (3 / 4 : ℝ) ≤ ((dotSet P).card : ℝ)
+
+/-- Theorem 1.4 of the paper: rank and height for the directions of integer
+vectors. -/
+def RankHeightInteger : Prop :=
+  ∀ (n : ℕ) (a b : Fin n → ℤ), 2 ≤ n →
+    BandConfiguration (RingHom.id ℝ)
+      (fun i => dirX (a i) (b i)) (fun i => dirY (a i) (b i)) →
+    (n : ℝ) * ((n : ℝ) - 1) * (Real.log 3 / 2) ≤
+      5 * (mulRank (cosineSet (RingHom.id ℝ)
+        (fun i => dirX (a i) (b i)) (fun i => dirY (a i) (b i))) : ℝ) *
+        ∑ i, Real.log ((a i : ℝ) ^ 2 + (b i : ℝ) ^ 2)
+
+/-- Theorem 1.3 of the paper (integer points), from Freiman's lemma. -/
+def DistinctDotProductsInteger : Prop :=
+  FreimanLemma →
+    ∃ c : ℝ, 0 < c ∧ ∀ (P : Finset (ℝ × ℝ)) (X : ℝ), 2 ≤ P.card → 1 ≤ X →
+      (∀ p ∈ P, ∃ a b : ℤ, p = ((a : ℝ), (b : ℝ)) ∧ |(a : ℝ)| ≤ X ∧ |(b : ℝ)| ≤ X) →
+      c * (P.card : ℝ) ≤
+        ((dotSet P).card : ℝ) * Real.log (2 * X) * Real.log (2 * (P.card : ℝ))
 ```
 
-together with `DistinctDotProductsRational` (Theorem 1.1 for point sets with
-rational coordinates) and `RationalSlopeBound` (Remark 4.4: `n ≤ 420 ρ²` for
-directions of rational slope). `AngularRank/Verify.lean` proves the four
+Here `dirX a b` and `dirY a b` are the coordinates of the unit vector in the
+direction of the integer vector `(a, b)`. The file also contains
+`DistinctDotProductsRational` (Theorem 1.1 for point sets with rational
+coordinates) and `RationalSlopeBound` (Remark 4.4: `n ≤ 420 ρ²` for
+directions of rational slope). `AngularRank/Verify.lean` proves the six
 propositions:
 
 | Proposition | Proof | Hypotheses |
@@ -45,6 +72,8 @@ propositions:
 | `Statements.RationalSlopeBound` | `verified_rational_slope_bound` | none |
 | `Statements.DistinctDotProducts` | `verified_distinct_dot_products` | Szemerédi–Trotter, Freiman |
 | `Statements.DistinctDotProductsRational` | `verified_distinct_dot_products_rational` | Szemerédi–Trotter, Freiman |
+| `Statements.RankHeightInteger` | `verified_rank_height_integer` | none |
+| `Statements.DistinctDotProductsInteger` | `verified_distinct_dot_products_integer` | Freiman |
 
 The two statements for rational directions and rational points do not use
 Section 6 or Lemma 4.3: there the finite places suffice.
@@ -130,6 +159,9 @@ Names are relative to `AngularRank`. Those of Section 5 lie further inside
 | Section 7 | `distinct_dot_products_of_rank_bound` | `Reduction.lean` |
 | Theorems 1.1 and 1.2 | `distinct_dot_products`, `angular_rank_theorem` | `MainTheorem.lean` |
 | Theorem 1.1 for rational points | `distinct_dot_products_rational` | `RationalPoints.lean` |
+| Proposition 8.1 (one budget), with defect zero | `Budgets.gap_trace`, `Budgets.zero_defect_budget` | `ZeroDefectBudget.lean` |
+| Theorem 1.4 (rank and height) | `IntegerHeight.local_matching`, `IntegerHeight.sum_matching`, `IntegerHeight.rank_bound`, `rank_height_integer` | `IntegerHeights.lean`, `IntegerRank.lean`, `IntegerPoints.lean` |
+| Theorem 1.3 (integer points) | `Reduction.integer_pin`, `Reduction.integer_sector_sum`, `distinct_dot_products_integer` | `IntegerPrefix.lean`, `IntegerPoints.lean` |
 
 ## Constants
 
@@ -140,6 +172,9 @@ the paper. The constant of Theorem 4.2 obtained here is
 of the Szemerédi–Trotter theorem and a rank bound `n ≤ K ρ²`, one gets
 `c = 1 / (24^{3/4} √(A B))` with `A = (3 max(1, C))²` and
 `B = 4 √(max(1, K))`. For directions of rational slope `K = 420`.
+Theorem 1.3 holds with `c = 1/5760`: for the first `j` rays the proof gives
+`j h_j ≤ 120 t log(2X)`, the harmonic sum costs a factor `2 log(2|P|)`, and
+the choice of the sector costs `24`.
 
 ## Differences from the text of the paper
 
@@ -206,6 +241,18 @@ Section 4:
   independence. The case in which all coordinates are algebraic is treated
   first.
 
+Section 8:
+
+* Proposition 8.1 is formalized for certificates with defect zero, which is
+  the case used; the factor `n` of the matching budget is cancelled before
+  the heights are inserted.
+* The local height of a direction at a finite place is
+  `log max(1, |x_i|_v, |y_i|_v)`, bounded through `N_i x_i² = a_i²` and
+  `N_i y_i² = b_i²`; this also covers a zero coordinate. The vectors need not
+  be primitive.
+* In the proof of Theorem 1.3 the bound for the `j`-th occupancy is written
+  uniformly as `j h_j ≤ 120 t log(2X)`, including `j = 1`.
+
 Section 5:
 
 * The forest stores the occupied orbits up to a finite cutoff that is
@@ -227,10 +274,11 @@ Section 6:
 
 ## How the statements were fixed
 
-The four definition files, and the statements of the main theorems
+The five definition files, and the statements of the main theorems
 (Proposition 3.4, Auerbach's lemma, Theorems 4.1 and 4.2, Lemma 4.3, the
-theorems of Sections 4.3 and 4.4, Remark 4.4, the reduction, and the final
-theorems), were written before their proofs and were not changed
+theorems of Sections 4.3 and 4.4, Remark 4.4, the reduction, Theorems 1.3
+and 1.4, and the final theorems), were written before their proofs and were
+not changed
 afterwards, apart from imports. The statements of the intermediate lemmas
 were written together with their proofs. `Statements.lean` and
 `Verify.lean` make the final statements independent of every proof file.
@@ -260,10 +308,11 @@ and there is no `sorry` warning.
 
 ```
 AngularRank/Statements.lean, Verify.lean, Check.lean   final statements and axiom reports
-AngularRank/Defs.lean, AssemblyDefs.lean, RealDefs.lean, MainDefs.lean   definitions
+AngularRank/Defs.lean, AssemblyDefs.lean, RealDefs.lean, MainDefs.lean, IntegerDefs.lean   definitions
 AngularRank/Rays.lean … Reduction.lean, RationalPoints.lean, MainTheorem.lean   Sections 2 and 7
 AngularRank/Basic.lean … TwoBudgets.lean, Auerbach.lean, Spreading.lean, Forest.lean, Example.lean   Section 3
 AngularRank/Places.lean … Real.lean, Specialization*.lean, CosineRelations.lean, RationalSlopes.lean   Section 4
 AngularRank/Local*.lean, Finite*.lean   Section 5
 AngularRank/Grid*.lean, Whitney*.lean, InfinitePlaces.lean   Section 6
+AngularRank/ZeroDefectBudget.lean, Integer*.lean   Section 8
 ```

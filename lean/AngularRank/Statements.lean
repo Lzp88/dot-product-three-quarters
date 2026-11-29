@@ -1,13 +1,14 @@
 import AngularRank.MainDefs
 import AngularRank.RealDefs
+import AngularRank.IntegerDefs
 
 /-!
 # The final statements, written with the definitions only
 
-This file imports mathlib and the four definition files of the project
-(`Defs`, `AssemblyDefs`, `RealDefs`, `MainDefs`) and nothing else. It restates
-the final theorems as propositions, so that their meaning can be read without
-looking at any proof file. `AngularRank/Verify.lean` checks that the proved
+This file imports mathlib and the five definition files of the project
+(`Defs`, `AssemblyDefs`, `RealDefs`, `MainDefs`, `IntegerDefs`) and nothing
+else. It restates the final theorems as propositions, so that their meaning
+can be read without looking at any proof file. `AngularRank/Verify.lean` checks that the proved
 theorems have exactly these statements.
 -/
 
@@ -42,5 +43,24 @@ def RationalSlopeBound : Prop :=
   ∀ (n : ℕ) (x y : Fin n → ℝ), 2 ≤ n → BandConfiguration (RingHom.id ℝ) x y →
     (∀ i, ∃ a b : ℤ, (a ≠ 0 ∨ b ≠ 0) ∧ (b : ℝ) * x i = (a : ℝ) * y i) →
     (n : ℝ) ≤ 420 * (mulRank (cosineSet (RingHom.id ℝ) x y) : ℝ) ^ 2
+
+/-- Theorem 1.4 of the paper: rank and height for the directions of integer
+vectors. -/
+def RankHeightInteger : Prop :=
+  ∀ (n : ℕ) (a b : Fin n → ℤ), 2 ≤ n →
+    BandConfiguration (RingHom.id ℝ)
+      (fun i => dirX (a i) (b i)) (fun i => dirY (a i) (b i)) →
+    (n : ℝ) * ((n : ℝ) - 1) * (Real.log 3 / 2) ≤
+      5 * (mulRank (cosineSet (RingHom.id ℝ)
+        (fun i => dirX (a i) (b i)) (fun i => dirY (a i) (b i))) : ℝ) *
+        ∑ i, Real.log ((a i : ℝ) ^ 2 + (b i : ℝ) ^ 2)
+
+/-- Theorem 1.3 of the paper (integer points), from Freiman's lemma. -/
+def DistinctDotProductsInteger : Prop :=
+  FreimanLemma →
+    ∃ c : ℝ, 0 < c ∧ ∀ (P : Finset (ℝ × ℝ)) (X : ℝ), 2 ≤ P.card → 1 ≤ X →
+      (∀ p ∈ P, ∃ a b : ℤ, p = ((a : ℝ), (b : ℝ)) ∧ |(a : ℝ)| ≤ X ∧ |(b : ℝ)| ≤ X) →
+      c * (P.card : ℝ) ≤
+        ((dotSet P).card : ℝ) * Real.log (2 * X) * Real.log (2 * (P.card : ℝ))
 
 end AngularRank.Statements

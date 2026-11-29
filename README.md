@@ -16,6 +16,16 @@ with an absolute constant. The previous exponents were
 `2/3 + 7/1425` (Kokkinos, Discrete Math. 2027), and `2/3 + 1/3057`
 (Hanson–Roche-Newton–Senger, J. Lond. Math. Soc. 2023).
 
+**Integer points.** For every finite `P ⊂ ℤ²` with `N ≥ 2` points whose
+coordinates are at most `X` in absolute value,
+
+```
+|{p·q : p, q ∈ P}| ≫ N / (log(2X) · log(2N)).
+```
+
+This is nearly linear when `X` is polynomial in `N`, and sharp up to the two
+logarithms for the grid.
+
 ## How the proof goes
 
 Let `P` have `N` points on `D` rays through the origin, inside a sector of
@@ -42,16 +52,27 @@ angle `π/6`, and let `t` be the number of dot products.
   main result uses only the finite places.
 * A bound `D ≪ ρ^β` with `1 < β ≤ 2` would give the exponent
   `(2β − 1)/(3β − 2)`. We do not know whether any `β < 2` holds.
+* For the directions of integer vectors the rank enters linearly: if
+  `v_1, …, v_n ∈ ℤ²` have distinct directions in an arc of width `π/6`, then
+  `(log 3 / 2) · n(n−1) ≤ 5ρ · Σ log |v_i|²`. The second budget is replaced
+  by the heights of the vectors: at a prime the negative part of the local
+  matrix is bounded by the valuations of the norms, and a matching uses
+  every vector once. With the reduction above this gives the bound for
+  integer points, without the Szemerédi–Trotter theorem. For real
+  directions the heights are not under control, and this is what separates
+  `3/4` from a nearly linear bound.
 
 ## Status
 
-This is a preprint. It has not been peer reviewed. The proofs of both
-theorems are formalized in Lean 4 in [`lean/`](lean/): the angular rank
-theorem with no hypothesis, and the main theorem with the
-Szemerédi–Trotter theorem and Freiman's lemma as hypotheses, since neither
-is available in mathlib. For point sets with rational coordinates the
-formal proof uses only the finite places. The remarks other than Remark
-4.4 and the examples of the introduction are not formalized. The scripts in
+This is a preprint. It has not been peer reviewed. The proofs of the four
+theorems of the introduction are formalized in Lean 4 in [`lean/`](lean/):
+the angular rank theorem and the rank–height theorem with no hypothesis,
+the main theorem with the Szemerédi–Trotter theorem and Freiman's lemma as
+hypotheses, and the theorem for integer points with Freiman's lemma as a
+hypothesis, since mathlib contains neither. For point sets with rational
+coordinates the formal proof of the main theorem uses only the finite
+places. The remarks other than Remark 4.4 and the examples of the
+introduction are not formalized. The scripts in
 [`checks/`](checks/) test the statements of the paper on examples; they
 are consistency tests, not a proof. Comments and corrections are welcome: please open an issue.
 
@@ -69,8 +90,8 @@ checks/   Python scripts testing statements of the paper on examples
   check_grid.py            Section 6: the random dyadic grid, by simulation
   results/                 captured outputs of the five scripts
   README.md                what each script tests and what it does not
-lean/     Lean 4 / mathlib formalization of the proofs of Theorems 1.1 and
-          1.2 (see lean/README.md)
+lean/     Lean 4 / mathlib formalization of the proofs of Theorems 1.1 to
+          1.4 (see lean/README.md)
 ```
 
 ## Reproducing

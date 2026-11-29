@@ -23,6 +23,11 @@ import AngularRank.GridPlane
 import AngularRank.GridProfile
 import AngularRank.GridShift
 import AngularRank.InfinitePlaces
+import AngularRank.IntegerDefs
+import AngularRank.IntegerHeights
+import AngularRank.IntegerPoints
+import AngularRank.IntegerPrefix
+import AngularRank.IntegerRank
 import AngularRank.LocalCertificate
 import AngularRank.LocalHistory
 import AngularRank.LocalLevels
@@ -73,6 +78,7 @@ import AngularRank.WhitneyOccupancy
 import AngularRank.WhitneyPacking
 import AngularRank.WhitneyProjection
 import AngularRank.WhitneyStatistics
+import AngularRank.ZeroDefectBudget
 
 /-!
 # Distinct dot products and the multiplicative rank of directions

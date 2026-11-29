@@ -65,7 +65,10 @@ Erd\H{o}s--Tur\'an bound on prime factors of pairwise sums: the product
 formula, a positive semidefinite correction at every place, and two
 budgets paid for by the rank. The infinite places are new; there we
 replace residue classes by the cells of a random dyadic grid in the
-plane.
+plane. For points with integer coordinates of absolute value at most
+$X$ the second budget can be replaced by the heights of the
+directions, the rank then enters linearly, and we obtain the nearly
+linear bound $\gg|P|/(\log(2X)\log(2|P|))$.
 \end{abstract}
 \maketitle
 
@@ -165,6 +168,50 @@ Theorem~\ref{thm:angular} is an analogue over the Gaussian integers of
 the Erd\H{o}s--Tur\'an problem on prime factors of pairwise sums,
 discussed below, where no exponent below $2$ is known either.
 
+For integer points the method gives much more, and neither the
+Szemer\'edi--Trotter theorem nor the infinite places are needed.
+
+\begin{theorem}[Integer points]\label{thm:integer}
+Let $P\subset\Z^2$ be a finite set of $N\ge2$ points whose coordinates
+are at most $X$ in absolute value. Then
+\[
+ |\DotSet(P)|\gg\frac{N}{\log(2X)\,\log(2N)} .
+\]
+\end{theorem}
+
+For the grid $\{1,\ldots,m\}^2$ the dot products are positive integers
+at most $2m^2$, so Theorem~\ref{thm:integer} is sharp up to the two
+logarithms. It follows, by the reduction of
+Section~\ref{sec:reduction}, from a version of
+Theorem~\ref{thm:angular} for the directions of integer vectors, in
+which the rank enters linearly and the price is the size of the
+vectors.
+
+\begin{theorem}[Rank and height]\label{thm:height}
+Let $v_1,\ldots,v_n\in\Z^2$, $n\ge2$, be nonzero vectors whose
+directions are distinct and lie in an arc of width at most $\pi/6$,
+and let $\rho$ be the multiplicative rank of the cosines of the angles
+between them. Then
+\[
+ \frac{\log3}2\,n(n-1)\le5\rho\sum_{i=1}^n\log|v_i|^2 .
+\]
+In particular, $n\le1+10\rho\log R$ if $|v_i|^2\le R$ for all $i$.
+\end{theorem}
+
+The directions of the grid, for which $D\asymp\rho\log\rho$, show that
+Theorem~\ref{thm:height} is sharp up to the constant. In the proof of
+Theorem~\ref{thm:angular} the rank is paid for twice
+(Proposition~\ref{prop:abstract}). For integer vectors the second
+payment is unnecessary: at a prime $p$ the negative part of the local
+matrix is bounded by the $p$-adic valuations of the norms $|v_i|^2$, a
+matching uses every vector once, and the sum over $p$ is the height.
+For real directions we have no such bound: after the passage to
+algebraic coordinates neither the heights nor the degree of the field
+are under control, and the second budget is what replaces them. In
+this sense the height is what separates the exponent $2$ of
+Theorem~\ref{thm:angular} from the exponent $1$, and the exponent $3/4$
+of Theorem~\ref{thm:main} from a nearly linear bound.
+
 The inequality $t\gg h\sqrt D$ for $h$ points on each of $D$ rays,
 through which we prove \eqref{eq:second}, is itself an arithmetic
 statement in disguise: applied to the sets $\{q^ku_i:0\le k<s\}$, it
@@ -220,7 +267,9 @@ two-budget proposition and two lemmas on signed forests; that section
 contains no number theory. In Section~\ref{sec:proof12} we prove
 Theorem~\ref{thm:angular} from two local theorems, which we prove in
 Sections~\ref{sec:finite} and \ref{sec:grid}.
-Section~\ref{sec:main} completes the proof of Theorem~\ref{thm:main}.
+Section~\ref{sec:main} completes the proof of Theorem~\ref{thm:main},
+and Section~\ref{sec:integer} contains the proofs of
+Theorems~\ref{thm:integer} and \ref{thm:height}.
 
 Throughout, logarithms are natural. We write $\one$ for the all-ones
 vector, $\one^\perp$ for the space of zero-sum vectors, and
@@ -1648,6 +1697,132 @@ products into a small multiplicative rank, and the angular rank
 theorem. Only the last one is arithmetic, and the exponent $3/4$ is
 exactly its exponent $2$.
 
+\section{Integer points}\label{sec:integer}
+
+In the proof of Proposition~\ref{prop:abstract} the quadratic and the
+joint budget serve only to bound the quantity $\cJ$. For the directions
+of integer vectors $\cJ$ can be bounded directly, and one factor $\rho$
+disappears. We first record what that proof gives without these two
+budgets.
+
+\begin{proposition}[One budget]\label{prop:onebudget}
+Let $(W_\ell)_{\ell\in\cL}$ be a finite family of real symmetric
+$n\times n$ matrices with zero diagonal, $n\ge2$, with weights
+$\mu_\ell>0$. For each $\ell$ let $Q_\ell\succeq0$ and $\delta_\ell\ge0$
+satisfy \eqref{eq:cert-trace}, with the same constants $0\le\theta<1$
+and $C_1\ge1$. Put $Q=\sum_\ell\mu_\ell Q_\ell$ and
+$F=-\sum_\ell\mu_\ell W_\ell$, and suppose that $Q_{ij}\le-g$ and
+$F_{ij}\ge0$ for $i\ne j$, where $g>0$, and that
+$\dim_\R\operatorname{span}\{W_\ell:\ell\in\cL\}\le\rho$. Then
+\[
+ (1-\theta)\,g\,n(n-1)
+ \le2C_1\,\rho\sum_\ell\mu_\ell\,\mm_-(W_\ell)
+ +C_1\,n\sum_\ell\mu_\ell\delta_\ell .
+\]
+\end{proposition}
+\begin{proof}
+We use the notation of the proof of Proposition~\ref{prop:abstract}.
+The inequalities $G\le T$ and $\one^TQ\one\le T$ of \eqref{eq:TG} use
+only $Q\succeq0$ and $Q_{ij}\le-g$, and the matching budget
+\eqref{eq:match} uses only $F_{ij}\ge0$ and Lemma~\ref{lem:maximal}.
+Summing \eqref{eq:cert-trace} with the weights $\mu_\ell$ therefore
+gives
+\[
+ (1-\theta)\,T\le C_1\sum_\ell\mu_\ell\,\mm(W_\ell)+C_1n\delta_*
+ \le\frac{2C_1\rho}n\,\cJ+C_1n\delta_* ,
+\]
+and $T\ge G\ge gn(n-1)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:height}]
+Write $N_i=|v_i|^2$ and $u_i=v_i/\sqrt{N_i}$. The $u_i$ are unit
+vectors in the band, so we are in the situation of
+Section~\ref{sec:proof12}. The field $L\subset\R$ generated by their
+coordinates is contained in $\Q(\sqrt{N_1},\ldots,\sqrt{N_n})$; let $d$
+be its degree. As in Remark~\ref{rem:rational}, $L$ is totally real and
+every embedding of $L$ maps each $u_i$ to $\pm u_i$, hence $c_{ij}$ to
+$\pm c_{ij}$ and $\Delta_{ij}$ to $\pm\Delta_{ij}$, and we take for
+$\cL$ the finite primes only, with the certificates $(Q_{\fp},0)$ of
+Theorem~\ref{thm:finite}, whose constants are $(\frac12,\frac52,6)$.
+The product formula \eqref{eq:product}, applied to $c_{ij}$ and to
+$c_{ij}/\Delta_{ij}$ as in Section~\ref{sec:proof12}, gives for
+$i\ne j$
+\[
+ \sum_{\fp}\mu_{\fp}W_{\fp}(i,j)=-dF_{ij}\le0,\qquad
+ \sum_{\fp}\mu_{\fp}Q_{\fp}(i,j)\le-dg,
+\]
+and the span of the $W_{\fp}$ has dimension at most $\rho$.
+Proposition~\ref{prop:onebudget}, with $dg$ in place of $g$ and all
+$\delta_\ell=0$, gives
+\begin{equation}\label{eq:one-height}
+ \frac{dg}2\,n(n-1)\le5\rho\sum_{\fp}\mu_{\fp}\,\mm_-(W_{\fp}) .
+\end{equation}
+Now $c_{ij}=(v_i\cdot v_j)/\sqrt{N_iN_j}$, and $v_i\cdot v_j$ is a
+nonzero integer. Hence, for $i\ne j$,
+\[
+ W_{\fp}(i,j)=\ord_{\fp}(v_i\cdot v_j)-\tfrac12\ord_{\fp}(N_i)
+ -\tfrac12\ord_{\fp}(N_j)
+ \ge-\tfrac12\bigl(\ord_{\fp}(N_i)+\ord_{\fp}(N_j)\bigr).
+\]
+A matching contains every index at most once, so
+$\mm_-(W_{\fp})\le\frac12\sum_i\ord_{\fp}(N_i)$, and by
+\eqref{eq:product} for the positive integer $N_i$,
+\[
+ \sum_{\fp}\mu_{\fp}\,\mm_-(W_{\fp})
+ \le\frac12\sum_i\sum_{\fp}\log N\fp\,\ord_{\fp}(N_i)
+ =\frac d2\sum_i\log N_i .
+\]
+With \eqref{eq:one-height} this is the theorem, since
+$g=\frac12\log3$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:integer}]
+As in Sections~\ref{sec:reduction} and \ref{sec:main} we may assume
+that $0\notin P$ and that $P$ lies in a sector of angle $\pi/6$, at
+the cost of replacing $N$ by a number that is at least $N/24$; the
+points are still integer points. We use the notation of
+Section~\ref{sec:reduction} and order the occupancies as
+$h_1\ge\cdots\ge h_D$. As in the proof of Lemma~\ref{lem:prefix},
+$h_1\le t$, and for $2\le j\le D$ we keep exactly $h_j$ points on each
+of the first $j$ rays; by Lemma~\ref{lem:rank-cost} the cosines of
+these $j$ directions have multiplicative rank $\rho_j\le2t/h_j$. Each
+of the $j$ rays contains a point of $P$, which is an integer vector $v$
+with $|v|^2\le2X^2$. Theorem~\ref{thm:height} gives
+\[
+ \frac{\log3}2\,j(j-1)\le5\rho_j\,j\log(2X^2)
+ \le\frac{20\,t}{h_j}\,j\log(2X),
+\]
+that is, $h_j\le37\,t\log(2X)/(j-1)$. Summing,
+\[
+ N=\sum_{j=1}^Dh_j\le t+37\,t\log(2X)\sum_{j=1}^{D-1}\frac1j
+ \le t\bigl(1+37\log(2X)(1+\log D)\bigr)\ll t\log(2X)\log(2N),
+\]
+because $D\le N$.
+\end{proof}
+
+\begin{remark}\label{rem:integer-scope}
+Multiplying a point by a positive integer does not change its
+direction, so Theorem~\ref{thm:integer} also holds, with another
+constant, for points with rational coordinates whose numerators and
+denominators are at most $X$. Both theorems of this section are sharp
+up to constants and logarithms for the grid $\{1,\ldots,m\}^2$: its
+directions in the sector considered in the introduction satisfy
+$D\asymp\rho\log\rho$ with $|v_i|^2\le2m^2$, and its dot products are
+positive integers at most $2m^2$.
+\end{remark}
+
+\begin{remark}[Heights]\label{rem:heights}
+The proof of Theorem~\ref{thm:height} uses the integrality of the
+vectors only to bound $\sum_{\fp}\mu_{\fp}\mm_-(W_{\fp})$ by the
+heights $\sum_i\log N_i$. For real directions, after the
+specialization of Section~\ref{sec:proof12}, we have no such bound,
+and in Proposition~\ref{prop:abstract} the quadratic and the joint
+budget bound $\cJ$ instead, at the cost of the second factor $\rho$.
+So the exponent $2$ of Theorem~\ref{thm:angular}, and with it the
+exponent $3/4$, is the price of not controlling the heights. We do not
+know whether it can be lowered.
+\end{remark}
+
 \subsection*{Use of artificial intelligence}
 The initial ideas and the research direction are due to the author.
 The finite-place construction and the two-budget strategy adapt the
@@ -1661,11 +1836,12 @@ checking the arguments, and in preparing this manuscript. The scripts
 that accompany this article test its statements on examples, in exact
 arithmetic for Sections~\ref{sec:reduction}, \ref{sec:budgets}, and
 \ref{sec:finite} and by simulation for Section~\ref{sec:grid}; they
-are not a formal verification. Theorems~\ref{thm:main}
-and~\ref{thm:angular} have been formalized in Lean~4 over
-\texttt{mathlib}, the former assuming the Szemer\'edi--Trotter theorem
-\cite{ST} and Freiman's lemma \cite[Lemma 5.13]{TV}, which
-\texttt{mathlib} does not contain; the examples and the remarks other
+are not a formal verification. The four theorems of the introduction
+have been formalized in Lean~4 over \texttt{mathlib}. There
+Theorem~\ref{thm:main} assumes the Szemer\'edi--Trotter theorem
+\cite{ST} and Freiman's lemma \cite[Lemma 5.13]{TV}, and
+Theorem~\ref{thm:integer} assumes Freiman's lemma, since
+\texttt{mathlib} contains neither. The examples and the remarks other
 than Remark~\ref{rem:rational} are not formalized. The author takes full responsibility for the
 correctness and integrity of this article. Sources, check scripts, and
 the formalization are available at
