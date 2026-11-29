@@ -68,7 +68,9 @@ theorem rank_height_integer {n : ℕ} (hn : 2 ≤ n) (a b : Fin n → ℤ)
     simpa only [dirY, ← castN] using clear_denom i (b i)
   simpa only [sets, castN] using IntegerHeight.field_bound hn conf hr hb N a b hN hx hy
 
-/-- **Theorem 1.3 (integer points).** Assume Freiman's lemma.
+/-- **Integer points, with two logarithms.** A weaker form of Theorem 1.3,
+proved first (see `RationalDirections.lean` for the theorem itself). Assume
+Freiman's lemma.
 There is `c > 0` such that every finite set `P` of at least two points of
 `ℤ²` whose coordinates are at most `X` in absolute value has at least
 `c |P| / (log (2X) · log (2|P|))` dot products. -/

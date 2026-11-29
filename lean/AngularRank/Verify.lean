@@ -3,6 +3,7 @@ import AngularRank.MainTheorem
 import AngularRank.RationalPoints
 import AngularRank.RationalSlopes
 import AngularRank.IntegerPoints
+import AngularRank.RationalDirections
 
 /-!
 # The proved theorems have the statements of `Statements.lean`
@@ -31,8 +32,13 @@ theorem verified_rational_slope_bound : Statements.RationalSlopeBound :=
 theorem verified_rank_height_integer : Statements.RankHeightInteger :=
   fun _ a b hn hconf => rank_height_integer hn a b hconf
 
-/-- Theorem 1.3 (integer points), from Freiman's lemma; the
+/-- Theorem 1.3 (rational directions), from Freiman's lemma; the
 Szemerédi–Trotter theorem is not used. -/
+theorem verified_distinct_dot_products_rational_directions :
+    Statements.DistinctDotProductsRationalDirections :=
+  fun hFreiman => distinct_dot_products_rational_directions hFreiman
+
+/-- Integer points, in the weaker form with two logarithms. -/
 theorem verified_distinct_dot_products_integer : Statements.DistinctDotProductsInteger :=
   fun hFreiman => distinct_dot_products_integer hFreiman
 

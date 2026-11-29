@@ -55,7 +55,19 @@ def RankHeightInteger : Prop :=
         (fun i => dirX (a i) (b i)) (fun i => dirY (a i) (b i))) : ℝ) *
         ∑ i, Real.log ((a i : ℝ) ^ 2 + (b i : ℝ) ^ 2)
 
-/-- Theorem 1.3 of the paper (integer points), from Freiman's lemma. -/
+/-- Theorem 1.3 of the paper (rational directions), from Freiman's lemma:
+every point is a nonnegative multiple of an integer vector with coordinates
+at most `B` in absolute value. -/
+def DistinctDotProductsRationalDirections : Prop :=
+  FreimanLemma →
+    ∃ c : ℝ, 0 < c ∧ ∀ (P : Finset (ℝ × ℝ)) (B : ℝ), 2 ≤ P.card → 1 ≤ B →
+      (∀ p ∈ P, ∃ (a b : ℤ) (s : ℝ), 0 ≤ s ∧ p = (s * (a : ℝ), s * (b : ℝ)) ∧
+        |(a : ℝ)| ≤ B ∧ |(b : ℝ)| ≤ B) →
+      c * (P.card : ℝ) ≤ ((dotSet P).card : ℝ) * Real.log (2 * B)
+
+/-- Integer points, in the weaker form with the additional factor
+`log (2 |P|)`, from Freiman's lemma. It is a consequence of
+`DistinctDotProductsRationalDirections`; it was proved first and is kept. -/
 def DistinctDotProductsInteger : Prop :=
   FreimanLemma →
     ∃ c : ℝ, 0 < c ∧ ∀ (P : Finset (ℝ × ℝ)) (X : ℝ), 2 ≤ P.card → 1 ≤ X →

@@ -16,15 +16,18 @@ with an absolute constant. The previous exponents were
 `2/3 + 7/1425` (Kokkinos, Discrete Math. 2027), and `2/3 + 1/3057`
 (Hanson–Roche-Newton–Senger, J. Lond. Math. Soc. 2023).
 
-**Integer points.** For every finite `P ⊂ ℤ²` with `N ≥ 2` points whose
-coordinates are at most `X` in absolute value,
+**Rational directions and integer points.** Let `P ⊂ ℝ²` be a finite set
+of `N ≥ 2` points, each a nonnegative multiple of an integer vector whose
+coordinates are at most `X` in absolute value; for instance `P ⊂ ℤ²` with
+coordinates at most `X`. Then
 
 ```
-|{p·q : p, q ∈ P}| ≫ N / (log(2X) · log(2N)).
+|{p·q : p, q ∈ P}| ≫ N / log(2X).
 ```
 
-This is nearly linear when `X` is polynomial in `N`, and sharp up to the two
-logarithms for the grid.
+The points on each ray are arbitrary; only the directions are arithmetic.
+The bound is nearly linear when `X` is polynomial in `N`, and sharp up to
+the logarithm for the grid.
 
 ## How the proof goes
 
@@ -57,8 +60,10 @@ angle `π/6`, and let `t` be the number of dot products.
   `(log 3 / 2) · n(n−1) ≤ 5ρ · Σ log |v_i|²`. The second budget is replaced
   by the heights of the vectors: at a prime the negative part of the local
   matrix is bounded by the valuations of the norms, and a matching uses
-  every vector once. With the reduction above this gives the bound for
-  integer points, without the Szemerédi–Trotter theorem. For real
+  every vector once. With a weighted form of the reduction above (the
+  cosets are fixed once for all prefixes of the rays, which avoids a second
+  logarithm) this gives the bound for rational directions, without the
+  Szemerédi–Trotter theorem. For real
   directions the heights are not under control, and this is what separates
   `3/4` from a nearly linear bound.
 
@@ -68,8 +73,8 @@ This is a preprint. It has not been peer reviewed. The proofs of the four
 theorems of the introduction are formalized in Lean 4 in [`lean/`](lean/):
 the angular rank theorem and the rank–height theorem with no hypothesis,
 the main theorem with the Szemerédi–Trotter theorem and Freiman's lemma as
-hypotheses, and the theorem for integer points with Freiman's lemma as a
-hypothesis, since mathlib contains neither. For point sets with rational
+hypotheses, and the theorem for rational directions with Freiman's lemma
+as a hypothesis, since mathlib contains neither. For point sets with rational
 coordinates the formal proof of the main theorem uses only the finite
 places. The remarks other than Remark 4.4 and the examples of the
 introduction are not formalized. The scripts in

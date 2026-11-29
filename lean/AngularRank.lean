@@ -43,8 +43,11 @@ import AngularRank.Places
 import AngularRank.PrefixSum
 import AngularRank.RankBound
 import AngularRank.RankCost
+import AngularRank.RankIncrements
 import AngularRank.RationalCoordinates
+import AngularRank.RationalDirections
 import AngularRank.RationalPoints
+import AngularRank.RationalRayHeights
 import AngularRank.RationalSlopes
 import AngularRank.Rays
 import AngularRank.Real
@@ -63,6 +66,8 @@ import AngularRank.TotallyRealPlaces
 import AngularRank.TwoBudgets
 import AngularRank.Verify
 import AngularRank.WeakFreiman
+import AngularRank.WeightedPalette
+import AngularRank.WeightedRankCost
 import AngularRank.WhitneyAnnuli
 import AngularRank.WhitneyAverage
 import AngularRank.WhitneyCertificate

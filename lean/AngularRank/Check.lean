@@ -1,5 +1,6 @@
 import AngularRank.Example
 import AngularRank.IntegerPoints
+import AngularRank.RationalDirections
 import AngularRank.Verify
 
 /-!
@@ -15,6 +16,7 @@ Every theorem below must depend only on `propext`, `Classical.choice` and
 #print axioms AngularRank.verified_distinct_dot_products_rational
 #print axioms AngularRank.verified_rational_slope_bound
 #print axioms AngularRank.verified_rank_height_integer
+#print axioms AngularRank.verified_distinct_dot_products_rational_directions
 #print axioms AngularRank.verified_distinct_dot_products_integer
 
 -- Section 3.
@@ -60,3 +62,6 @@ Every theorem below must depend only on `propext`, `Classical.choice` and
 #print axioms AngularRank.Budgets.zero_defect_budget
 #print axioms AngularRank.rank_height_integer
 #print axioms AngularRank.distinct_dot_products_integer
+#print axioms AngularRank.Reduction.weighted_rank_cost
+#print axioms AngularRank.distinct_dot_products_rational_directions
+#print axioms AngularRank.distinct_dot_products_integer_log

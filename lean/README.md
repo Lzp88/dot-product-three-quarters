@@ -9,10 +9,11 @@ four theorems of the introduction of the paper.
   the Szemerédi–Trotter theorem and Freiman's lemma.
 * **Theorem 1.4** (rank and height: for the directions of integer vectors
   the rank enters linearly) is proved with no hypothesis.
-* **Theorem 1.3** (integer points with coordinates at most `X` in absolute
-  value: `|Λ(P)| ≥ c |P| / (log(2X) log(2|P|))`, with `c = 1/5760`) is
-  proved from Freiman's lemma alone; the Szemerédi–Trotter theorem is not
-  used.
+* **Theorem 1.3** (rational directions: if every point is a nonnegative
+  multiple of an integer vector with coordinates at most `X` in absolute
+  value, in particular for such integer points, then
+  `|Λ(P)| ≥ c |P| / log(2X)`, with `c = (log 3)/960`) is proved from
+  Freiman's lemma alone; the Szemerédi–Trotter theorem is not used.
 
 Everything else is proved here, including Auerbach's lemma, the two local
 theorems (Theorems 4.1 and 4.2) and the specialization lemma (Lemma 4.3).
@@ -50,21 +51,23 @@ def RankHeightInteger : Prop :=
         (fun i => dirX (a i) (b i)) (fun i => dirY (a i) (b i))) : ℝ) *
         ∑ i, Real.log ((a i : ℝ) ^ 2 + (b i : ℝ) ^ 2)
 
-/-- Theorem 1.3 of the paper (integer points), from Freiman's lemma. -/
-def DistinctDotProductsInteger : Prop :=
+/-- Theorem 1.3 of the paper (rational directions), from Freiman's lemma. -/
+def DistinctDotProductsRationalDirections : Prop :=
   FreimanLemma →
-    ∃ c : ℝ, 0 < c ∧ ∀ (P : Finset (ℝ × ℝ)) (X : ℝ), 2 ≤ P.card → 1 ≤ X →
-      (∀ p ∈ P, ∃ a b : ℤ, p = ((a : ℝ), (b : ℝ)) ∧ |(a : ℝ)| ≤ X ∧ |(b : ℝ)| ≤ X) →
-      c * (P.card : ℝ) ≤
-        ((dotSet P).card : ℝ) * Real.log (2 * X) * Real.log (2 * (P.card : ℝ))
+    ∃ c : ℝ, 0 < c ∧ ∀ (P : Finset (ℝ × ℝ)) (B : ℝ), 2 ≤ P.card → 1 ≤ B →
+      (∀ p ∈ P, ∃ (a b : ℤ) (s : ℝ), 0 ≤ s ∧ p = (s * (a : ℝ), s * (b : ℝ)) ∧
+        |(a : ℝ)| ≤ B ∧ |(b : ℝ)| ≤ B) →
+      c * (P.card : ℝ) ≤ ((dotSet P).card : ℝ) * Real.log (2 * B)
 ```
 
 Here `dirX a b` and `dirY a b` are the coordinates of the unit vector in the
 direction of the integer vector `(a, b)`. The file also contains
 `DistinctDotProductsRational` (Theorem 1.1 for point sets with rational
 coordinates) and `RationalSlopeBound` (Remark 4.4: `n ≤ 420 ρ²` for
-directions of rational slope). `AngularRank/Verify.lean` proves the six
-propositions:
+directions of rational slope), and `DistinctDotProductsInteger`, a weaker
+form of Theorem 1.3 for integer points with an additional factor
+`log(2|P|)`, which was proved first. `AngularRank/Verify.lean` proves the
+seven propositions:
 
 | Proposition | Proof | Hypotheses |
 | --- | --- | --- |
@@ -73,6 +76,7 @@ propositions:
 | `Statements.DistinctDotProducts` | `verified_distinct_dot_products` | Szemerédi–Trotter, Freiman |
 | `Statements.DistinctDotProductsRational` | `verified_distinct_dot_products_rational` | Szemerédi–Trotter, Freiman |
 | `Statements.RankHeightInteger` | `verified_rank_height_integer` | none |
+| `Statements.DistinctDotProductsRationalDirections` | `verified_distinct_dot_products_rational_directions` | Freiman |
 | `Statements.DistinctDotProductsInteger` | `verified_distinct_dot_products_integer` | Freiman |
 
 The two statements for rational directions and rational points do not use
@@ -161,7 +165,9 @@ Names are relative to `AngularRank`. Those of Section 5 lie further inside
 | Theorem 1.1 for rational points | `distinct_dot_products_rational` | `RationalPoints.lean` |
 | Proposition 8.1 (one budget), with defect zero | `Budgets.gap_trace`, `Budgets.zero_defect_budget` | `ZeroDefectBudget.lean` |
 | Theorem 1.4 (rank and height) | `IntegerHeight.local_matching`, `IntegerHeight.sum_matching`, `IntegerHeight.rank_bound`, `rank_height_integer` | `IntegerHeights.lean`, `IntegerRank.lean`, `IntegerPoints.lean` |
-| Theorem 1.3 (integer points) | `Reduction.integer_pin`, `Reduction.integer_sector_sum`, `distinct_dot_products_integer` | `IntegerPrefix.lean`, `IntegerPoints.lean` |
+| Lemma 8.2 (weighted rank cost) | `Reduction.weighted_rank_cost` | `RankIncrements.lean`, `WeightedPalette.lean`, `WeightedRankCost.lean` |
+| Theorem 1.3 (rational directions) | `Reduction.rational_direction_sector`, `distinct_dot_products_rational_directions`, `distinct_dot_products_integer_log` | `RationalRayHeights.lean`, `RationalDirections.lean` |
+| Integer points with two logarithms (first version) | `Reduction.integer_sector_sum`, `distinct_dot_products_integer` | `IntegerPrefix.lean`, `IntegerPoints.lean` |
 
 ## Constants
 
@@ -172,9 +178,10 @@ the paper. The constant of Theorem 4.2 obtained here is
 of the Szemerédi–Trotter theorem and a rank bound `n ≤ K ρ²`, one gets
 `c = 1 / (24^{3/4} √(A B))` with `A = (3 max(1, C))²` and
 `B = 4 √(max(1, K))`. For directions of rational slope `K = 420`.
-Theorem 1.3 holds with `c = 1/5760`: for the first `j` rays the proof gives
-`j h_j ≤ 120 t log(2X)`, the harmonic sum costs a factor `2 log(2|P|)`, and
-the choice of the sector costs `24`.
+Theorem 1.3 holds with `c = (log 3)/960`: in a sector with `S` points the
+proof gives `(log 3)/2 · S ≤ 20 t log(2X)`, and the choice of the sector
+costs `24`. The first version for integer points, with two logarithms, has
+`c = 1/5760`.
 
 ## Differences from the text of the paper
 
@@ -250,8 +257,12 @@ Section 8:
   `log max(1, |x_i|_v, |y_i|_v)`, bounded through `N_i x_i² = a_i²` and
   `N_i y_i² = b_i²`; this also covers a zero coordinate. The vectors need not
   be primitive.
-* In the proof of Theorem 1.3 the bound for the `j`-th occupancy is written
-  uniformly as `j h_j ≤ 120 t log(2X)`, including `j = 1`.
+* Lemma 8.2 is proved without choosing coset representatives: within each
+  prefix the generators of the first row and then the products of the pins
+  are adjoined to a rational span, every independent insertion contributes a
+  fresh block of dot products, and one summation by parts handles both the
+  increases of the dimension and the identity
+  `Σ_j (h_j − h_{j+1})(j − 1) = S − h_1`.
 
 Section 5:
 
@@ -314,5 +325,5 @@ AngularRank/Basic.lean … TwoBudgets.lean, Auerbach.lean, Spreading.lean, Fores
 AngularRank/Places.lean … Real.lean, Specialization*.lean, CosineRelations.lean, RationalSlopes.lean   Section 4
 AngularRank/Local*.lean, Finite*.lean   Section 5
 AngularRank/Grid*.lean, Whitney*.lean, InfinitePlaces.lean   Section 6
-AngularRank/ZeroDefectBudget.lean, Integer*.lean   Section 8
+AngularRank/ZeroDefectBudget.lean, Integer*.lean, RankIncrements.lean, Weighted*.lean, Rational{RayHeights,Directions}.lean   Section 8
 ```
