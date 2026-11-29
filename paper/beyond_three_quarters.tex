@@ -1,0 +1,2711 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\DotSet}{\Lambda}
+\newcommand{\En}{\mathsf E}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\fM}{\mathfrak M}
+\newcommand{\fm}{\mathfrak m}
+\newcommand{\fb}{\mathfrak b}
+\newcommand{\fv}{\mathfrak v}
+\newcommand{\ba}{\mathbf a}
+\newcommand{\vx}{\mathsf x}
+\newcommand{\vc}{\mathsf c}
+\newcommand{\dd}{\mathsf d}
+\newcommand{\ww}{\mathsf w}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Syl}{Syl}
+\DeclareMathOperator{\hd}{hd}
+\DeclareMathOperator{\pr}{pr}
+\DeclareMathOperator{\mult}{mult}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\title[Dot products beyond the exponent $3/4$]
+{Distinct dot products: beyond the exponent \texorpdfstring{$3/4$}{3/4}}
+\author{Zhipeng Lu}
+\address{Shenzhen MSU--BIT University and Guangdong Laboratory of
+Machine Perception and Intelligent Computing, Shenzhen 518172,
+Guangdong, China}
+\email{zhipeng.lu@hotmail.com}
+\subjclass[2020]{52C10, 11B30, 11D61}
+\keywords{dot products, unit equations, Cayley cubic, additive energy,
+multiplicative rank}
+\date{}
+\begin{document}
+\begin{abstract}
+In \cite{Lu} it was shown that a finite set $P\subset\R^2$ determines
+$\gg|P|^{3/4}$ distinct dot products. We prove that the exponent $3/4$
+is not the limit of the method: there is an explicit absolute constant
+$e>0$ such that $|\{p\cdot q:p,q\in P\}|\gg|P|^{3/4+e}$. The gain is
+extremely small. The new ingredient is a bound for the number of points
+of the Cayley cubic $x^2+y^2+z^2-2xyz=1$ in a set covered by few cosets
+of a multiplicative group of small rank, proved with the theorem of
+Evertse, Schlickewei and Schmidt on unit equations.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+For a finite set $P\subset\R^2$ we write, as in \cite{Lu},
+\[
+ \DotSet(P)=\{p\cdot q:p,q\in P\},\qquad N=|P|,\qquad t=|\DotSet(P)|.
+\]
+Self-pairs are included. It is proved in \cite[Theorem 1.1]{Lu} that
+$t\gg N^{3/4}$ for $N\ge2$. The purpose of this note is to show that
+the exponent $3/4$ can be exceeded.
+
+\begin{theorem}\label{thm:main}
+Put $T_0(x)=x$ and $T_{i+1}(x)=2^{T_i(x)}$ for $i\ge0$, and let
+\[
+ e=\frac1{T_4(1024)} .
+\]
+There is an absolute constant $c_0>0$ such that every finite set
+$P\subset\R^2$ satisfies
+\[
+ |\DotSet(P)|\ge c_0\,|P|^{3/4+e}.
+\]
+\end{theorem}
+
+The number $T_4(1024)$ is a tower of four twos with $1024$ on top, so
+the gain $e$ is extremely small. We have made no attempt to optimize
+it: several steps of the proof are wasteful, and the value of $e$ is
+dictated by the bounds for unit equations that we use, which are
+doubly exponential in the number of terms. We record an explicit value
+only to make clear that every step is effective. The interest of
+Theorem~\ref{thm:main} is that $3/4$, which in \cite{Lu} corresponds
+exactly to the exponent $2$ of the angular rank theorem, is not a
+barrier.
+
+\subsection*{What is used from \texorpdfstring{\cite{Lu}}{[Lu]}}
+We use the angular rank theorem \cite[Theorem 1.2]{Lu}, the directional
+incidence bound \cite[Lemma 2.1]{Lu}, the lemma that dot products pay
+for rank \cite[Lemma 2.3]{Lu}, the prefix argument of
+\cite[Lemma 2.4]{Lu}, and the reduction to a sector of angle $\pi/6$
+from \cite[Sections 2 and 7]{Lu}. Their statements are recalled in
+Section~\ref{sec:inputs}. The inequality $t\gg N^{3/4}$ itself is not
+used as a premise. The other tools are the Szemer\'edi--Trotter theorem
+\cite{ST}, the theorem of Evertse, Schlickewei and Schmidt on linear
+equations in multiplicative groups \cite{ESS}, the
+Balog--Szemer\'edi--Gowers theorem in the graph form of
+\cite[Theorem 2.29]{TV}, and the weak polynomial Freiman--Ruzsa theorem
+over the integers of Gowers, Green, Manners and Tao \cite{GGMT}.
+
+\subsection*{Outline of the proof}
+After the reduction to a sector we write $P=\bigsqcup_iA_ib_i$, where
+the $b_i\in P$ lie on distinct rays and $A_i\subset\R_{>0}$ records
+the points of the $i$th ray. We argue by contradiction and assume
+$t\le N^{3/4+e}$.
+
+\emph{Energy of the full set of dot products}
+(Section~\ref{sec:inputs}). In \cite{Lu} the two inequalities
+$N\ll t\sqrt D$ and $ND\ll t^2$ for the number $D$ of rays give
+$t\gg N^{3/4}$. Here we apply the Szemer\'edi--Trotter theorem with
+weights to the lines $b_i\cdot x=\varsigma/a$, $\varsigma\in\DotSet(P)$,
+$a\in A_i$, and obtain that the radial sets $A_i$ have, on average, a
+large multiplicative energy with the \emph{same} set $\DotSet(P)$.
+Precisely, the normalized energy $\delta$ defined in
+Section~\ref{sec:inputs} satisfies $\delta\gg N^3/t^4$, hence
+$\delta\gg N^{-4e}$ under our assumption; and among the pairs $(a,a')$
+of points on a common ray, each ray being counted with the weight
+$1/h_i$, a proportion at least $\delta/2$ has a ratio $a/a'$ that is a
+ratio of two dot products in at least $\delta t/2$ ways.
+
+\emph{A common group of small rank} (Section~\ref{sec:additive}). An
+iteration of popular differences, the Balog--Szemer\'edi--Gowers
+theorem and the weak polynomial Freiman--Ruzsa theorem turn this into
+structure. Let $u_0>0$ be a small constant. If $e$ is small enough in
+terms of $u_0$ and $N$ is large, we find a subset $P'\subset P$ with
+at least $N^{1-u_0}$ points, with the same number $h$ of points on
+each of its rays, whose radial sets all lie in one group
+$\Gamma_0\le\R_{>0}$ of rank at most $u_0\log N$. Since the dot
+products of $P'$ are covered by at most $t/h$ cosets of $\Gamma_0$, we
+may rescale the base points and obtain at least $N^{1/2-2u_0}$
+points with distinct directions, lying on at most $N^{1/4+5u_0}$
+concentric circles, whose mutual dot products meet at most
+$N^{1/4+5u_0}$ cosets of a group $\Gamma$ of rank at most
+$u_0\log N$.
+
+\emph{Counting on the Cayley cubic} (Section~\ref{sec:counting}). The
+cosines $x,y,z$ of the three angles between three directions satisfy
+$x^2+y^2+z^2-2xyz=1$. The main new statement
+(Theorem~\ref{thm:counts}) is that a finite set $A\subset(0,1)$ which
+meets $B$ cosets of a group of rank $r$ contains at most
+$\exp(C(k)(r+1))B^{2+1/k}$ solutions of this equation, for every fixed
+$k\ge2$. The trivial bound is $B^3$ times the number of solutions in
+three fixed cosets, which is bounded by the unit equation theorem. We
+gain almost a full factor $B$ by following walks of length $k$ in a
+graph whose vertices are the cosets and whose edges are the solutions:
+the end of a walk satisfies one polynomial equation in the group
+elements met along the walk, to which the unit equation theorem
+applies once the cosets of the end point and of the middle coordinates
+are fixed. Most of Section~\ref{sec:counting} is devoted to
+constructing many walks for which this equation is nondegenerate: at
+every step of a walk, the next edge has to avoid the zero sets of
+boundedly many polynomials, and we show that these zero sets contain
+few edges. The same method gives first a bound $B^{1+1/k}$ for a conic
+$x^2+y^2-2cxy=1-c^2$, which is needed in the proof for the cubic.
+
+\emph{Additive structure of the angles} (Section~\ref{sec:angular}).
+On each of the circles the bound for the cubic says that the $m$
+directions determine few triangles up to congruence, which forces the
+set of their angles to have additive energy at least
+$m^{3-\varepsilon}$ for a small constant $\varepsilon>0$. A second
+application of the additive tools puts at least $m^{1-\eta}$ of the
+corresponding points $\exp(\mathrm i\theta)$ into a group of rank at
+most $\eta\log m$, where $\eta>0$ is another small constant.
+
+\emph{Circles with radii in different square classes}
+(Sections~\ref{sec:angular} and \ref{sec:final}). Finally we look at
+the dot products of one fixed point with the points found on the
+circles. The radii of different circles are constructed so that the
+ratios of their squares lie outside $\{\gamma^2:\gamma\in\Gamma\}$, and
+a last application of the unit equation theorem shows that under this
+condition two circles share few cosets of $\Gamma$. Hence at least
+$N^{1/2-C(u_0+\eta)}$ cosets are needed, with an absolute constant
+$C$, while at most $N^{1/4+5u_0}$ are available. For suitable
+constants $u_0$ and $\eta$ this is a contradiction, which proves
+Theorem~\ref{thm:main}.
+
+\section{Notation and conventions}\label{sec:notation}
+
+Logarithms are natural unless a base is written, and we write
+$\exp(x)$ for the exponential function; the letter $e$ is reserved for
+the exponent of Theorem~\ref{thm:main}. Energies and all similar
+quantities count ordered tuples. For real $x$, $\lceil x\rceil$ and
+$\lfloor x\rfloor$ are the usual integer parts.
+
+\subsection*{Sector sets}
+A \emph{sector set} is a finite nonempty set $P\subset\R^2\setminus\{0\}$
+whose points have arguments in an interval of length at most $\pi/6$.
+Any two points $p,p'$ of a sector set satisfy
+$p\cdot p'\ge|p||p'|\cos(\pi/6)>0$, so all dot products are positive.
+A nonempty subset of a sector set is a sector set. For a sector set
+$P$ we always write
+\[
+ P=\bigsqcup_{i=1}^{D}A_ib_i ,\qquad b_i\in P,\qquad
+ 1\in A_i\subset\R_{>0},\qquad h_i=|A_i| ,
+\]
+where $D$ is the number of rays from the origin that meet $P$, the
+point $b_i$ lies on the $i$th ray, and $A_ib_i$ is the set of points
+of $P$ on that ray. Thus $N=|P|=\sum_ih_i$. We call $b_i$ the
+\emph{base point} of the $i$th ray; the decomposition depends on the
+choice of the base points, and we shall change them when it is
+convenient. We keep the notation $\DotSet=\DotSet(P)$ and
+$t=|\DotSet(P)|$.
+
+\subsection*{Rank and cosets}
+The \emph{rank} of an abelian group $G$ is
+$\rk G=\dim_\Q(G\otimes_\Z\Q)$. Subgroups and homomorphic images of $G$
+have rank at most $\rk G$, the rank of a product $G_1\times G_2$ is
+$\rk G_1+\rk G_2$, and adjoining one element to a subgroup of an
+abelian group increases the rank by at most one. For a subgroup
+$G\le\R_{>0}$ the rank is the dimension of the rational vector space
+spanned by $\{\log\gamma:\gamma\in G\}$, and for a subgroup $V$ of
+$(\R,+)$ it is $\dim_\Q\operatorname{span}_\Q V$. A group of finite
+rank $r$ contains a finitely generated subgroup of rank $r$ with
+torsion quotient; this is the notion of rank in \cite{ESS}. Groups of
+finite rank need not be finitely generated and may contain torsion.
+
+If $G$ is a subgroup of a group $G'$ and $A\subset G'$, we write
+$|A/G|$ for the number of cosets of $G$ that meet $A$.
+
+\subsection*{Energies}
+For finite sets $X,Y\subset\R_{>0}$ and $z>0$ we put
+\[
+ r^\times_X(z)=|X\cap zX|,\qquad
+ \En^\times(X,Y)=\sum_{z>0}r^\times_X(z)\,r^\times_Y(z).
+\]
+Thus $r^\times_X(z)$ is the number of pairs $(x,x')\in X^2$ with
+$x=zx'$, and $\En^\times(X,Y)$ is the number of quadruples
+$(x,x',y,y')\in X^2\times Y^2$ with $x/x'=y/y'$. For a finite subset
+$X$ of an abelian group written additively we put
+\[
+ r^+_X(d)=|X\cap(X+d)|,\qquad \En^+(X)=\sum_dr^+_X(d)^2 ,
+\]
+so that $\En^+(X)$ is the number of quadruples in $X^4$ with
+$x_1-x_2=x_3-x_4$, equivalently with $x_1+x_4=x_3+x_2$. Clearly
+$r^\times_X(z)=r^+_{\log X}(\log z)$.
+
+\subsection*{The Cayley polynomial}
+Throughout,
+\[
+ \Phi(x,c,y)=x^2+c^2+y^2-2xcy-1 .
+\]
+It is symmetric in its three variables; we call the second one the
+\emph{middle} variable. For a finite set $A\subset\C$ we write
+\[
+ \cN(A)=\#\{(x,c,y)\in A^3:\Phi(x,c,y)=0\}.
+\]
+
+
+\section{Inputs from \texorpdfstring{\cite{Lu}}{[Lu]} and the energy of the
+set of dot products}\label{sec:inputs}
+
+\subsection{The inputs}
+We use the following four statements.
+
+\begin{itemize}
+\item[(I1)] \emph{Angular rank theorem} \cite[Theorem 1.2]{Lu}. There is
+an absolute constant $K_0\ge1$ with the following property. Let
+$D\ge2$ distinct unit vectors in $\R^2$ be given whose angles lie in an
+interval of width at most $\pi/6$, and let $\rho$ be the rank of the
+subgroup of $\R_{>0}$ generated by the cosines of the angles between
+any two different ones of them. Then $D\le K_0\rho^2$.
+\item[(I2)] \emph{Dot products pay for rank} \cite[Lemma 2.3]{Lu}, in the
+form recorded after its proof in \cite{Lu}. Let $P^\circ$ be a sector set
+that has exactly $h$ points on each of its rays, and let $\rho$ be the
+rank of the group generated by the cosines of the angles between its
+rays. Then $\rho\le2|\DotSet(P^\circ)|/h-2$.
+\item[(I3)] \emph{Directional incidence bound} \cite[Lemma 2.1]{Lu}.
+There is an absolute constant $K_1\ge1$ such that every sector set
+satisfies $ND\le K_1t^2$.
+\item[(I4)] \emph{Szemer\'edi--Trotter theorem} \cite{ST}. There is an
+absolute constant $S_0\ge1$ such that $n$ points and $l$ distinct lines
+in $\R^2$ have at most $S_0(n^{2/3}l^{2/3}+n+l)$ incidences.
+\end{itemize}
+
+In (I2), if $P^\circ=\bigsqcup_iA_ib_i$, then
+$\DotSet(P^\circ)=\bigcup_{i,j}(b_i\cdot b_j)A_iA_j$ and the cosines are the
+numbers $(b_i\cdot b_j)/\sqrt{(b_i\cdot b_i)(b_j\cdot b_j)}$, so (I2) is
+\cite[Lemma 2.3]{Lu} applied to the finite set $\DotSet(P^\circ)$. We put
+\[
+ K_2=\max(1,2\sqrt{K_0}).
+\]
+The next lemma is \cite[Lemma 2.4]{Lu}; we repeat its short proof
+because we need the bound for the individual occupancies, which is
+contained in the proof but not in the statement there.
+
+\begin{lemma}[Prefix estimate]\label{lem:prefix}
+Let $P$ be a sector set whose rays are numbered so that
+$h_1\ge h_2\ge\cdots\ge h_D$. Then
+\[
+ h_j\le\frac{K_2t}{\sqrt j}\quad(1\le j\le D),\qquad
+ N\le2K_2t\sqrt D .
+\]
+\end{lemma}
+\begin{proof}
+The map $a\mapsto(ab_1)\cdot b_1$ is injective on $A_1$ and takes
+values in $\DotSet(P)$, so $h_1\le t\le K_2t$. Let $j\ge2$, and keep
+exactly $h_j$ points of $P$ on each of the first $j$ rays. The
+resulting set $P^\circ$ is a sector set with $j$ rays and $h_j$ points on
+each of them, and $\DotSet(P^\circ)\subset\DotSet(P)$. By (I2) the rank
+$\rho$ of the cosines between its rays satisfies
+$\rho\le2t/h_j-2<2t/h_j$, and by (I1) we have
+$j\le K_0\rho^2\le4K_0t^2/h_j^2$. Hence
+$h_j\le2\sqrt{K_0}\,t/\sqrt j$. Finally
+\[
+ N=\sum_{j=1}^Dh_j\le K_2t\sum_{j=1}^Dj^{-1/2}
+ \le K_2t\int_0^Dx^{-1/2}\,dx=2K_2t\sqrt D. \qedhere
+\]
+\end{proof}
+
+We shall use Lemma~\ref{lem:prefix} and (I3) in the following form.
+Let $P'$ be a nonempty subset of a sector set $P$, with $N'$ points on
+$D'$ rays. Since $P'$ is a sector set and
+$|\DotSet(P')|\le|\DotSet(P)|=t$,
+\begin{equation}\label{eq:dp}
+ N'\le2K_2t\sqrt{D'},\qquad N'D'\le K_1t^2 .
+\end{equation}
+
+\subsection{The normalized energy}
+Let $P=\bigsqcup_iA_ib_i$ be a sector set. We define
+\[
+ \delta=\delta(P)=\frac1{Nt}\sum_{i=1}^D
+ \frac{\En^\times(A_i,\DotSet)}{h_i},\qquad
+ \varSigma=\varSigma(P)=\sum_{i=1}^D\sqrt{h_i}.
+\]
+Replacing the base point $b_i$ by another point of $P$ on the same ray
+replaces $A_i$ by $A_i/a$ for some $a\in A_i$, which does not change
+the functions $r^\times_{A_i}$. Hence $\delta$ and $\varSigma$ do not
+depend on the choice of the base points.
+
+\begin{lemma}\label{lem:delta-range}
+For every sector set, $D/N\le\delta\le1$.
+\end{lemma}
+\begin{proof}
+The term $z=1$ of $\En^\times(A_i,\DotSet)$ is
+$r^\times_{A_i}(1)r^\times_{\DotSet}(1)=h_it$, so every summand in the
+definition of $\delta$ is at least $t$ and $\delta\ge Dt/(Nt)$. On
+the other hand a quadruple $(a,a',\varsigma,\varsigma')$ with
+$a/a'=\varsigma/\varsigma'$ is determined by $a,a',\varsigma$, so
+$\En^\times(A_i,\DotSet)\le h_i^2t$ and
+$\delta\le(Nt)^{-1}\sum_ih_it=1$.
+\end{proof}
+
+\begin{lemma}[Weighted incidences]\label{lem:weighted}
+Let $P\subset\R^2$ be a set of $N$ points, and let finitely many
+distinct lines $l$ be given with weights $\ww(l)\ge0$, not all zero.
+Put $\ww_1=\sum_l\ww(l)$, $\ww_2=\sum_l\ww(l)^2$ and
+$\ww_\infty=\max_l\ww(l)$. Then
+\[
+ \sum_l\ww(l)\,|l\cap P|\le
+ S_0\bigl(6N^{2/3}(\ww_1\ww_2)^{1/3}+N\ww_\infty+\ww_1\bigr).
+\]
+\end{lemma}
+\begin{proof}
+For $u>0$ let $n(u)$ be the number of lines with $\ww(l)\ge u$, and let
+$I(u)$ be the number of incidences of these lines with $P$. Since
+$\ww(l)=\int_0^\infty\mathbf 1_{u\le\ww(l)}\,du$, we have
+\[
+ \sum_l\ww(l)\,|l\cap P|=\int_0^{\ww_\infty}I(u)\,du,\qquad
+ \int_0^{\ww_\infty}n(u)\,du=\ww_1 .
+\]
+By (I4), $I(u)\le S_0(N^{2/3}n(u)^{2/3}+N+n(u))$. The last two terms
+integrate to $N\ww_\infty+\ww_1$. For the first term we use
+$n(u)\le\ww_1/u$ and $n(u)\le\ww_2/u^2$. With $u_*=\ww_2/\ww_1$,
+\[
+ \int_0^\infty n(u)^{2/3}\,du
+ \le\int_0^{u_*}\Bigl(\frac{\ww_1}u\Bigr)^{2/3}du
+ +\int_{u_*}^\infty\Bigl(\frac{\ww_2}{u^2}\Bigr)^{2/3}du
+ =3\ww_1^{2/3}u_*^{1/3}+3\ww_2^{2/3}u_*^{-1/3}
+ =6(\ww_1\ww_2)^{1/3}.
+\]
+This proves the lemma.
+\end{proof}
+
+\begin{proposition}[Energy of the full set of dot products]
+\label{prop:energy}
+Every sector set satisfies
+\[
+ \delta\ge c_{\mathrm{en}}\frac{N^3}{t^4},\qquad
+ c_{\mathrm{en}}=\frac1{27K_2^2(18S_0)^3}.
+\]
+\end{proposition}
+\begin{proof}
+Number the rays so that $h_1\ge\cdots\ge h_D$.
+
+\emph{Step 1: a weighted family of lines.} For $1\le i\le D$ and
+$z\in\DotSet/A_i=\{\varsigma/a:\varsigma\in\DotSet,\ a\in A_i\}$ let $l_{i,z}$ be
+the line $\{x\in\R^2:b_i\cdot x=z\}$, with weight
+\[
+ \ww(l_{i,z})=h_i^{-1/2}\,\#\{a\in A_i:az\in\DotSet\}.
+\]
+These lines are distinct: for a fixed $i$ they are parallel and
+different, and for different $i$ their normal vectors $b_i$ are not
+proportional. Let $x\in P$ and $1\le i\le D$, and put $z=b_i\cdot x$.
+For every $a\in A_i$ the number $az=(ab_i)\cdot x$ is a dot product of
+two points of $P$, so $z\in\DotSet/A_i$, the point $x$ lies on
+$l_{i,z}$, and $\ww(l_{i,z})=h_i^{-1/2}h_i=\sqrt{h_i}$. For each $i$ the
+point $x$ lies on no other line $l_{i,z'}$. Therefore
+\[
+ \sum_{i,z}\ww(l_{i,z})\,|l_{i,z}\cap P|
+ =\sum_{x\in P}\sum_{i=1}^D\sqrt{h_i}=N\varSigma .
+\]
+Next,
+\[
+ \ww_1=\sum_ih_i^{-1/2}\sum_z\#\{a\in A_i:az\in\DotSet\}
+ =\sum_ih_i^{-1/2}\,\#\{(a,\varsigma)\in A_i\times\DotSet\}=t\varSigma ,
+\]
+because every pair $(a,\varsigma)$ is counted exactly once, for
+$z=\varsigma/a$. In the same way $\sum_z\#\{a\in A_i:az\in\DotSet\}^2$ is the
+number of quadruples $(a,a',\varsigma,\varsigma')\in A_i^2\times\DotSet^2$ with
+$\varsigma/a=\varsigma'/a'$, which is $\En^\times(A_i,\DotSet)$. Hence
+\[
+ \ww_2=\sum_i\frac{\En^\times(A_i,\DotSet)}{h_i}=\delta Nt .
+\]
+Finally $\ww(l_{i,z})\le h_i^{-1/2}h_i\le\sqrt{h_1}$, so
+$\ww_\infty\le\sqrt{h_1}$.
+
+\emph{Step 2: the inequality $\delta t^2\ge\varSigma^2/(18S_0)^3$.}
+Lemma~\ref{lem:weighted} gives
+\[
+ N\varSigma\le S_0\bigl(6N^{2/3}(\delta Nt^2\varSigma)^{1/3}
+ +N\sqrt{h_1}+t\varSigma\bigr),
+\]
+so one of the three terms on the right is at least $N\varSigma/3$.
+If $18S_0N^{2/3}(\delta Nt^2\varSigma)^{1/3}\ge N\varSigma$, we cube and
+obtain $(18S_0)^3\delta t^2\ge\varSigma^2$. If
+$3S_0N\sqrt{h_1}\ge N\varSigma$, then
+$N=\sum_ih_i\le\sqrt{h_1}\,\varSigma\le3S_0h_1\le3S_0t$, where
+$h_1\le t$ by Lemma~\ref{lem:prefix}. If $3S_0t\varSigma\ge N\varSigma$,
+then again $N\le3S_0t$. In the last two cases the Cauchy--Schwarz
+inequality and Lemma~\ref{lem:delta-range} give
+\[
+ \varSigma^2\le DN\le\delta N^2\le9S_0^2\,\delta t^2
+ \le(18S_0)^3\delta t^2 .
+\]
+Thus $\delta t^2\ge\varSigma^2/(18S_0)^3$ in all cases.
+
+\emph{Step 3: a lower bound for $\varSigma$.} Let $y>0$ be a
+real number. The rays with $h_j\le y^2$ satisfy
+$h_j\le y\sqrt{h_j}$, so they carry at most $y\varSigma$
+points in total. If $h_j>y^2$, then Lemma~\ref{lem:prefix}
+gives $y^2<K_2t/\sqrt j$, that is, $j<j_0:=K_2^2t^2/y^4$.
+By Lemma~\ref{lem:prefix} again, these rays carry at most
+\[
+ \sum_{1\le j<j_0}\frac{K_2t}{\sqrt j}\le2K_2t\sqrt{j_0}
+ =\frac{2K_2^2t^2}{y^2}
+\]
+points. Hence $N\le y\varSigma+2K_2^2t^2/y^2$. For
+$y=(K_2^2t^2/\varSigma)^{1/3}$ both terms are multiples of
+$K_2^{2/3}t^{2/3}\varSigma^{2/3}$, and we get
+$N\le3K_2^{2/3}t^{2/3}\varSigma^{2/3}$, that is,
+\[
+ \varSigma^2\ge\frac{N^3}{27K_2^2t^2}.
+\]
+Together with Step 2 this proves the proposition.
+\end{proof}
+
+The proof uses the pointwise bound $h_j\le K_2t/\sqrt j$ for all $j$
+and not only the inequality $t\gg N^{3/4}$ for the set $P$. Note also
+that the energy in Proposition~\ref{prop:energy} is taken with the
+full set $\DotSet(P)$ for every ray; this is what allows us to compare
+different rays in the next section.
+
+\section{Two additive extractions}\label{sec:additive}
+
+\subsection{Two theorems from additive combinatorics}
+We use the Balog--Szemer\'edi--Gowers theorem in the following form.
+
+\begin{itemize}
+\item[(E1)] \cite[Theorem 2.29]{TV}, in the form corrected in the
+errata to \cite{TV}: according to the erratum for page 79, in the
+display (2.20) of that theorem $K^4$ should be $K^5$. Let $X,X'$ be
+finite nonempty
+subsets of an abelian group, let $K\ge1$ and $K'>0$, and let
+$\cG_0\subset X\times X'$ be a set of pairs with
+$|\cG_0|\ge|X||X'|/K$ such that the sums $x+x'$, $(x,x')\in\cG_0$,
+take at most $K'\sqrt{|X||X'|}$ values. Then there are
+$X_1\subset X$ and $X_2\subset X'$ with
+\[
+ |X_1|\ge\frac{|X|}{4\sqrt2\,K},\qquad
+ |X_2|\ge\frac{|X'|}{4K},\qquad
+ |X_1+X_2|\le2^{12}K^5(K')^3\sqrt{|X||X'|}.
+\]
+\item[(E2)] \cite[Theorem 1.3]{GGMT}. There are absolute constants
+$C_1,C_2>0$ with the following property. Let $X\subset\Z^n$ be finite
+and nonempty with $|X+X|\le K|X|$. Then there is $X^*\subset X$ with
+$|X^*|\ge K^{-C_1/2}|X|$ whose affine span has dimension at most
+$C_2\log K$. The theorem is stated in \cite{GGMT} with unspecified
+absolute constants; the footnote to it there says that one can take
+\[
+ C_1=220,\qquad C_2=\frac{40}{\log2}.
+\]
+We use these values. They affect only the constant $S$ of
+Lemma~\ref{lem:small} below; see the remark following its proof.
+\end{itemize}
+
+We shall apply (E2) in an arbitrary torsion-free abelian group, in the
+following form: \emph{if $X$ is a finite nonempty subset of a
+torsion-free abelian group and $|X+X|\le K|X|$, then there are
+$X^*\subset X$ with $|X^*|\ge K^{-C_1/2}|X|$ and a subgroup $V$ of
+rank at most $C_2\log K$ such that $X^*$ lies in one coset of $V$.}
+Indeed, the subgroup generated by $X$ is finitely generated and
+torsion-free, hence isomorphic to $\Z^n$ for some $n$, and we apply
+(E2) there. Fix $x^*\in X^*$ and let $V$ be the subgroup generated by
+$X^*-x^*$. The integer vectors $x-x^*$, $x\in X^*$, span over $\R$ the
+direction space of the affine span of $X^*$, and the rank of a family
+of integer vectors is the same over $\Q$ and over $\R$; so
+$\rk V=\dim_\Q\operatorname{span}_\Q(X^*-x^*)\le C_2\log K$.
+
+\begin{lemma}\label{lem:petridis}
+Let $X_1,X_2$ be finite nonempty subsets of an abelian group. Then
+$|X_1+X_1|\le|X_1+X_2|^2/|X_2|$.
+\end{lemma}
+\begin{proof}
+Choose a nonempty $X_0\subset X_2$ for which
+$K_*=|X_0+X_1|/|X_0|$ is minimal. Thus
+$K_*\le|X_2+X_1|/|X_2|$, and $|X_0'+X_1|\ge K_*|X_0'|$ for
+every $X_0'\subset X_0$, including $X_0'=\varnothing$. We claim that
+\begin{equation}\label{eq:petridis}
+ |X_0+X_1+X_3|\le K_*|X_0+X_3|
+\end{equation}
+for every finite subset $X_3$ of the group. Write
+$X_3=\{z_1,\ldots,z_n\}$ and $X_3^{(j)}=\{z_1,\ldots,z_j\}$, and let
+$X_0^{(j)}=\{x\in X_0:x+z_j\in X_0+X_3^{(j-1)}\}$, with
+$X_0^{(1)}=\varnothing$. Then $X_0+X_3^{(j)}$ is the disjoint union of
+$X_0+X_3^{(j-1)}$ and $(X_0\setminus X_0^{(j)})+z_j$, so
+$|X_0+X_3^{(j)}|=|X_0+X_3^{(j-1)}|+|X_0|-|X_0^{(j)}|$. On the other
+hand $X_0^{(j)}+X_1+z_j\subset X_0+X_1+X_3^{(j-1)}$, so the elements
+of $X_0+X_1+X_3^{(j)}$ outside $X_0+X_1+X_3^{(j-1)}$ lie in
+$(X_0+X_1+z_j)\setminus(X_0^{(j)}+X_1+z_j)$, and
+\[
+ |X_0+X_1+X_3^{(j)}|-|X_0+X_1+X_3^{(j-1)}|\le|X_0+X_1|-|X_0^{(j)}+X_1|
+ \le K_*\bigl(|X_0|-|X_0^{(j)}|\bigr).
+\]
+Summing over $j$ gives \eqref{eq:petridis}. We apply it with
+$X_3=X_1$:
+\[
+ |X_1+X_1|\le|X_0+X_1+X_1|\le K_*|X_0+X_1|=K_*^2|X_0|
+ \le\frac{|X_1+X_2|^2}{|X_2|^2}\,|X_2| . \qedhere
+\]
+\end{proof}
+
+\subsection{From energy to a coset of a group of small rank}
+
+\begin{lemma}\label{lem:small}
+Let $S=8192$. Let $X$ be a finite nonempty subset of a torsion-free
+abelian group and let $K\ge1$. If $\En^+(X)\ge|X|^3/K$, then there is a
+subgroup $V$ of rank at most $S\log(2K)$, one coset of which contains
+at least $(2K)^{-S}|X|$ elements of $X$.
+\end{lemma}
+\begin{proof}
+For an element $u$ of the group let $\operatorname{rep}(u)$ be the
+number of pairs $(x,x')\in X^2$ with $x+x'=u$. Then
+$\En^+(X)=\sum_u\operatorname{rep}(u)^2$,
+$\sum_u\operatorname{rep}(u)=|X|^2$ and $\operatorname{rep}(u)\le|X|$.
+Call $u$ \emph{popular} if $\operatorname{rep}(u)\ge|X|/(2K)$. The
+unpopular sums contribute less than
+$(|X|/(2K))\sum_u\operatorname{rep}(u)=|X|^3/(2K)$ to the energy,
+so the popular ones contribute at least $|X|^3/(2K)$, and therefore
+\[
+ \sum_{u\ \mathrm{popular}}\operatorname{rep}(u)\ge\frac{|X|^2}{2K}.
+\]
+The number of popular sums is at most $|X|^2/(|X|/(2K))=2K|X|$. Let
+$\cG_0$ be the set of pairs $(x,x')\in X^2$ with popular sum. We
+apply (E1) with $X'=X$ and with $2K$ in place of both $K$ and $K'$.
+It gives $X_1,X_2\subset X$ with
+\begin{gather*}
+ |X_1|\ge\frac{|X|}{4\sqrt2\,(2K)}\ge(2K)^{-5}|X|,\qquad
+ |X_2|\ge\frac{|X|}{4(2K)}\ge(2K)^{-3}|X|,\\
+ |X_1+X_2|\le2^{12}(2K)^{5}(2K)^{3}|X|\le(2K)^{20}|X| ,
+\end{gather*}
+where we used $2K\ge2$, so that $4\sqrt2\le(2K)^{5/2}$,
+$4\le(2K)^2$ and $2^{12}\le(2K)^{12}$. By Lemma~\ref{lem:petridis},
+\[
+ |X_1+X_1|\le\frac{|X_1+X_2|^2}{|X_2|}
+ \le\frac{(2K)^{40}|X|^2}{(2K)^{-3}|X|}=(2K)^{43}|X|
+ \le(2K)^{48}|X_1| ,
+\]
+the last step by $|X|\le(2K)^5|X_1|$.
+Now we apply (E2), in the form stated after it, to $X_1$ in place of $X$, with
+$(2K)^{48}$ in place of $K$. We obtain $X_1^*\subset X_1$ in a coset of
+a subgroup $V$ with
+\begin{gather*}
+ |X_1^*|\ge(2K)^{-48\cdot C_1/2}|X_1|=(2K)^{-5280}|X_1|
+ \ge(2K)^{-5285}|X|,\\
+ \rk V\le48\,C_2\log(2K)=\frac{1920}{\log2}\log(2K)<2771\log(2K).
+\end{gather*}
+Since $5285\le S$ and $2771\le S$, both bounds are better than
+required.
+\end{proof}
+
+\medskip
+\noindent\emph{Remark on the constant $S$.}
+The explicit values $C_1=220$ and $C_2=40/\log2$ of the constants in
+(E2) are used in this note only in the last step of the preceding
+proof, through the two inequalities
+\[
+ 48\cdot\frac{C_1}2+5\le S\qquad\text{and}\qquad48\,C_2\le S ,
+\]
+which hold for $S=8192$. If (E2) is used with other absolute constants
+$C_1,C_2$, then Lemma~\ref{lem:small} holds with any integer $S$
+satisfying these two inequalities, and everything that follows remains
+valid with this $S$: one obtains Theorem~\ref{thm:main} with another
+absolute constant $e>0$, namely with the number $e_*$ defined by
+\eqref{eq:params} for this value of $S$. Only the numerical
+comparison of Lemma~\ref{lem:tower}, which gives the particular value
+$e=1/T_4(1024)$, uses $S=8192$.
+
+\subsection{A common group for the radial sets}
+For an integer $J\ge1$ and a real number $0<e'<1/4$ we put
+\begin{equation}\label{eq:Upsilon}
+ \Upsilon_J=(2S+2)2^J+2,\qquad \varpi=\varpi(J,e')=\frac{2S}J+4\Upsilon_Je' .
+\end{equation}
+
+\begin{lemma}[Common group]\label{lem:common}
+Let $J\ge1$ be an integer and let $\varepsilon_0>0$. There is a number
+$N_1=N_1(J,\varepsilon_0)$ with the following property. Let
+$0<e'<1/4$, and let $P$ be a sector set with $N\ge N_1$ points and
+$t\le N^{3/4+e'}$. Then there are a subset $P'\subset P$, base points
+$b_i'\in P'$ on the rays that meet $P'$, and a subgroup
+$\Gamma_0\le\R_{>0}$ such that
+\begin{itemize}
+\item[(a)] $P'$ has the same number $h$ of points on each of the $D'$
+rays that it meets, and $N'=|P'|=D'h\ge N^{1-\varpi-\varepsilon_0}$;
+\item[(b)] $P'=\bigsqcup_iA_i'b_i'$ with $1\in A_i'\subset\Gamma_0$ for
+every $i$;
+\item[(c)] $\rk\Gamma_0\le(\varpi+\varepsilon_0)\log N$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+Let $P=\bigsqcup_iA_ib_i$ and $\delta=\delta(P)$; by
+Lemma~\ref{lem:delta-range}, $0<\delta\le1$.
+
+\emph{Step 1: popular ratios.} Call $z>0$ \emph{popular} if
+$r^\times_{\DotSet}(z)\ge\delta t/2$. A popular $z$ lies in
+$\DotSet/\DotSet$, so there are at most $t^2$ popular numbers. Since
+$r^\times_{A_i}(z)$ is the number of pairs $(a,a')\in A_i^2$ with
+$a/a'=z$, we have
+$\En^\times(A_i,\DotSet)=\sum_{(a,a')\in A_i^2}r^\times_{\DotSet}(a/a')$.
+The pairs with unpopular ratio contribute less than $h_i^2\delta t/2$
+to this sum, hence less than $\delta Nt/2$ to
+$\sum_i\En^\times(A_i,\DotSet)/h_i=\delta Nt$. As
+$r^\times_{\DotSet}\le t$, it follows that
+\[
+ \sum_i\frac1{h_i}\,\#\{(a,a')\in A_i^2:a/a'\ \text{popular}\}
+ \ge\frac{\delta N}2 .
+\]
+For each $i$ choose $\hat a_i\in A_i$ for which the number of
+$a\in A_i$ with $a/\hat a_i$ popular is largest, and put
+\[
+ \mathcal Q_i=\{a/\hat a_i:a\in A_i,\ a/\hat a_i\ \text{popular}\}.
+\]
+Then $|\mathcal Q_i|$ is at least the average over $a'\in A_i$ of the
+number of popular $a/a'$, so $\sum_i|\mathcal Q_i|\ge\delta N/2$.
+
+\emph{Step 2: a level of the multiplicity.} For $z>0$ let
+$\mult(z)$ be the number of $i$ with $z\in\mathcal Q_i$; thus
+$\sum_z\mult(z)=\sum_i|\mathcal Q_i|$ and $1\le\mult(z)\le D\le N$ on
+$\mathcal Q=\bigcup_i\mathcal Q_i$. We split $\mathcal Q$ into the
+classes $\{z:2^l\le\mult(z)<2^{l+1}\}$, $0\le l\le\log_2N$. There are
+at most $1+\log_2N$ classes, so one of them, which we call $\cB$,
+satisfies
+\begin{equation}\label{eq:level}
+ \sum_{z\in\cB}\mult(z)\ge\frac{\delta N}{2(1+\log_2N)} .
+\end{equation}
+Since the multiplicities on $\cB$ differ by less than a factor $2$,
+every subset $\cB'\subset\cB$ satisfies
+\begin{equation}\label{eq:level-sub}
+ \sum_{z\in\cB'}\mult(z)\ge\frac{|\cB'|}{2|\cB|}\sum_{z\in\cB}\mult(z).
+\end{equation}
+
+\emph{Step 3: iterated popular differences.} We pass to logarithms.
+Let $\cL=\log\DotSet\subset\R$, a set of $t$ real numbers, and for
+$0<\alpha\le1$ let
+\[
+ \Sym_\alpha=\{d\in\R:r^+_{\cL}(d)\ge\alpha t\}.
+\]
+Then $\Sym_\alpha\subset\cL-\cL$, so $|\Sym_\alpha|\le t^2$, and
+$\cX_0:=\log\cB$ is a nonempty subset of $\Sym_{\alpha_0}$ with
+$\alpha_0=\delta/2$. We define $\alpha_{i+1}=\alpha_i^2/2$, that is,
+\[
+ \alpha_i=2\Bigl(\frac\delta4\Bigr)^{2^i}\qquad(i\ge0).
+\]
+\emph{Claim A.} If $0<\alpha\le1$ and $\cX\subset\Sym_\alpha$ is finite
+and nonempty, then at least $(\alpha^2/2)|\cX|^2$ pairs
+$(x,x')\in\cX^2$ satisfy $x-x'\in\Sym_{\alpha^2/2}$.
+
+To prove this, for $\varsigma\in\cL$ let $n(\varsigma)$ be the number of
+$x\in\cX$ with $\varsigma-x\in\cL$. Then
+$\sum_{\varsigma\in\cL}n(\varsigma)=\sum_{x\in\cX}r^+_{\cL}(x)\ge\alpha t|\cX|$,
+and the Cauchy--Schwarz inequality gives
+$\sum_\varsigma n(\varsigma)^2\ge\alpha^2t|\cX|^2$. The left side counts the
+triples $(\varsigma,x,x')$ with $\varsigma,\varsigma-x,\varsigma-x'\in\cL$. For fixed
+$(x,x')$, writing $\varsigma'=\varsigma-x$, the number of $\varsigma$ is at most the
+number of $\varsigma'\in\cL$ with $\varsigma'+(x-x')\in\cL$, which is
+$r^+_{\cL}(x'-x)=r^+_{\cL}(x-x')$. Hence
+\[
+ \sum_{(x,x')\in\cX^2}r^+_{\cL}(x-x')\ge\alpha^2t|\cX|^2 .
+\]
+The pairs with $r^+_{\cL}(x-x')<(\alpha^2/2)t$ contribute less than
+half of the right side, and every pair contributes at most $t$. So at
+least $(\alpha^2/2)|\cX|^2$ pairs have
+$r^+_{\cL}(x-x')\ge(\alpha^2/2)t$. This proves Claim A.
+
+Put
+\[
+ H=\lceil2+2\log_2(2t)\rceil,\qquad
+ \varphi_i=\frac{\alpha_{i+1}}{2H}=\frac1H\Bigl(\frac\delta4\Bigr)^{2^{i+1}} .
+\]
+\emph{Claim B.} There are nonempty sets
+$\cX_i\subset\Sym_{\alpha_i}$, $0\le i\le J$, starting with the set
+$\cX_0$ above, such that for $0\le i<J$
+\begin{equation}\label{eq:pointwise}
+ r^+_{\cX_i}(d)\ge\varphi_i\frac{|\cX_i|^2}{|\cX_{i+1}|}
+ \qquad\text{for every }d\in\cX_{i+1}.
+\end{equation}
+Suppose $\cX_i$ has been constructed. Note that $|\cX_i|\le t^2$: for
+$i=0$ because $\cB$ consists of popular numbers, and for $i\ge1$
+because $|\Sym_{\alpha_i}|\le t^2$. By Claim A,
+$\sum_{d\in\Sym_{\alpha_{i+1}}}r^+_{\cX_i}(d)\ge\alpha_{i+1}|\cX_i|^2$.
+The values $r^+_{\cX_i}(d)$ that are positive lie between $1$ and
+$|\cX_i|\le t^2$. We split the $d\in\Sym_{\alpha_{i+1}}$ with
+$r^+_{\cX_i}(d)\ge1$ into the classes
+$\{d:2^l\le r^+_{\cX_i}(d)<2^{l+1}\}$, $0\le l\le2\log_2t$; there are
+at most $1+2\log_2t\le H$ of them. One class, which we take as
+$\cX_{i+1}$, satisfies
+$\sum_{d\in\cX_{i+1}}r^+_{\cX_i}(d)\ge\alpha_{i+1}|\cX_i|^2/H$. Every
+value $r^+_{\cX_i}(d)$, $d\in\cX_{i+1}$, is more than half of the
+largest of these values, hence more than half of their average, and
+the average is at least $\alpha_{i+1}|\cX_i|^2/(H|\cX_{i+1}|)$. This
+is \eqref{eq:pointwise}.
+
+\emph{Step 4: a step with small growth.} Since
+$\prod_{j<J}|\cX_{j+1}|/|\cX_j|=|\cX_J|/|\cX_0|\le t^2$, there is an
+index $j$ with $0\le j<J$ and $|\cX_{j+1}|\le t^{2/J}|\cX_j|$. We fix
+it. By \eqref{eq:pointwise},
+\[
+ \En^+(\cX_j)\ge\sum_{d\in\cX_{j+1}}r^+_{\cX_j}(d)^2
+ \ge\varphi_j^2\frac{|\cX_j|^4}{|\cX_{j+1}|}\ge\frac{|\cX_j|^3}{K_j},
+ \qquad
+ K_j:=\frac{t^{2/J}}{\varphi_j^2}
+ =t^{2/J}H^2\Bigl(\frac4\delta\Bigr)^{2^{j+2}}\ge1 .
+\]
+Lemma~\ref{lem:small}, applied to $\cX_j\subset\R$, gives a subgroup
+$V\le(\R,+)$ with $\rk V\le S\log(2K_j)$ and a coset of $V$ that
+contains at least $(2K_j)^{-S}|\cX_j|$ elements of $\cX_j$.
+
+\emph{Step 5: pulling the coset back.} We claim: if $0\le i<J$ and
+some coset $x+V$ contains at least $\mathsf p|\cX_{i+1}|$ elements of
+$\cX_{i+1}$, then some coset of the same group $V$ contains at least
+$\mathsf p\varphi_i|\cX_i|$ elements of $\cX_i$. Indeed, by
+\eqref{eq:pointwise} the number of pairs $(x_1,x_2)\in\cX_i^2$ with
+$x_1-x_2\in\cX_{i+1}\cap(x+V)$ is at least
+$\mathsf p|\cX_{i+1}|\cdot\varphi_i|\cX_i|^2/|\cX_{i+1}|
+=\mathsf p\varphi_i|\cX_i|^2$. For some $x_2$ there are at least
+$\mathsf p\varphi_i|\cX_i|$ such $x_1$, and they all lie in $x_2+x+V$.
+
+Applying this for $i=j-1,j-2,\ldots,0$ we find $x_0\in\R$ such that
+$x_0+V$ contains at least $\mathsf p_0|\cX_0|$ elements of $\cX_0$, where
+\[
+ \mathsf p_0=(2K_j)^{-S}\prod_{i<j}\varphi_i
+ =2^{-S}t^{-2S/J}H^{-2S}\Bigl(\frac\delta4\Bigr)^{S2^{j+2}}
+ \cdot H^{-j}\Bigl(\frac\delta4\Bigr)^{2^{j+1}-2} .
+\]
+Since $j\le J-1$ and $\delta/4<1$,
+\begin{equation}\label{eq:p0}
+ \mathsf p_0\ge2^{-S}t^{-2S/J}H^{-(2S+J)}
+ \Bigl(\frac\delta4\Bigr)^{(2S+1)2^J},\qquad
+ \rk V\le S\Bigl(\log2+\frac2J\log t+2\log H
+ +2^{J+1}\log\frac4\delta\Bigr).
+\end{equation}
+
+\emph{Step 6: back to the points.} Let $\Gamma_0=\exp(V)\le\R_{>0}$,
+a group of rank $\rk V$, and let
+$\cB'=\cB\cap\exp(x_0)\Gamma_0$, so that $|\cB'|\ge\mathsf p_0|\cB|$. By
+\eqref{eq:level} and \eqref{eq:level-sub},
+\[
+ \sum_i|\mathcal Q_i\cap\cB'|=\sum_{z\in\cB'}\mult(z)
+ \ge\frac{\mathsf p_0\delta N}{4(1+\log_2N)} .
+\]
+The set $A_i^\flat:=\hat a_i(\mathcal Q_i\cap\cB')$ is a subset of
+$A_i$ contained in the single coset $\hat a_i\exp(x_0)\Gamma_0$. We
+split the rays with $A_i^\flat\ne\varnothing$ into the classes
+$2^l\le|A_i^\flat|<2^{l+1}$, $0\le l\le\log_2N$. One of the at most
+$1+\log_2N$ classes carries at least the fraction $1/(1+\log_2N)$ of
+$\sum_i|A_i^\flat|$. For every ray of this class we choose a subset
+$A_i^\sharp\subset A_i^\flat$ with exactly $h:=2^l$ elements and an
+element $a_i^*\in A_i^\sharp$, and we put
+\[
+ P'=\bigsqcup_iA_i^\sharp b_i,\qquad b_i'=a_i^*b_i\in P',\qquad
+ A_i'=A_i^\sharp/a_i^* ,
+\]
+the union being over the rays of the class. Then
+$P'\cap\R_{>0}b_i=A_i'b_i'$, $1\in A_i'$, and $A_i'\subset\Gamma_0$
+because $A_i^\sharp$ lies in one coset of $\Gamma_0$. This is (b),
+and $P'$ has $h$ points on each of its $D'$ rays, with
+\begin{equation}\label{eq:Nprime}
+ N'=D'h\ge\frac{\mathsf p_0\delta N}{8(1+\log_2N)^2} .
+\end{equation}
+
+\emph{Step 7: the size of the parameters.} So far the argument applies
+to every sector set. Now we use $t\le N^{3/4+e'}\le N$ and
+Proposition~\ref{prop:energy}, which give
+$\delta\ge c_{\mathrm{en}}N^3/t^4\ge c_{\mathrm{en}}N^{-4e'}$, and $H\le5+2\log_2N$. By
+\eqref{eq:p0}, \eqref{eq:Nprime} and
+$(2S+1)2^J+1\le\Upsilon_J$,
+\[
+ N'\ge2^{-S-1}Nt^{-2S/J}H^{-(2S+J)}
+ \Bigl(\frac\delta4\Bigr)^{\Upsilon_J}(1+\log_2N)^{-2}
+ \ge N^{1-\varpi}\cdot
+ 2^{-S-1}\Bigl(\frac{c_{\mathrm{en}}}4\Bigr)^{\Upsilon_J}(5+2\log_2N)^{-(2S+J+2)} .
+\]
+Similarly, since $S2^{J+1}\le\Upsilon_J$,
+\[
+ \rk\Gamma_0\le\varpi\log N+
+ S\Bigl(\log2+2\log(5+2\log_2N)+2^{J+1}\log\frac4{c_{\mathrm{en}}}\Bigr).
+\]
+The factor multiplying $N^{1-\varpi}$ and the term added to
+$\varpi\log N$ depend only on $J$, $N$ and the absolute constants $S$
+and $c_{\mathrm{en}}$. We choose $N_1(J,\varepsilon_0)$ so large that for
+$N\ge N_1$ the first is at least $N^{-\varepsilon_0}$ and the second
+is at most $\varepsilon_0\log N$. This gives (a) and (c).
+\end{proof}
+
+\section{Algebraic counting over cosets}\label{sec:counting}
+
+\subsection{The unit equation theorem and the result}
+For an integer $n\ge1$ put
+\[
+ F(n)=(6n)^{3n}.
+\]
+The following is the theorem of Evertse, Schlickewei and Schmidt.
+
+\begin{itemize}
+\item[(E3)] \cite[Theorem 1.1]{ESS}. Let $n\ge1$, let $G$ be a subgroup
+of $(\C^*)^n$ of finite rank, and let $a_1,\ldots,a_n\in\C^*$. Then
+the equation
+\[
+ a_1x_1+\cdots+a_nx_n=1,\qquad(x_1,\ldots,x_n)\in G,
+\]
+has at most $\exp\bigl(F(n)(\rk G+1)\bigr)$ solutions with
+$\sum_{i\in I}a_ix_i\ne0$ for every nonempty
+$I\subset\{1,\ldots,n\}$.
+\end{itemize}
+
+For $n=1$ there is at most one solution. The bound does not depend on
+the coefficients $a_i$, and $G$ may contain torsion. We always use
+(E3) through the following reformulation.
+
+\begin{lemma}\label{lem:unit}
+Let $G_0$ be an abelian group of finite rank, let $n\ge1$, let
+$\chi_0,\ldots,\chi_n\colon G_0\to\C^*$ be homomorphisms, and let
+$a_0,\ldots,a_n\in\C^*$. Let $\mathcal Y$ be the set of
+$\gamma\in G_0$ such that
+\[
+ \sum_{i=0}^na_i\chi_i(\gamma)=0\qquad\text{and}\qquad
+ \sum_{i\in I}a_i\chi_i(\gamma)\ne0\quad
+ \text{for every nonempty }I\subsetneq\{0,\ldots,n\}.
+\]
+Then the tuple $\bigl(\chi_i(\gamma)/\chi_0(\gamma)\bigr)_{1\le i\le n}$
+takes at most $\exp\bigl(F(n)(\rk G_0+1)\bigr)$ different values on
+$\mathcal Y$.
+\end{lemma}
+\begin{proof}
+The map $\gamma\mapsto(\chi_i(\gamma)/\chi_0(\gamma))_{1\le i\le n}$ is
+a homomorphism from $G_0$ to $(\C^*)^n$; its image $G$ has rank at
+most $\rk G_0$. For $\gamma\in\mathcal Y$ the tuple
+$(x_i)_i=(\chi_i(\gamma)/\chi_0(\gamma))_i\in G$ satisfies
+$\sum_{i=1}^n(-a_i/a_0)x_i=1$, and for nonempty
+$I\subset\{1,\ldots,n\}$,
+\[
+ \sum_{i\in I}\Bigl(-\frac{a_i}{a_0}\Bigr)x_i
+ =-\frac1{a_0\chi_0(\gamma)}\sum_{i\in I}a_i\chi_i(\gamma)\ne0,
+\]
+because $I$ is a nonempty proper subset of $\{0,\ldots,n\}$. So (E3)
+applies.
+\end{proof}
+
+We shall also use two elementary remarks about a relation
+$\sum_{i\in\mathfrak T}\mathsf t_i=0$ between finitely many nonzero complex
+numbers. First, a subset of $\mathfrak T$ whose terms sum to zero has
+at least two elements, and its complement has the same property or is
+empty. Second, $\mathfrak T$ can be partitioned into subsets
+$\fb$, called \emph{blocks}, such that $\sum_{i\in\fb}\mathsf t_i=0$ and
+no nonempty proper subset of $\fb$ has sum zero: take for the first
+block a minimal nonempty subset with sum zero, and repeat with the
+remaining terms.
+
+\medskip
+For an integer $k\ge2$ we define
+\begin{equation}\label{eq:constants}
+ \begin{gathered}
+ \nu=2k+1,\qquad\dd_1=4^k,\qquad\dd_2=2\dd_1^2,\\
+ M=\max\bigl(100,(\dd_1+1)^\nu,(\dd_2+1)^2\bigr),\qquad
+ U=F(M),\qquad C(k)=100M^2U .
+ \end{gathered}
+\end{equation}
+Since $F$ is increasing, $F(n)\le U$ for $n\le M$. The following
+theorem is the main result of this section. Recall that
+$\Phi(x,c,y)=x^2+c^2+y^2-2xcy-1$.
+
+\begin{theorem}\label{thm:counts}
+Let $k\ge2$ be an integer.
+\begin{itemize}
+\item[(i)] Let $c\in\C\setminus\{1,-1\}$, let $\Gamma\le\C^*$ be a
+group of finite rank $r$, and let $A\subset\C^*$ be a finite set that
+meets $B$ cosets of $\Gamma$. Then
+\[
+ \#\{(x,y)\in A^2:\Phi(x,c,y)=0\}
+ \le\exp\bigl(6U(r+1)\bigr)B^{1+1/k}
+ \le\exp\bigl(C(k)(r+1)\bigr)B^{1+1/k}.
+\]
+\item[(ii)] Let $\Gamma\le\R_{>0}$ be a group of finite rank $r$, and
+let $A\subset(0,1)$ be a finite set that meets $B$ cosets of $\Gamma$.
+Then
+\[
+ \cN(A)=\#\{(x,c,y)\in A^3:\Phi(x,c,y)=0\}
+ \le\exp\bigl(C(k)(r+1)\bigr)B^{2+1/k}.
+\]
+\end{itemize}
+\end{theorem}
+
+\begin{remark}
+In (ii) the set $A$ must not contain $1$: for $\Gamma=\langle2\rangle$
+and $A=\{1,2^{-1},\ldots,2^{-n}\}$ we have $B=r=1$, and the $n+1$
+triples $(1,y,y)$, $y\in A$, are zeros of $\Phi$. In the application
+the elements of $A$ are cosines of nonzero angles.
+\end{remark}
+
+Part (i) is proved in Subsection~\ref{ss:conic} and part (ii) in
+Subsection~\ref{ss:cubic}. The proof of (ii) uses (i).
+
+\subsection{Solutions in fixed cosets}
+
+\begin{lemma}[Two cosets on a conic]\label{lem:two-cosets}
+Let $c\in\C\setminus\{1,-1\}$, let $\Gamma\le\C^*$ have finite rank
+$r$, and let $\beta,\beta'\in\C^*$. The number of pairs
+$(x,y)\in\beta\Gamma\times\beta'\Gamma$ with $\Phi(x,c,y)=0$ is at
+most $4\exp\bigl(F(3)(2r+1)\bigr)+8$.
+\end{lemma}
+\begin{proof}
+Write $\sigma^2=1-c^2\ne0$, $x=\beta\gamma$ and $y=\beta'\gamma'$ with
+$(\gamma,\gamma')\in\Gamma^2$; the group $\Gamma^2$ has rank $2r$.
+
+Suppose first that $c\ne0$. The equation is
+\[
+ \mathsf t_1+\mathsf t_2+\mathsf t_3+\mathsf t_4=0,\qquad
+ \mathsf t_1=x^2,\quad\mathsf t_2=y^2,\quad\mathsf t_3=-2cxy,\quad\mathsf t_4=-\sigma^2,
+\]
+with four nonzero terms. Consider the solutions for which no nonempty
+proper subsum vanishes. By Lemma~\ref{lem:unit}, applied with
+$\chi_0=1$ and the homomorphisms $\gamma^2$, $\gamma'^2$,
+$\gamma\gamma'$ of $\Gamma^2$, the triple
+$(\gamma^2,\gamma'^2,\gamma\gamma')$ takes at most
+$\exp(F(3)(2r+1))$ values on these solutions. A value of the triple
+determines $\gamma$ up to sign and then $\gamma'$, so there are at
+most $2\exp(F(3)(2r+1))$ such solutions.
+
+Consider now a solution for which some nonempty proper subsum
+vanishes. By the first remark after Lemma~\ref{lem:unit} the four
+terms split into two pairs with sum zero. If $\mathsf t_1+\mathsf t_4=0$ and
+$\mathsf t_2+\mathsf t_3=0$, then $x^2=\sigma^2$ and $y=2cx$: two pairs
+$(x,y)$. If $\mathsf t_2+\mathsf t_4=0$ and $\mathsf t_1+\mathsf t_3=0$, then
+$y^2=\sigma^2$ and $x=2cy$: two pairs. If $\mathsf t_3+\mathsf t_4=0$ and
+$\mathsf t_1+\mathsf t_2=0$, then $y=\pm\mathrm ix$ and
+$\mp2\mathrm icx^2=\sigma^2$: four pairs. Altogether there are at most
+$8$ such solutions.
+
+If $c=0$, the equation is $x^2+y^2-1=0$ with three nonzero terms, and
+no nonempty proper subsum can vanish. By Lemma~\ref{lem:unit} the pair
+$(\gamma^2,\gamma'^2)$ takes at most $\exp(F(2)(2r+1))$ values, and
+each value comes from at most four pairs $(\gamma,\gamma')$.
+\end{proof}
+
+\begin{lemma}[Three positive cosets on the cubic]\label{lem:three-cosets}
+Let $\Gamma\le\R_{>0}$ have finite rank $r$, and let
+$\beta_1,\beta_2,\beta_3>0$. The number of triples
+$(x,c,y)\in\beta_1\Gamma\times\beta_2\Gamma\times\beta_3\Gamma$ with
+$x,c,y\in(0,1)$ and $\Phi(x,c,y)=0$ is at most
+$\exp\bigl(F(4)(3r+1)\bigr)+3\exp\bigl(F(2)(2r+1)\bigr)$.
+\end{lemma}
+\begin{proof}
+Write $x=\beta_1\gamma_1$, $c=\beta_2\gamma_2$, $y=\beta_3\gamma_3$
+with $(\gamma_1,\gamma_2,\gamma_3)\in\Gamma^3$. The equation has the
+five nonzero real terms
+\[
+ x^2,\qquad c^2,\qquad y^2,\qquad-2xcy,\qquad-1 ,
+\]
+of which the first three are positive and the last two negative.
+
+For the solutions without vanishing nonempty proper subsum,
+Lemma~\ref{lem:unit} (with $\chi_0=1$, on the group $\Gamma^3$ of rank
+$3r$) shows that
+$(\gamma_1^2,\gamma_2^2,\gamma_3^2,\gamma_1\gamma_2\gamma_3)$ takes at
+most $\exp(F(4)(3r+1))$ values. As the $\gamma_i$ are positive, each
+value comes from one triple.
+
+Consider a solution with a vanishing nonempty proper subsum. This
+subsum and its complement have at least two terms each, and five
+terms in total, so one of them has exactly two terms. Two terms with
+sum zero have opposite signs. Hence one of the squares equals $1$ or
+equals $2xcy$. The first is impossible because $x,c,y\in(0,1)$.
+If $x^2=2xcy$, then $x=2cy$, and the remaining three terms give
+$c^2+y^2-1=0$. This equation has three nonzero terms, so no nonempty
+proper subsum of it vanishes; by Lemma~\ref{lem:unit} on $\Gamma^2$
+the pair $(\gamma_2^2,\gamma_3^2)$ takes at most
+$\exp(F(2)(2r+1))$ values, each of which determines $(c,y)$ and then
+$x=2cy$. The cases $c^2=2xcy$ and $y^2=2xcy$ are the same with the
+roles of the variables exchanged. This gives the second term of the
+bound.
+\end{proof}
+
+\subsection{A fact about resultants}
+Let $\mathcal D$ be an integral domain, let
+$f_1=Z^n+a_{n-1}Z^{n-1}+\cdots+a_0\in\mathcal D[Z]$ be monic of degree
+$n\ge1$, let $\mathsf e\ge1$, and let
+$f_2=a'_{\mathsf e}Z^{\mathsf e}+\cdots+a'_0\in\mathcal D[Z]$, where
+$a'_{\mathsf e}$ is allowed to be zero. We write
+$\Syl_{\mathsf e}(f_1,f_2)\in\mathcal D$ for the determinant of the
+$(n+\mathsf e)\times(n+\mathsf e)$ Sylvester matrix whose rows are the
+coefficient vectors of
+$Z^{\mathsf e-1}f_1,\ldots,Zf_1,f_1,Z^{n-1}f_2,\ldots,Zf_2,f_2$ with respect to
+$Z^{n+\mathsf e-1},\ldots,Z,1$.
+
+\begin{lemma}\label{lem:sylvester}
+\begin{itemize}
+\item[(a)] If $z_1,\ldots,z_n$ are the roots of $f_1$, with
+multiplicity, in an algebraically closed field containing
+$\mathcal D$, then $\Syl_{\mathsf e}(f_1,f_2)=\prod_{j=1}^nf_2(z_j)$.
+\item[(b)] $\Syl_{\mathsf e}(f_1,f_2)$ is a sum of terms, each of which
+is, up to sign, a product of $\mathsf e$ coefficients of $f_1$ and $n$
+coefficients of $f_2$.
+\item[(c)] The formation of $\Syl_{\mathsf e}(f_1,f_2)$ commutes with
+ring homomorphisms $\mathcal D\to\mathcal D'$ applied to the
+coefficients $a_j$ and $a'_j$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+(b) The first $\mathsf e$ rows of the Sylvester matrix contain only
+coefficients of $f_1$ and zeros, and the last $n$ rows contain only
+coefficients of $f_2$ and zeros. The determinant is the signed sum,
+over all permutations, of the products that take one entry from each
+row and each column. Hence every nonzero term is, up to sign, a
+product of $\mathsf e$ coefficients of $f_1$ and $n$ coefficients of
+$f_2$. (c) The determinant is a polynomial with integer coefficients
+in the entries of the matrix, and a ring homomorphism maps the
+Sylvester matrix of $f_1,f_2$ to that of their images, the first of
+which is again monic of degree $n$. For
+(a), if $a'_{\mathsf e}\ne0$ this is the product formula for the
+resultant of $f_1$ and $f_2$, see \cite[Chapter IV, \S8]{Lang}; the
+leading coefficient of $f_1$ is $1$. For fixed $f_1$, both sides of
+(a) are polynomial functions of $(a'_0,\ldots,a'_{\mathsf e})$ on the
+algebraically closed field, and they agree where $a'_{\mathsf e}\ne0$;
+hence they agree everywhere.
+\end{proof}
+
+\subsection{The word algebra}\label{ss:word}
+In this subsection and the next three, an integer $k\ge2$ and a
+number $\beta\in\C^*$ are fixed. We treat two cases in parallel.
+
+\begin{itemize}
+\item[\emph{Case} (F)] (fixed middle). A number
+$c\in\C\setminus\{1,-1\}$ is fixed, and we put $c_1=\cdots=c_k=c$ and
+$\sigma^2=1-c^2\ne0$. The \emph{base variables} are
+$g,\lambda_1,\ldots,\lambda_{k-1}$. They are grouped into the blocks
+$\fv_1=(g)$ and $\fv_i=(\lambda_{i-1})$ for $2\le i\le k$.
+\item[\emph{Case} (V)] (variable middle). The base variables are
+$g,\lambda_1,\ldots,\lambda_{k-1},c_1,\ldots,c_k$, grouped into the
+blocks $\fv_1=(g,c_1)$ and $\fv_i=(\lambda_{i-1},c_i)$ for
+$2\le i\le k$.
+\end{itemize}
+
+In both cases the base variables are independent indeterminates over
+$\C$. We write $\cO_i$ for the polynomial ring over $\C$ in the
+variables of the blocks $\fv_1,\ldots,\fv_i$, so that $\cO_0=\C$, and
+$\cO=\cO_k$ for the polynomial ring in all base variables, with
+fraction field $\cK$. The number of base variables is $k$ in case (F)
+and $2k$ in case (V). Throughout, $\nu_*$ denotes the number of base
+variables plus one, so that
+\[
+ \nu_*=k+1\ \text{in case (F)},\qquad\nu_*=2k+1\ \text{in case (V)},
+ \qquad\nu_*\le\nu=2k+1\ \text{in both cases.}
+\]
+
+We define rings $\cW_0,\ldots,\cW_k$ and elements $y_i\in\cW_i$
+recursively. Let $\cW_0=\C$. For $1\le i\le k$, let
+$\cW_{i-1}[\fv_i]$ be the polynomial ring over $\cW_{i-1}$ in the
+variables of the block $\fv_i$, and put
+\begin{align*}
+ x_0&=\beta g,\qquad x_{i-1}=\lambda_{i-1}y_{i-1}\quad(i\ge2),\\
+ Q_i(Y)&=\Phi(x_{i-1},c_i,Y)
+ =Y^2-2c_ix_{i-1}Y+x_{i-1}^2+c_i^2-1\ \in\cW_{i-1}[\fv_i][Y],\\
+ \cW_i&=\cW_{i-1}[\fv_i][Y]/(Q_i),\qquad
+ y_i=\text{the class of }Y .
+\end{align*}
+We call $\cW=\cW_k$ the \emph{word algebra} and $w=y_k$ its
+\emph{terminal element}. A $\C$-algebra homomorphism $\cW\to\C$ is the
+same as a point $\ba\in\C^{k}$ or $\C^{2k}$ (the images of the base
+variables) together with complex numbers $\omega_1,\ldots,\omega_k$ (the
+images of $y_1,\ldots,y_k$) such that, with $\xi_0=\beta\ba(g)$ and
+$\xi_{i}=\ba(\lambda_{i})\omega_{i}$ for $1\le i\le k-1$,
+\begin{equation}\label{eq:path}
+ \Phi\bigl(\xi_{i-1},\ba(c_i),\omega_i\bigr)=0\qquad(1\le i\le k);
+\end{equation}
+here $\ba(c_i)=c$ in case (F). We call $(\omega_1,\ldots,\omega_k)$ a
+\emph{path over} $\ba$ and $\omega_k$ its \emph{end}. Since each equation
+\eqref{eq:path} is a monic quadratic equation for $\omega_i$, there is a
+path over every $\ba$.
+
+\begin{lemma}\label{lem:word-algebra}
+For $0\le i\le k$:
+\begin{itemize}
+\item[(a)] $\cW_i$ is a free $\cO_i$-module with basis
+$y_1^{\iota_1}\cdots y_i^{\iota_i}$,
+$(\iota_1,\ldots,\iota_i)\in\{0,1\}^i$. In particular
+$\cO_i\subset\cW_i$, and $y_i\ne0$ for $i\ge1$.
+\item[(b)] $\cW_i$ is an integral domain.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+(a) If $\mathcal R$ is a commutative ring and $Q\in\mathcal R[Y]$ is
+monic of degree $2$, then division with remainder by $Q$ shows that
+$\mathcal R[Y]/(Q)$ is a free $\mathcal R$-module with basis
+$1,Y$. By induction, $\cW_{i-1}[\fv_i]$ is free over
+$\cO_{i-1}[\fv_i]=\cO_i$ with basis
+$y_1^{\iota_1}\cdots y_{i-1}^{\iota_{i-1}}$, and
+$\cW_i$ is free over $\cW_{i-1}[\fv_i]$ with basis $1,y_i$.
+
+(b) We use induction on $i$; $\cW_0=\C$ is a domain. Let $i\ge1$ and
+suppose that $\cW_{i-1}$ is a domain. Then
+$\mathcal D:=\cW_{i-1}[\fv_i]$ is a domain; let $\mathbb K$ be its
+fraction field.
+
+\emph{First step: $Q_i$ is irreducible in $\mathbb K[Y]$.} Since
+$Q_i$ is a quadratic polynomial over a field of characteristic zero,
+this means that its discriminant
+\[
+ 4c_i^2x_{i-1}^2-4(x_{i-1}^2+c_i^2-1)=4(1-c_i^2)(1-x_{i-1}^2)
+\]
+is not a square in $\mathbb K$. We use the following observation: if
+$\mathbb F$ is a field, $z$ an indeterminate, and
+$p=p_0(z-z_1)(z-z_2)$ with $p_0\in\mathbb F^*$ and $z_1\ne z_2$ in
+$\mathbb F$, then $p$ is not a square in $\mathbb F(z)$. Indeed, if
+$pp_2^2=p_1^2$ with coprime $p_1,p_2\in\mathbb F[z]$, then $z-z_1$
+divides $p_1$, so $(z-z_1)^2$ divides $pp_2^2$; as $(z-z_1)^2$ does
+not divide $p$, the factor $z-z_1$ divides $p_2$, a contradiction.
+
+In case (F) with $i=1$ we have $\mathbb K=\C(g)$ and the discriminant
+is $-4\sigma^2\beta^2(g-\beta^{-1})(g+\beta^{-1})$. In case (F) with
+$i\ge2$ we have $\mathbb K=\mathbb F(\lambda_{i-1})$, where
+$\mathbb F$ is the fraction field of $\cW_{i-1}$, and the discriminant
+is
+\[
+ 4\sigma^2(1-y_{i-1}^2\lambda_{i-1}^2)
+ =-4\sigma^2y_{i-1}^2\bigl(\lambda_{i-1}-y_{i-1}^{-1}\bigr)
+ \bigl(\lambda_{i-1}+y_{i-1}^{-1}\bigr),
+\]
+where $y_{i-1}\ne0$ by (a). In case (V) let $\mathcal D'=\C[g]$ if
+$i=1$ and $\mathcal D'=\cW_{i-1}[\lambda_{i-1}]$ if $i\ge2$, and let
+$\mathbb F$ be the fraction field of $\mathcal D'$, so that
+$\mathbb K=\mathbb F(c_i)$. The discriminant is
+$-4(1-x_{i-1}^2)(c_i-1)(c_i+1)$, and $1-x_{i-1}^2$ is a nonzero
+element of $\mathcal D'$: it is $1-\beta^2g^2$ for $i=1$, and for
+$i\ge2$ it is the polynomial $1-y_{i-1}^2\lambda_{i-1}^2$ in
+$\lambda_{i-1}$ with constant term $1$. In all cases the observation
+applies.
+
+\emph{Second step: $\cW_i$ embeds into the field
+$\mathbb K[Y]/(Q_i)$.} Let $p\in\mathcal D[Y]$ be a multiple of $Q_i$
+in $\mathbb K[Y]$. Division with remainder by the monic polynomial
+$Q_i$ in $\mathcal D[Y]$ gives $p=Q_ip_1+p_2$ with
+$p_1,p_2\in\mathcal D[Y]$ and $\deg p_2<2$. By uniqueness of division
+in $\mathbb K[Y]$, $p_2=0$. Hence the natural map
+$\mathcal D[Y]/(Q_i)\to\mathbb K[Y]/(Q_i)$ is injective, and $\cW_i$
+is a domain.
+\end{proof}
+
+\subsection{The word polynomial}\label{ss:wordpoly}
+By Lemma~\ref{lem:word-algebra} the word algebra $\cW$ is a domain
+that contains $\cO$ and is a finitely generated $\cO$-module. Hence
+its terminal element $w$ is algebraic over the fraction field $\cK$ of
+$\cO$. Let
+\[
+ \Psi(W)\in\cK[W]
+\]
+be the monic minimal polynomial of $w$ over $\cK$; we call it the
+\emph{word polynomial}. It depends on $k$, on $\beta$, on the case,
+and in case (F) on $c$. For a point $\ba$ (a tuple of complex values
+of the base variables) and $\omega\in\C$ we write $\Psi(\ba,\omega)$
+for the value of $\Psi$, once we know that its coefficients are
+polynomials.
+
+\begin{lemma}\label{lem:word-poly}
+\begin{itemize}
+\item[(a)] $\Psi$ has coefficients in $\cO$, that is,
+$\Psi\in\cO[W]$. A polynomial $f\in\cO[W]$ satisfies $f(w)=0$ in
+$\cW$ if and only if $\Psi$ divides $f$ in $\cO[W]$.
+\item[(b)] As a polynomial in the base variables and $W$, $\Psi$ has
+total degree at most $\dd_1=4^k$. In particular it has at most
+$(\dd_1+1)^\nu\le M$ monomials.
+\item[(c)] For every point $\ba$ and every $\omega\in\C$:
+$\Psi(\ba,\omega)=0$ if and only if $\omega$ is the end of a path
+over $\ba$.
+\item[(d)] The constant term of $\Psi$ is not zero:
+$\Psi(0,0)\ne0$. More precisely, the roots of $\Psi(0,W)$ lie in
+$\{\sigma,-\sigma\}$ in case (F) and in $\{1,-1\}$ in case (V).
+\end{itemize}
+\end{lemma}
+\begin{proof}
+\emph{Auxiliary polynomials.} We define $\Psi^{(i)}\in\cO_i[Y]$ for
+$1\le i\le k$. Let $\Psi^{(1)}=Q_1=\Phi(\beta g,c_1,Y)$. For $i\ge2$
+let
+\[
+ \widetilde Q_i(Z,Y)=\Phi(\lambda_{i-1}Z,c_i,Y)
+ =\lambda_{i-1}^2Z^2-2c_i\lambda_{i-1}Y\cdot Z+(Y^2+c_i^2-1),
+\]
+regarded as a polynomial in $Z$ of formal degree $2$ with coefficients
+in $\cO_i[Y]$, and put
+\[
+ \Psi^{(i)}(Y)=\Syl_2\bigl(\Psi^{(i-1)}(Z),\,\widetilde Q_i(Z,Y)\bigr)
+ \in\cO_i[Y],
+\]
+the Sylvester determinant being formed with respect to $Z$ over the
+domain $\cO_i[Y]$. We claim that for $1\le i\le k$:
+\begin{itemize}
+\item[(1)] $\Psi^{(i)}$ is monic of degree $2^i$ in $Y$;
+\item[(2)] the total degree of $\Psi^{(i)}$ in $Y$ and the base
+variables is at most $3i\,2^{i-1}$;
+\item[(3)] $\Psi^{(i)}(y_i)=0$ in $\cW_i$;
+\item[(4)] for every point $\ba$, the roots of $\Psi^{(i)}(\ba,Y)$ in
+$\C$ are exactly the numbers $\omega_i$ for which there are
+$\omega_1,\ldots,\omega_{i-1}$ such that the first $i$ equations of
+\eqref{eq:path} hold.
+\end{itemize}
+For $i=1$, (1)--(4) hold because $\Psi^{(1)}=Q_1
+=Y^2-2c_1\beta gY+\beta^2g^2+c_1^2-1$ has total degree at most $3$,
+and $\cW_1=\cO_1[Y]/(Q_1)$. Let $i\ge2$ and assume (1)--(4) for
+$i-1$; put $n=2^{i-1}$.
+
+Let $\mathcal D=\cW_{i-1}[\fv_i]$, with fraction field $\mathbb K$,
+and let $\overline{\mathbb K}$ be an algebraic closure of
+$\mathbb K$. The polynomial $\Psi^{(i-1)}(Z)$ is monic of degree $n$
+with coefficients in $\cO_{i-1}\subset\overline{\mathbb K}$; let
+$z_1,\ldots,z_n\in\overline{\mathbb K}$ be its roots.
+Lemma~\ref{lem:sylvester}(a), applied over the domain
+$\overline{\mathbb K}[Y]$, gives
+\begin{equation}\label{eq:raw-product}
+ \Psi^{(i)}(Y)=\prod_{j=1}^n\widetilde Q_i(z_j,Y)
+ =\prod_{j=1}^n\Phi(\lambda_{i-1}z_j,c_i,Y)
+ \qquad\text{in }\overline{\mathbb K}[Y].
+\end{equation}
+Each factor is monic of degree $2$ in $Y$, which proves (1). By (3)
+for $i-1$, the element $y_{i-1}\in\cW_{i-1}\subset\mathbb K$ is a
+root of $\Psi^{(i-1)}$, so $y_{i-1}=z_j$ for some $j$, and the
+corresponding factor of \eqref{eq:raw-product} is
+$\Phi(\lambda_{i-1}y_{i-1},c_i,Y)=Q_i(Y)$. Thus $Q_i$ divides
+$\Psi^{(i)}$ in $\overline{\mathbb K}[Y]$. Both polynomials lie in
+$\mathcal D[Y]$ and $Q_i$ is monic, so division with remainder in
+$\mathcal D[Y]$ and its uniqueness in $\overline{\mathbb K}[Y]$ show
+that $Q_i$ divides $\Psi^{(i)}$ in $\mathcal D[Y]$. Hence
+$\Psi^{(i)}(y_i)=0$ in $\cW_i=\mathcal D[Y]/(Q_i)$, which is (3).
+
+For (2) we use Lemma~\ref{lem:sylvester}(b): $\Psi^{(i)}$ is a sum of
+terms, each of which is up to sign a product of two coefficients of
+$\Psi^{(i-1)}(Z)$ and $n$ coefficients of $\widetilde Q_i(Z,Y)$. A coefficient of
+$\Psi^{(i-1)}(Z)$ is a polynomial in the base variables of total
+degree at most $3(i-1)2^{i-2}$ by (2) for $i-1$, and the three
+coefficients $\lambda_{i-1}^2$, $-2c_i\lambda_{i-1}Y$,
+$Y^2+c_i^2-1$ of $\widetilde Q_i$ have total degree at most $3$. Hence the total
+degree of $\Psi^{(i)}$ is at most
+$2\cdot3(i-1)2^{i-2}+3\cdot2^{i-1}=3i\,2^{i-1}$.
+
+For (4), let $\ba$ be a point. By Lemma~\ref{lem:sylvester}(c),
+$\Psi^{(i)}(\ba,Y)$ is the Sylvester determinant of
+$\Psi^{(i-1)}(\ba,Z)$, which is still monic of degree $n$, and
+$\widetilde Q_i(\ba;Z,Y)=\Phi(\ba(\lambda_{i-1})Z,\ba(c_i),Y)$. By
+Lemma~\ref{lem:sylvester}(a) over the domain $\C[Y]$,
+\[
+ \Psi^{(i)}(\ba,Y)=\prod_{j=1}^n
+ \Phi\bigl(\ba(\lambda_{i-1})z_j,\ba(c_i),Y\bigr),
+\]
+where now $z_1,\ldots,z_n\in\C$ denote the roots of
+$\Psi^{(i-1)}(\ba,Z)$. By (4) for $i-1$ the $z_j$ are exactly the
+possible values of $\omega_{i-1}$, and the roots of the $j$th factor
+are exactly the $\omega_i$ that satisfy the $i$th equation of
+\eqref{eq:path} with $\omega_{i-1}=z_j$. This proves (4), and the
+claim.
+
+\emph{Proof of} (a). We now write $W$ for the indeterminate of
+$\Psi^{(k)}$. By (1) and (3), $\Psi^{(k)}\in\cO[W]$ is monic in
+$W$ and $\Psi^{(k)}(w)=0$. Hence $\Psi$ divides $\Psi^{(k)}$ in
+$\cK[W]$, say $\Psi^{(k)}=\Psi\Psi'$ with $\Psi'\in\cK[W]$ monic.
+The ring $\cO$ is a unique factorization domain, so by Gauss's lemma
+\cite[Chapter IV, \S2]{Lang} a factorization
+of a monic polynomial of $\cO[W]$ into monic polynomials of $\cK[W]$
+has its factors in $\cO[W]$. Thus $\Psi,\Psi'\in\cO[W]$. If
+$f\in\cO[W]$ and $f(w)=0$, then $\Psi$ divides $f$ in $\cK[W]$, and
+division with remainder by the monic polynomial $\Psi$ in $\cO[W]$
+shows that $\Psi$ divides $f$ in $\cO[W]$. The converse is clear.
+
+\emph{Proof of} (b). The total degree is additive on products of
+polynomials over $\C$, so by (2) the total degree of $\Psi$ is at most
+that of $\Psi^{(k)}=\Psi\Psi'$, which is at most
+$3k\,2^{k-1}\le4^k$. The exponent vector of a monomial of $\Psi$ has
+at most $\nu$ coordinates, each between $0$ and $\dd_1$.
+
+\emph{Proof of} (c). A path over $\ba$ with end $\omega$ is a
+$\C$-algebra homomorphism $\cW\to\C$ that maps the base variables to
+$\ba$ and $w$ to $\omega$. Since $\Psi(w)=0$ in $\cW$, it follows
+that $\Psi(\ba,\omega)=0$. Conversely, if $\Psi(\ba,\omega)=0$, then
+$\Psi^{(k)}(\ba,\omega)=\Psi(\ba,\omega)\Psi'(\ba,\omega)=0$, and by
+(4) for $i=k$ the number $\omega$ is the end of a path over $\ba$.
+
+\emph{Proof of} (d). Let $(\omega_1,\ldots,\omega_k)$ be a path over
+$\ba=0$. Then $\xi_0=0$ and $\xi_i=0\cdot\omega_i=0$ for
+$1\le i\le k-1$, so for every $1\le i\le k$ the equation
+\eqref{eq:path} reads $\omega_i^2+c_i^2-1=0$, with $c_i=c$ in case (F)
+and $c_i=0$ in case (V). Hence $\omega_k=\pm\sigma$, respectively
+$\omega_k=\pm1$, and the assertion follows from (c).
+\end{proof}
+
+In the proof of (c) the passage from a zero of $\Psi$ to a path is
+often obtained from the lying-over theorem for the integral extension
+$\cO[w]\subset\cW$. The argument above uses only the product formula
+for resultants, and it applies to all points $\ba$, including those
+with vanishing coordinates and those over which the quadratic
+equations \eqref{eq:path} have double roots. We remark that
+$\Psi^{(k)}$ itself need not be irreducible: in case (F) with $c=0$
+and $k=2$ it is the square of
+$W^2-1+\lambda_1^2(1-\beta^2g^2)$. This is why we work with the
+minimal polynomial $\Psi$.
+
+\subsection{The exponent vectors of the word polynomial}
+We index the coordinates of $\Z^{\nu_*}$ by the base variables and
+$W$; recall from Subsection~\ref{ss:word} that $\nu_*\le\nu$ is the
+number of base variables plus one. Write
+\[
+ \Psi=\sum_{\fm\in\fM}\psi_{\fm}\,\fm,\qquad\psi_{\fm}\in\C^*,
+\]
+where $\fM$ is the set of monomials in the base variables and $W$
+that occur in $\Psi$. By Lemma~\ref{lem:word-poly}, $|\fM|\le M$, the
+constant monomial $1$ belongs to $\fM$, and so does a power of $W$
+with positive exponent.
+
+\begin{lemma}\label{lem:span}
+The exponent vectors of the monomials in $\fM$ span $\Q^{\nu_*}$.
+\end{lemma}
+\begin{proof}
+Suppose not. Then there is a nonzero integer vector
+$\mathbf j=(j_{\mathsf v})_{\mathsf v}$, with one coordinate $j_{\mathsf v}$ for each base variable
+$\mathsf v$ and one coordinate $j_W$, that is orthogonal to all exponent
+vectors of monomials in $\fM$. For $s\in\C^*$ and a point
+$p=(\ba,\omega)$ let $s\cdot p$ be the point with coordinates
+$s^{j_{\mathsf v}}\ba(\mathsf v)$ and $s^{j_W}\omega$. Every monomial $\fm\in\fM$
+satisfies $\fm(s\cdot p)=\fm(p)$, so
+\begin{equation}\label{eq:invariance}
+ \Psi(s\cdot p)=\Psi(p)\qquad\text{for all }p\text{ and all }s\in\C^* .
+\end{equation}
+We shall show that all coordinates of $\mathbf j$ vanish, which is a
+contradiction. The argument uses \eqref{eq:invariance},
+Lemma~\ref{lem:word-poly}(c), and the following consequence of the
+symmetry of $\Phi$.
+
+\emph{Backward finiteness.} Let $1\le i\le k$ and let $\ba$ be a
+point with $\ba(\lambda_l)\ne0$ for $i\le l\le k-1$. For a path
+$(\omega_1,\ldots,\omega_k)$ over $\ba$, the number $\omega_i$ belongs to a
+finite set $\mathcal S_i'$ that depends only on $\omega_k$, on
+$\ba(\lambda_l)$ for $i\le l\le k-1$ and on $\ba(c_l)$ for
+$i+1\le l\le k$; and the number $\xi_{i-1}$ belongs to a finite set
+$\mathcal S_i$ that depends only on $\omega_k$, on $\ba(\lambda_l)$ for
+$i\le l\le k-1$ and on $\ba(c_l)$ for $i\le l\le k$. Indeed,
+$\mathcal S_k'=\{\omega_k\}$. If $\omega_l$ is confined to a finite set
+$\mathcal S_l'$, then $\xi_{l-1}$ is a root of one of the finitely
+many polynomials $\Phi(Z,\ba(c_l),\omega')$, $\omega'\in\mathcal S_l'$,
+each of which is monic of degree $2$ in $Z$; this defines
+$\mathcal S_l$. If moreover $l\ge2$ and $\ba(\lambda_{l-1})\ne0$,
+then $\omega_{l-1}=\xi_{l-1}/\ba(\lambda_{l-1})$ is confined to
+$\mathcal S_{l-1}'=\mathcal S_l/\ba(\lambda_{l-1})$. Descending from
+$l=k$ to $l=i$ proves the statement.
+
+\emph{The coordinate of $W$.} Let $\hat\omega$ be the end of a path over
+$\ba=0$; by Lemma~\ref{lem:word-poly}(d), $\hat\omega\ne0$ and the roots
+of $\Psi(0,W)$ lie in $\{\hat\omega,-\hat\omega\}$. The point
+$p=(0,\hat\omega)$ is a zero of $\Psi$, hence so is
+$s\cdot p=(0,s^{j_W}\hat\omega)$ for every $s\in\C^*$. Thus
+$s^{j_W}\in\{1,-1\}$ for all $s\in\C^*$, which forces $j_W=0$.
+
+For the remaining coordinates we argue as follows. Let $\mathsf v$ be a base
+variable, and let $\ba$ be a point such that $\ba(\mathsf v)\ne0$ and
+$\ba(\mathsf u)=0$ for every base variable $\mathsf u\ne\mathsf v$ with $j_{\mathsf u}\ne0$. Let
+$\omega$ be the end of a path over $\ba$. Since $j_W=0$, the point
+$s\cdot(\ba,\omega)$ is $(\ba_s,\omega)$, where $\ba_s$ coincides
+with $\ba$ except that $\ba_s(\mathsf v)=s^{j_{\mathsf v}}\ba(\mathsf v)$. By
+\eqref{eq:invariance} and Lemma~\ref{lem:word-poly}(c), for every
+$s\in\C^*$ there is a path over $\ba_s$ with end $\omega$. If we can
+show that this confines $s^{j_{\mathsf v}}$ to a finite set that does not depend
+on $s$, then $j_{\mathsf v}=0$, because for $j_{\mathsf v}\ne0$ the map
+$s\mapsto s^{j_{\mathsf v}}$ is surjective on $\C^*$.
+
+\emph{Case} (F). We treat $\lambda_{k-1},\lambda_{k-2},\ldots,
+\lambda_1$ and then $g$. Let $1\le i\le k-1$ and assume
+$j_W=j_{\lambda_{i+1}}=\cdots=j_{\lambda_{k-1}}=0$. Take
+$\mathsf v=\lambda_i$ and the point $\ba$ with $\ba(g)=0$,
+$\ba(\lambda_l)=0$ for $l<i$ and $\ba(\lambda_l)=1$ for $l\ge i$.
+Let $(\omega_1',\ldots,\omega_k')$ be a path over $\ba_s$ with end
+$\omega$, with associated numbers $\xi_l'$. Then
+$\xi_0'=\cdots=\xi_{i-1}'=0$, so the $i$th equation of
+\eqref{eq:path} gives $\omega_i'^2=1-c^2=\sigma^2$, and
+$\xi_i'=s^{j_{\mathsf v}}\omega_i'=\pm s^{j_{\mathsf v}}\sigma$. By backward finiteness
+(with $i+1$ in place of $i$), $\xi_i'$ lies in a finite set that
+depends only on $\omega$ and the coordinates
+$\ba_s(\lambda_l)=1$, $l\ge i+1$. Hence $s^{j_{\mathsf v}}$ lies in a finite
+set independent of $s$, and $j_{\lambda_i}=0$. Finally assume that
+$j_W$ and all $j_{\lambda_l}$ vanish, take $\mathsf v=g$ and the point $\ba$
+with all coordinates equal to $1$. For a path over $\ba_s$ with end
+$\omega$ we have $\xi_0'=\beta s^{j_g}$, which by backward finiteness
+(with $i=1$) lies in a finite set depending only on $\omega$. Hence
+$j_g=0$.
+
+\emph{Case} (V). We treat the base variables in the order
+\[
+ c_k,\ \lambda_{k-1},\ c_{k-1},\ \lambda_{k-2},\ \ldots,\ \lambda_1,\
+ c_1,\ g .
+\]
+\emph{The variable $c_i$}, $k\ge i\ge1$. Assume $j_W=0$,
+$j_{c_l}=0$ for $l>i$ and $j_{\lambda_l}=0$ for $l\ge i$. Take
+$\mathsf v=c_i$ and the point $\ba$ with $\ba(g)=0$, $\ba(\lambda_l)=0$ for
+$l<i$, $\ba(\lambda_l)=1$ for $l\ge i$, $\ba(c_i)=1/2$ and
+$\ba(c_l)=0$ for $l\ne i$. For a path over $\ba_s$ with end $\omega$
+we have $\xi_{i-1}'=0$, so the $i$th equation of \eqref{eq:path}
+gives $\omega_i'^2=1-s^{2j_{\mathsf v}}/4$. By backward finiteness, $\omega_i'$ lies
+in a finite set that depends only on $\omega$, on
+$\ba_s(\lambda_l)=1$ for $l\ge i$ and on $\ba_s(c_l)=0$ for
+$l\ge i+1$. Hence $s^{2j_{\mathsf v}}$ lies in a finite set independent of $s$,
+and $j_{c_i}=0$.
+
+\emph{The variable $\lambda_{i-1}$}, $k\ge i\ge2$. Assume $j_W=0$,
+$j_{c_l}=0$ for $l\ge i$ and $j_{\lambda_l}=0$ for $l\ge i$. Take
+$\mathsf v=\lambda_{i-1}$ and the point $\ba$ with $\ba(g)=0$,
+$\ba(\lambda_l)=0$ for $l<i-1$, $\ba(\lambda_l)=1$ for $l\ge i-1$,
+and $\ba(c_l)=0$ for all $l$. For a path over $\ba_s$ with end
+$\omega$ we have $\xi_{i-2}'=0$ and $\ba_s(c_{i-1})=0$, so
+$\omega_{i-1}'^2=1$ and $\xi_{i-1}'=s^{j_{\mathsf v}}\omega_{i-1}'=\pm s^{j_{\mathsf v}}$. By
+backward finiteness, $\xi_{i-1}'$ lies in a finite set that depends
+only on $\omega$, on $\ba_s(\lambda_l)=1$ for $l\ge i$ and on
+$\ba_s(c_l)=0$ for $l\ge i$. Hence $j_{\lambda_{i-1}}=0$.
+
+\emph{The variable $g$.} Assume that all other coordinates of
+$\mathbf j$ vanish. Take $\mathsf v=g$ and the point $\ba$ with
+$\ba(g)=\ba(\lambda_l)=1$ and $\ba(c_l)=0$ for all $l$. Then
+$\xi_0'=\beta s^{j_g}$ lies in a finite set depending only on
+$\omega$ and the other coordinates, and $j_g=0$.
+
+In both cases $\mathbf j=0$, a contradiction.
+\end{proof}
+
+\subsection{Proper subsums and admissible points}\label{ss:admissible}
+We want to apply the unit equation theorem to the relation
+$\Psi(\ba,\omega)=0$, and for this we must control the vanishing of
+proper subsums. For a nonempty proper subset $I\subsetneq\fM$ put
+\[
+ \Psi_I=\sum_{\fm\in I}\psi_{\fm}\,\fm\ \in\cO[W],\qquad
+ \Xi_I=\Syl_{\mathsf e}(\Psi,\Psi_I)\in\cO,
+\]
+where $\mathsf e=\deg_W\Psi\ge1$ and the Sylvester determinant is
+formed with respect to $W$; note that $\deg_W\Psi_I\le\mathsf e$.
+There are fewer than $2^{|\fM|}\le2^M$ such subsets $I$.
+
+\begin{lemma}\label{lem:subsums}
+Let $I$ be a nonempty proper subset of $\fM$.
+\begin{itemize}
+\item[(a)] $\Xi_I$ is a nonzero polynomial in the base variables, of
+total degree at most $\dd_2=2\dd_1^2$.
+\item[(b)] If $\ba$ is a point with $\Xi_I(\ba)\ne0$, then
+$\Psi_I(\ba,\omega)\ne0$ for every $\omega\in\C$ with
+$\Psi(\ba,\omega)=0$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+We first show that $\Psi$ does not divide $\Psi_I$ in $\cO[W]$.
+Suppose $\Psi_I=\Psi f$ with $f\in\cO[W]$. For each of the variables
+(the base variables and $W$) the degree of $\Psi_I$ in this variable
+is at most that of $\Psi$, because the monomials of $\Psi_I$ are
+monomials of $\Psi$; and it equals the sum of the degrees of $\Psi$
+and $f$. Hence $f$ has degree $0$ in every variable, so $f$ is a
+constant, nonzero because $\Psi_I\ne0$. But a monomial
+$\fm\in\fM\setminus I$ has coefficient $0$ in $\Psi_I$ and
+$f\psi_{\fm}\ne0$ in $\Psi f$, a contradiction.
+
+(a) Let $w_1,\ldots,w_{\mathsf e}$ be the roots of $\Psi$ in an
+algebraic closure of $\cK$. By Lemma~\ref{lem:sylvester}(a),
+$\Xi_I=\prod_j\Psi_I(w_j)$. If $\Psi_I(w_j)=0$ for some $j$, then
+$\Psi$, which is monic and irreducible in $\cK[W]$ and hence the
+minimal polynomial of $w_j$, divides $\Psi_I$ in $\cK[W]$. Division
+with remainder by the monic polynomial $\Psi$ in $\cO[W]$ then shows
+that $\Psi$ divides $\Psi_I$ in $\cO[W]$, which we have excluded. So
+$\Xi_I\ne0$. By Lemma~\ref{lem:sylvester}(b), $\Xi_I$ is a sum of
+terms, each a product of $\mathsf e$ coefficients of $\Psi$ and
+$\mathsf e$ coefficients of $\Psi_I$ with respect to $W$. These
+coefficients are polynomials in the base variables of total degree at
+most $\dd_1$ by Lemma~\ref{lem:word-poly}(b), and
+$\mathsf e\le\dd_1$. Hence $\deg\Xi_I\le2\dd_1^2$.
+
+(b) By Lemma~\ref{lem:sylvester}(c) and (a), applied over $\C$,
+$\Xi_I(\ba)=\prod_\omega\Psi_I(\ba,\omega)$, the product being over
+the roots $\omega$ of the monic polynomial $\Psi(\ba,W)$ with
+multiplicity.
+\end{proof}
+
+The condition $\Xi_I(\ba)\ne0$ involves all base variables at once,
+whereas a walk chooses them block after block. We therefore replace
+it by conditions on one block at a time. Fix once and for all a total
+order on the monomials in the base variables (for instance the
+lexicographic order of the exponent vectors, for some numbering of the
+variables). Let $1\le j\le k$ and let $\Xi\ne0$ be a polynomial over
+$\C$ in the variables of the blocks $\fv_j,\ldots,\fv_k$. Write
+\[
+ \Xi=\sum_{\mathfrak n}\Xi_{\mathfrak n}\cdot\mathfrak n,
+ \qquad\Xi_{\mathfrak n}\in\C[\fv_j],
+\]
+where $\mathfrak n$ runs over the monomials in the variables of
+$\fv_{j+1},\ldots,\fv_k$. We define the \emph{head}
+$\hd_j(\Xi)\in\C[\fv_j]$ as the coefficient $\Xi_{\mathfrak n}$ for
+the largest $\mathfrak n$ with $\Xi_{\mathfrak n}\ne0$. For $j=k$ the
+only $\mathfrak n$ is $1$ and $\hd_k(\Xi)=\Xi$. By construction:
+\begin{itemize}
+\item[(H1)] $\hd_j(\Xi)$ is a nonzero polynomial in the variables of
+the block $\fv_j$, of total degree at most $\deg\Xi$;
+\item[(H2)] if $\ba_j$ is a tuple of complex values for the variables
+of $\fv_j$ and $\hd_j(\Xi)(\ba_j)\ne0$, then the polynomial
+$\Xi(\ba_j,\fv_{j+1},\ldots,\fv_k)$ obtained by substituting $\ba_j$
+is not zero, and its total degree is at most $\deg\Xi$. For $j=k$
+this says $\Xi(\ba_k)\ne0$.
+\end{itemize}
+
+\begin{definition}\label{def:admissible}
+Let $0\le j\le k$, and let $\ba_1,\ldots,\ba_j$ be tuples of complex
+values for the variables of the blocks $\fv_1,\ldots,\fv_j$. We
+define by induction on $j$ what it means that
+$(\ba_1,\ldots,\ba_j)$ is \emph{admissible}, and at the same time
+polynomials $f_I^{(j+1)}$ for $j<k$. The empty sequence ($j=0$) is
+admissible. If $(\ba_1,\ldots,\ba_{j})$ is admissible and $j<k$,
+then for every nonempty $I\subsetneq\fM$ the polynomial
+\[
+ \Xi_I(\ba_1,\ldots,\ba_{j},\fv_{j+1},\ldots,\fv_k)
+\]
+is not zero, and we put
+\[
+ f_I^{(j+1)}=\hd_{j+1}\bigl(\Xi_I(\ba_1,\ldots,\ba_{j},
+ \fv_{j+1},\ldots,\fv_k)\bigr)\in\C[\fv_{j+1}].
+\]
+The sequence $(\ba_1,\ldots,\ba_{j+1})$ is admissible if
+$(\ba_1,\ldots,\ba_j)$ is admissible and
+$f_I^{(j+1)}(\ba_{j+1})\ne0$ for every nonempty $I\subsetneq\fM$. A
+point $\ba=(\ba_1,\ldots,\ba_k)$ is admissible if the sequence
+$(\ba_1,\ldots,\ba_k)$ is.
+\end{definition}
+
+The definition is consistent: for $j=0$ the polynomials $\Xi_I$ are
+not zero by Lemma~\ref{lem:subsums}(a), and by (H2), if
+$(\ba_1,\ldots,\ba_{j+1})$ is admissible, then for every $I$ the
+polynomial obtained from $\Xi_I$ by substituting
+$\ba_1,\ldots,\ba_{j+1}$ for the first $j+1$ blocks is not zero. The
+polynomials $f_I^{(j+1)}$ depend on $\ba_1,\ldots,\ba_j$.
+
+\begin{lemma}\label{lem:admissible}
+\begin{itemize}
+\item[(a)] Let $0\le j<k$ and let $(\ba_1,\ldots,\ba_j)$ be
+admissible. Then the $f_I^{(j+1)}$ are fewer than $2^M$ nonzero
+polynomials in the variables of $\fv_{j+1}$ (one variable in case
+(F), two in case (V)), each of total degree at most $\dd_2$, and
+$(\ba_1,\ldots,\ba_{j+1})$ is admissible if and only if $\ba_{j+1}$
+is a zero of none of them.
+\item[(b)] Let $\ba$ be an admissible point and let $\omega$ be the
+end of a path over $\ba$. Then
+\[
+ \Psi(\ba,\omega)=0\qquad\text{and}\qquad
+ \Psi_I(\ba,\omega)\ne0\quad\text{for every nonempty }
+ I\subsetneq\fM .
+\]
+\end{itemize}
+\end{lemma}
+\begin{proof}
+(a) follows from (H1), (H2) and Lemma~\ref{lem:subsums}(a). For (b),
+admissibility of $(\ba_1,\ldots,\ba_k)$ gives $\Xi_I(\ba)\ne0$ for
+all $I$ by (H2) with $j=k$. Now use Lemma~\ref{lem:word-poly}(c) and
+Lemma~\ref{lem:subsums}(b).
+\end{proof}
+
+\subsection{Counting the group elements along a walk}
+Let $\Gamma\le\C^*$ be a group of finite rank $r$. Let
+$\beta'\in\C^*$, and in case (V) let also
+$\beta^{(1)},\ldots,\beta^{(k)}\in\C^*$. We consider tuples of group
+elements
+\begin{align*}
+ \mathbf g&=(g,\lambda_1,\ldots,\lambda_{k-1},\mu)\in\Gamma^{k+1}
+ &&\text{in case (F)},\\
+ \mathbf g&=(g,\lambda_1,\ldots,\lambda_{k-1},
+ \vartheta_1,\ldots,\vartheta_k,\mu)\in\Gamma^{2k+1}
+ &&\text{in case (V)}.
+\end{align*}
+To $\mathbf g$ we attach the point $\ba(\mathbf g)$ with coordinates
+$g$, $\lambda_l$ and, in case (V), $c_l=\beta^{(l)}\vartheta_l$, and
+the number $\omega(\mathbf g)=\beta'\mu$.
+
+\begin{lemma}\label{lem:tuples}
+The number of tuples $\mathbf g$ such that
+\[
+ \Psi\bigl(\ba(\mathbf g),\omega(\mathbf g)\bigr)=0
+ \qquad\text{and}\qquad
+ \Psi_I\bigl(\ba(\mathbf g),\omega(\mathbf g)\bigr)\ne0\quad
+ \text{for every nonempty }I\subsetneq\fM
+\]
+is at most $\exp\bigl(\nu U(r+1)\bigr)\,(\nu!\,\dd_1^\nu)^\nu$.
+\end{lemma}
+\begin{proof}
+The tuple $\mathbf g$ has one coordinate for each base variable and
+one more, that is, $\nu_*$ coordinates, with $\nu_*$ as defined in
+Subsection~\ref{ss:word}. Thus $\mathbf g\in\Gamma^{\nu_*}$, a group
+of rank $\nu_*r\le\nu r$. For
+$\fm\in\fM$ let $\chi_{\fm}\colon\Gamma^{\nu_*}\to\C^*$ be the
+homomorphism that evaluates the monomial $\fm$ at $\mathbf g$, the
+variable $c_l$ being evaluated at $\vartheta_l$ and $W$ at $\mu$.
+Then
+\[
+ \fm\bigl(\ba(\mathbf g),\omega(\mathbf g)\bigr)
+ =\beta_{\fm}\,\chi_{\fm}(\mathbf g),
+\]
+where $\beta_{\fm}\in\C^*$ is the value of $\fm$ at the point with
+$g=\lambda_l=1$, $c_l=\beta^{(l)}$, $W=\beta'$. The conditions of the
+lemma say that
+\[
+ \sum_{\fm\in\fM}\psi_{\fm}\beta_{\fm}\chi_{\fm}(\mathbf g)=0
+\]
+and that no nonempty proper subsum vanishes. The constant monomial
+belongs to $\fM$ and its homomorphism is trivial. We apply
+Lemma~\ref{lem:unit} with $\chi_0=1$ and with $n=|\fM|-1$, where
+$1\le n\le M-1$. It shows that the tuple
+$(\chi_{\fm}(\mathbf g))_{\fm\in\fM}$ takes at most
+\[
+ \exp\bigl(F(n)(\nu_*r+1)\bigr)\le\exp\bigl(\nu U(r+1)\bigr)
+\]
+values on the tuples $\mathbf g$ in question.
+
+It remains to bound the number of $\mathbf g\in(\C^*)^{\nu_*}$ with
+given values $\chi_{\fm}(\mathbf g)$, $\fm\in\fM$. By
+Lemma~\ref{lem:span} there are monomials
+$\fm_1,\ldots,\fm_{\nu_*}\in\fM$ whose exponent vectors are linearly
+independent. Let $\mathbf N$ be the $\nu_*\times\nu_*$ integer matrix
+with these rows. Its entries lie between $0$ and $\dd_1$, so
+$0<|\det\mathbf N|\le\nu_*!\,\dd_1^{\nu_*}\le\nu!\,\dd_1^\nu$. Let
+$\mathbf N^\sharp$ be the adjugate matrix; it has integer entries and
+$\mathbf N^\sharp\mathbf N=\det(\mathbf N)\cdot\mathrm{Id}$. If
+$\mathbf g$ and $\mathbf g'$ have the same values
+$\chi_{\fm_l}$, $1\le l\le\nu_*$, then the coordinates $\gamma_{\mathsf v}$ of
+$\mathbf g/\mathbf g'$ satisfy
+$\prod_{\mathsf v}\gamma_{\mathsf v}^{\mathbf N_{l\mathsf v}}=1$ for all $l$, and therefore
+\[
+ \gamma_{\mathsf u}^{\det\mathbf N}
+ =\prod_l\Bigl(\prod_{\mathsf v}
+ \gamma_{\mathsf v}^{\mathbf N_{l\mathsf v}}\Bigr)^{\mathbf N^\sharp_{\mathsf ul}}
+ =1\qquad\text{for every coordinate }\mathsf u .
+\]
+So every coordinate of $\mathbf g/\mathbf g'$ is a root of unity of
+order dividing $|\det\mathbf N|$, and there are at most
+$|\det\mathbf N|^{\nu_*}\le(\nu!\,\dd_1^\nu)^\nu$ tuples $\mathbf g$
+with given values.
+\end{proof}
+
+We shall use the following numerical consequences of
+\eqref{eq:constants}, valid for $k\ge2$. Since $\nu=2k+1\le4^k=\dd_1$
+and $\dd_1^\nu\le M$, we have $\nu!\,\dd_1^\nu\le\dd_1^{2\nu}\le M^2$,
+and $\nu/k\le5/2$. Hence
+\begin{equation}\label{eq:numerics}
+ (\nu!\,\dd_1^\nu)^{\nu/k}\le M^5,\qquad
+ 2^{M+2}\dd_2\le2^{M+2}M\le\exp(U),\qquad
+ 8M^5\le\exp(U/2),\qquad 2\dd_2M^M\le\exp(U);
+\end{equation}
+the last three inequalities hold because $M\ge100$ and
+$U=(6M)^{3M}$.
+
+\subsection{Graphs of cosets and the proof for the conic}
+\label{ss:conic}
+We shall use the following pruning argument twice. For a finite
+graph $\cG$, possibly with multiple edges, we write $\|\cG\|$ for the
+number of its edges. Let $\cG$ be such a graph without loops, with at
+most $n_0$ vertices and with $\|\cG\|>0$. Then $\cG$ has a
+subgraph $\cG'$ with at least one edge in which every vertex has
+degree at least $\|\cG\|/n_0$; here degrees count edges with
+multiplicity. Indeed, delete repeatedly a vertex whose degree in the
+current graph is less than $\|\cG\|/n_0$, together with its edges.
+Fewer than $n_0\cdot \|\cG\|/n_0$ edges are deleted in total, so the
+process stops with a graph that still has an edge.
+
+\begin{proof}[Proof of Theorem~\ref{thm:counts}(i)]
+We may assume $A\ne\varnothing$, so $B\ge1$. Let $\cK_A$ be the set of
+the $B$ cosets of $\Gamma$ that meet $A$. Let $\cG$ be the bipartite
+graph with vertex set $\cK_A\times\{0,1\}$ in which $(\kappa,0)$ and
+$(\kappa',1)$ are joined by an edge if there is a pair
+$(x,y)\in(A\cap\kappa)\times(A\cap\kappa')$ with $\Phi(x,c,y)=0$. For
+each edge we fix one such pair and call it the \emph{witness} of the
+edge. By Lemma~\ref{lem:two-cosets},
+\begin{equation}\label{eq:conic-edges}
+ \#\{(x,y)\in A^2:\Phi(x,c,y)=0\}
+ \le\bigl(4\exp(F(3)(2r+1))+8\bigr)\,\|\cG\|.
+\end{equation}
+Let $\epsilon$ be the edge joining $(\kappa,0)$ and $(\kappa',1)$,
+with witness $(x,y)$, so that $x\in\kappa$ and $y\in\kappa'$. At its
+end point $(\kappa,0)$ we call the first coordinate $x$ the
+\emph{input} of $\epsilon$ and the second coordinate $y$ its
+\emph{output}; at its end point $(\kappa',1)$ we call $y$ its input
+and $x$ its output. This convention refers to the sides of the two end
+points and not to their cosets, so it is unambiguous also when
+$\kappa=\kappa'$. In both cases the input of $\epsilon$ at an end
+point $v$ lies in the coset of $v$, and its output lies in the coset
+of the other end point. Since $\Phi(x,c,y)=\Phi(y,c,x)$, an input
+$x'$ and the corresponding output $y'$ always satisfy
+$\Phi(x',c,y')=0$. For a given vertex $v$ and a given number $x'$, at
+most two edges at $v$ have input $x'$: their outputs are roots of the
+quadratic polynomial $\Phi(x',c,Y)$, and two different edges at $v$
+lead to different vertices on the other side, so their outputs lie in
+different cosets and are different.
+
+Assume $\|\cG\|>0$ and put $\Delta=\|\cG\|/(2B)$. By the pruning
+argument there is a subgraph $\cG'$ with at least one edge and with
+all degrees at least $\Delta$. We claim that
+\begin{equation}\label{eq:conic-Delta}
+ \Delta\le\exp\bigl(3U(r+1)\bigr)B^{1/k}.
+\end{equation}
+If $\Delta\le2^{M+2}\dd_2$ this follows from \eqref{eq:numerics}.
+Assume $\Delta>2^{M+2}\dd_2$. Fix a vertex $v_0$ of $\cG'$ and an
+element $\beta$ of its coset, and let $\Psi$ be the word polynomial of
+case (F) for $k$, $c$ and $\beta$, with the notation of
+Subsections~\ref{ss:word}--\ref{ss:admissible}.
+
+A \emph{walk} is a sequence
+$(v_0,\epsilon_1,v_1,\ldots,\epsilon_k,v_k)$ in which $\epsilon_i$ is
+an edge of $\cG'$ joining $v_{i-1}$ and $v_i$. Let $x_{i-1}$ be the
+input of $\epsilon_i$ at $v_{i-1}$ and $y_i$ its output. Since
+$x_0$ and $\beta$ lie in the coset of $v_0$, and $x_i$ and $y_i$ both
+lie in the coset of $v_i$,
+\[
+ g:=x_0/\beta\in\Gamma,\qquad
+ \lambda_i:=x_i/y_i\in\Gamma\quad(1\le i\le k-1).
+\]
+By construction $\Phi(x_{i-1},c,y_i)=0$, so $(y_1,\ldots,y_k)$ is a
+path over the point $\ba=(g,\lambda_1,\ldots,\lambda_{k-1})$ in the
+sense of \eqref{eq:path}, with $\xi_i=x_i$. We call the walk
+\emph{admissible} if $\ba$ is admissible.
+
+\emph{Many admissible walks.} Suppose that
+$(v_0,\epsilon_1,\ldots,v_{i-1})$ has been chosen, $1\le i\le k$, such
+that the corresponding sequence $(\ba_1,\ldots,\ba_{i-1})$ of values
+of $g,\lambda_1,\ldots,\lambda_{i-2}$ is admissible. The choice of the
+next edge $\epsilon_i$ at $v_{i-1}$ determines its input $x_{i-1}$ and
+the next value $\ba_i=x_{i-1}/\beta$ (if $i=1$) or
+$\ba_i=x_{i-1}/y_{i-1}$ (if $i\ge2$). By
+Lemma~\ref{lem:admissible}(a) the sequence $(\ba_1,\ldots,\ba_i)$ is
+admissible unless $\ba_i$ is a root of one of fewer than $2^M$ nonzero
+polynomials in one variable of degree at most $\dd_2$. This excludes
+fewer than $2^M\dd_2$ values of $\ba_i$, hence of $x_{i-1}$, hence
+fewer than $2^{M+1}\dd_2<\Delta/2$ edges at $v_{i-1}$. As $v_{i-1}$
+has at least $\Delta$ edges in $\cG'$, at least $\Delta/2$ choices of
+$\epsilon_i$ keep the sequence admissible. Therefore there are at
+least $(\Delta/2)^k$ admissible walks.
+
+\emph{Few admissible walks.} The vertex $v_k$ lies on a side
+determined by $v_0$ and the parity of $k$, so there are at most $B$
+possibilities for it. Fix $v_k$ and an element $\beta'$ of its coset.
+An admissible walk ending at $v_k$ gives the tuple
+$\mathbf g=(g,\lambda_1,\ldots,\lambda_{k-1},\mu)\in\Gamma^{k+1}$ with
+$\mu=y_k/\beta'$, and by Lemma~\ref{lem:admissible}(b) this tuple
+satisfies the conditions of Lemma~\ref{lem:tuples}. Conversely, a
+tuple $\mathbf g$ arises from at most $2^k$ walks: $x_0=\beta g$ is
+determined, $\epsilon_1$ is one of the at most two edges at $v_0$
+with input $x_0$, the edge $\epsilon_1$ determines $v_1$ and $y_1$,
+then $x_1=\lambda_1y_1$ is determined, and so on. By
+Lemma~\ref{lem:tuples} the number of admissible walks is at most
+$B\cdot2^k\exp(\nu U(r+1))(\nu!\,\dd_1^\nu)^\nu$.
+
+Comparing the two bounds and using \eqref{eq:numerics},
+\[
+ \Delta\le4B^{1/k}\exp\Bigl(\frac\nu kU(r+1)\Bigr)
+ (\nu!\,\dd_1^\nu)^{\nu/k}
+ \le4M^5\exp\Bigl(\frac52U(r+1)\Bigr)B^{1/k}
+ \le\exp\bigl(3U(r+1)\bigr)B^{1/k}.
+\]
+This proves \eqref{eq:conic-Delta}. Hence
+$\|\cG\|=2B\Delta\le2\exp(3U(r+1))B^{1+1/k}$, and by
+\eqref{eq:conic-edges}, with
+$4\exp(F(3)(2r+1))+8\le12\exp(2U(r+1))$ and $24\le\exp(U)$,
+\[
+ \#\{(x,y)\in A^2:\Phi(x,c,y)=0\}\le\exp\bigl(6U(r+1)\bigr)B^{1+1/k}.
+ \qedhere
+\]
+\end{proof}
+
+\subsection{The cost of a curve}
+In the proof of Theorem~\ref{thm:counts}(ii) the conditions of
+admissibility concern two variables at a time, an input and a middle
+coordinate, and we must bound the number of edges on a plane curve.
+We write $\C[\vx,\vc]$ for the polynomial ring in two indeterminates
+$\vx,\vc$, and we use that it is a unique factorization domain.
+
+\begin{lemma}[Binomial curves]\label{lem:binomial}
+Let $(p_1,p_2)\in\Z^2$ with $\gcd(p_1,p_2)=1$, let $\varkappa_1\in\C^*$, and
+let
+\[
+ \cT=\{(x,c)\in(\C^*)^2:x^{p_1}c^{p_2}=\varkappa_1\}.
+\]
+If $f\in\C[\vx,\vc]$ is irreducible, is not a constant multiple of
+$\vx$ or of $\vc$, and vanishes on $\cT$, then $f$ has exactly two
+monomials.
+\end{lemma}
+\begin{proof}
+Choose integers $p_1',p_2'$ with $p_1p_2'-p_1'p_2=1$, and put
+$\mathsf s=\vx^{p_1}\vc^{p_2}$ and $\mathsf s'=\vx^{p_1'}\vc^{p_2'}$
+in the ring $\mathfrak L=\C[\vx^{\pm1},\vc^{\pm1}]$ of Laurent
+polynomials. Then $\vx=\mathsf s^{p_2'}\mathsf s'^{-p_2}$ and
+$\vc=\mathsf s^{-p_1'}\mathsf s'^{p_1}$, so
+$\mathfrak L=\C[\mathsf s^{\pm1},\mathsf s'^{\pm1}]$, and
+$(x,c)\mapsto(x^{p_1}c^{p_2},x^{p_1'}c^{p_2'})$ is a bijection of
+$(\C^*)^2$ onto itself, under which $\cT$ corresponds to
+$\{\varkappa_1\}\times\C^*$. Write $f=\sum_if_{(i)}(\mathsf s)\mathsf s'^i$
+with Laurent polynomials $f_{(i)}$ in one variable. Since $f$ vanishes
+on $\cT$, we have $\sum_if_{(i)}(\varkappa_1)z^i=0$ for all
+$z\in\C^*$, hence $f_{(i)}(\varkappa_1)=0$ for all $i$, and
+$\mathsf s-\varkappa_1$ divides every $f_{(i)}$ in $\C[\mathsf s^{\pm1}]$.
+Thus $f=(\mathsf s-\varkappa_1)f_1$ with $f_1\in\mathfrak L$.
+
+Let $p_i^+=\max(p_i,0)$ and $p_i^-=\max(-p_i,0)$, and put
+\[
+ f_0=\vx^{p_1^+}\vc^{p_2^+}-\varkappa_1\,\vx^{p_1^-}\vc^{p_2^-}\in\C[\vx,\vc],
+\]
+so that $\mathsf s-\varkappa_1=\vx^{-p_1^-}\vc^{-p_2^-}f_0$. Multiplying by a
+suitable monomial we get
+\[
+ \vx^{n_1}\vc^{n_2}f=f_0\,f_2
+\]
+with integers $n_1,n_2\ge0$ and $f_2\in\C[\vx,\vc]$. The polynomial
+$f_0$ is not constant, because $(p_1,p_2)\ne(0,0)$, and it is divisible
+neither by $\vx$ nor by $\vc$: for each of the two variables, one of
+the two monomials of $f_0$ does not contain it. Hence every irreducible
+factor of $f_0$ is an irreducible factor of $\vx^{n_1}\vc^{n_2}f$
+different from $\vx$ and $\vc$, that is, a constant multiple of $f$,
+and it occurs only once. Therefore $f_0$ is a constant multiple of $f$,
+and $f$ has exactly two monomials.
+\end{proof}
+
+\begin{lemma}[The cost of a curve]\label{lem:curve}
+Let $k\ge2$, let $\Gamma\le\R_{>0}$ be a group of finite rank $r$, let
+$A\subset(0,1)$ be a finite set that meets $B\ge1$ cosets of $\Gamma$,
+let $\beta>0$, and let $f\in\C[\vx,\vc]$ be a nonzero polynomial of
+total degree at most $\dd_2$. Then the number of triples $(x,c,y)$
+with
+\[
+ x\in\beta\Gamma\cap(0,1),\qquad c,y\in A,\qquad\Phi(x,c,y)=0,
+ \qquad f(x,c)=0
+\]
+is at most $\exp\bigl(2MU(r+1)\bigr)B^{1+1/k}$.
+\end{lemma}
+\begin{proof}
+Write $f$ as a constant times a monomial times a product of powers of
+irreducible polynomials $f_1,\ldots,f_n$, none of which is a constant
+multiple of $\vx$ or $\vc$. Then $n\le\deg f\le\dd_2$, each $f_j$ has
+total degree at most $\dd_2$ and at least two monomials, and every
+zero $(x,c)$ of $f$ with $x,c>0$ is a zero of some $f_j$. We show
+that for each $j$ the number of triples as in the lemma with
+$f_j(x,c)=0$ is at most
+\begin{equation}\label{eq:component}
+ 2M^M\exp\bigl(MU(r+1)\bigr)B^{1+1/k}.
+\end{equation}
+Since $2\dd_2M^M\le\exp(U)$ by \eqref{eq:numerics}, the lemma
+follows. Fix $j$ and write
+$f_j=\sum_{\mathfrak n\in\mathfrak N}\phi_{\mathfrak n}\mathfrak n$
+with $\phi_{\mathfrak n}\in\C^*$, where $\mathfrak N$ is the set of
+monomials of $f_j$. Then $2\le|\mathfrak N|\le(\dd_2+1)^2\le M$. We
+distinguish three kinds of components.
+
+\emph{First kind: $f_j$ has at least three monomials.} Fix one of the
+$B$ cosets of $\Gamma$ meeting $A$, say $\beta''\Gamma$. We bound the
+number of zeros $(x,c)\in\beta\Gamma\times\beta''\Gamma$ of $f_j$.
+Write $x=\beta\gamma$, $c=\beta''\gamma'$ with
+$(\gamma,\gamma')\in\Gamma^2$, and let $\chi_{\mathfrak n}$ be the
+homomorphism $\Gamma^2\to\R_{>0}$ that evaluates the monomial
+$\mathfrak n$ at $(\gamma,\gamma')$; thus
+$\mathfrak n(x,c)=\mathfrak n(\beta,\beta'')\chi_{\mathfrak n}
+(\gamma,\gamma')$. At a zero $(x,c)$ the nonzero numbers
+$\phi_{\mathfrak n}\mathfrak n(x,c)$, $\mathfrak n\in\mathfrak N$,
+have sum zero, and by the second remark after Lemma~\ref{lem:unit}
+there is a partition $\pi$ of $\mathfrak N$ into blocks such that
+every block has sum zero and no nonempty proper subset of a block has
+sum zero. We say that $(x,c)$ is a zero \emph{of type} $\pi$. There
+are at most $|\mathfrak N|^{|\mathfrak N|}\le M^M$ partitions of
+$\mathfrak N$. Fix a partition $\pi$; every block has at least two
+elements, so there are at most $M/2$ blocks. In every block $\fb$
+fix a monomial $\mathfrak n_{\fb}\in\fb$. For the zeros of type
+$\pi$, Lemma~\ref{lem:unit} (applied on the group $\Gamma^2$ of rank
+$2r$ to the terms of the block $\fb$, with
+$\chi_0=\chi_{\mathfrak n_{\fb}}$) shows that the tuple
+\[
+ \bigl(\chi_{\mathfrak n}(\gamma,\gamma')/
+ \chi_{\mathfrak n_{\fb}}(\gamma,\gamma')\bigr)_{\mathfrak n\in\fb}
+\]
+takes at most $\exp(F(|\fb|-1)(2r+1))\le\exp(2U(r+1))$ values. Hence
+the family of all these ratios, for all blocks of $\pi$, takes at most
+$\exp(MU(r+1))$ values on the zeros of type $\pi$.
+
+Let $\mathsf L_\pi\subset\Z^2$ be the subgroup generated by the
+differences of exponent vectors
+$\mathrm{ex}(\mathfrak n)-\mathrm{ex}(\mathfrak n_{\fb})$,
+$\mathfrak n\in\fb$, for all blocks $\fb$ of $\pi$. It is not zero.
+If $\mathsf L_\pi$ has rank $2$, two of these differences are
+linearly independent, and the values of the two corresponding ratios
+determine $(\log\gamma,\log\gamma')$ as the solution of an invertible
+linear system; here we use that $\gamma,\gamma'$ are positive. So
+there are at most $\exp(MU(r+1))$ zeros of type $\pi$ in
+$\beta\Gamma\times\beta''\Gamma$.
+
+If $\mathsf L_\pi$ has rank $1$, we show that there is no zero of type
+$\pi$. Let $(p_1,p_2)$ be a generator of the group of all integer
+points on the line $\Q\mathsf L_\pi$; then $\gcd(p_1,p_2)=1$ and
+$\mathrm{ex}(\mathfrak n)-\mathrm{ex}(\mathfrak n_{\fb})
+=l_{\mathfrak n}(p_1,p_2)$ with integers $l_{\mathfrak n}$. Suppose
+$(\hat x,\hat c)$ is a zero of type $\pi$ and let
+$\cT=\{(x,c)\in(\C^*)^2:x^{p_1}c^{p_2}=\hat x^{p_1}\hat c^{p_2}\}$. For
+$(x,c)\in\cT$, every block $\fb$ and every $\mathfrak n\in\fb$,
+\[
+ \frac{\mathfrak n(x,c)}{\mathfrak n_{\fb}(x,c)}
+ =(x^{p_1}c^{p_2})^{l_{\mathfrak n}}
+ =\frac{\mathfrak n(\hat x,\hat c)}{\mathfrak n_{\fb}(\hat x,\hat c)},
+ \qquad\text{so}\qquad
+ \sum_{\mathfrak n\in\fb}\phi_{\mathfrak n}\mathfrak n(x,c)
+ =\frac{\mathfrak n_{\fb}(x,c)}{\mathfrak n_{\fb}(\hat x,\hat c)}
+ \sum_{\mathfrak n\in\fb}\phi_{\mathfrak n}\mathfrak n(\hat x,\hat c)=0 .
+\]
+Summing over the blocks we see that $f_j$ vanishes on $\cT$. By
+Lemma~\ref{lem:binomial}, $f_j$ has exactly two monomials, contrary
+to the assumption.
+
+Altogether $f_j$ has at most $M^M\exp(MU(r+1))$ zeros in
+$\beta\Gamma\times\beta''\Gamma$. Summing over the $B$ cosets
+$\beta''\Gamma$ that meet $A$, and using that for given $(x,c)$ the
+equation $\Phi(x,c,y)=0$ has at most two solutions $y$, we obtain at
+most $2BM^M\exp(MU(r+1))$ triples, which is at most
+\eqref{eq:component}. Note that the only counting input here is
+Lemma~\ref{lem:unit}; besides it we used
+Lemma~\ref{lem:binomial}, whose proof is elementary and independent
+of the rest of this section.
+
+\emph{Second and third kind: $f_j$ has exactly two monomials.} Then
+$f_j=\phi\,\mathfrak n+\phi'\,\mathfrak n'$, and for $x,c>0$ the
+equation $f_j(x,c)=0$ is equivalent to
+\[
+ x^{p_1}c^{p_2}=\varkappa_0,\qquad
+ (p_1,p_2)=\mathrm{ex}(\mathfrak n)-\mathrm{ex}(\mathfrak n')
+ \ne(0,0),\qquad \varkappa_0=-\phi'/\phi .
+\]
+
+\emph{Second kind: $p_2\ne0$.} If there is no triple as in the lemma
+with $f_j(x,c)=0$, there is nothing to prove. Otherwise $\varkappa_0>0$. Let
+$c_\ast>0$ be the number with $c_\ast^{p_2}=\varkappa_0\beta^{-p_1}$. For every
+triple in question, $x\in\beta\Gamma$ gives
+$(c/c_\ast)^{p_2}=(x/\beta)^{-p_1}\in\Gamma$, so
+\[
+ c\in c_\ast\Gamma',\qquad
+ \Gamma'=\{x'>0:x'^{|p_2|}\in\Gamma\}.
+\]
+The set $\Gamma'$ is a subgroup of $\R_{>0}$ that contains $\Gamma$,
+and $x'\mapsto x'^{|p_2|}$ is an injective homomorphism from
+$\Gamma'$ to $\Gamma$; hence $\rk\Gamma'=r$. The coordinate $y\in A$
+lies in one of the $B$ cosets of $\Gamma$ meeting $A$, and each of
+these is contained in a coset of $\Gamma'$. For each of these at most
+$B$ cosets $\beta'''\Gamma'$, Lemma~\ref{lem:three-cosets}, applied to
+the group $\Gamma'$ and the cosets $\beta\Gamma'$, $c_\ast\Gamma'$,
+$\beta'''\Gamma'$, bounds the number of triples by
+$\exp(F(4)(3r+1))+3\exp(F(2)(2r+1))\le4\exp(3U(r+1))$; recall that
+$x,c,y\in(0,1)$. So there are at most $4B\exp(3U(r+1))$ triples,
+which is less than \eqref{eq:component}. Here only the bound for
+three fixed cosets was used.
+
+\emph{Third kind: $p_2=0$.} Then $p_1\ne0$, and $x^{p_1}=\varkappa_0$ has at
+most one solution $x_*>0$. If $x_*\notin(0,1)$ there is no triple.
+Otherwise every triple in question is of the form $(x_*,c,y)$ with
+$c,y\in A$ and $\Phi(c,x_*,y)=\Phi(x_*,c,y)=0$. We apply
+Theorem~\ref{thm:counts}(i), which is already proved, with the fixed
+middle value $x_*\in(0,1)$, the group $\Gamma\le\C^*$ and the set
+$A\subset\C^*$: the number of such pairs $(c,y)\in A^2$ is at most
+$\exp(6U(r+1))B^{1+1/k}$, which is less than \eqref{eq:component}.
+\end{proof}
+
+\subsection{Proof for the cubic}\label{ss:cubic}
+
+\begin{proof}[Proof of Theorem~\ref{thm:counts}(ii)]
+We may assume $A\ne\varnothing$, so $B\ge1$. Let $\cK_A$ be the set of
+the $B$ cosets of $\Gamma$ that meet $A$. Let $\cG$ be the bipartite
+multigraph with vertex set $\cK_A\times\{0,1\}$ that has one edge for
+every triple $(x,c,y)\in A^3$ with $\Phi(x,c,y)=0$; this edge joins
+$(x\Gamma,0)$ and $(y\Gamma,1)$. Thus $\|\cG\|=\cN(A)$, and several
+edges may join the same two vertices. For the edge $(x,c,y)$ we call
+$c$ its \emph{middle}; at its end point $(x\Gamma,0)$ we call $x$ its
+\emph{input} and $y$ its \emph{output}, and at its end point
+$(y\Gamma,1)$ we call $y$ its input and $x$ its output. Since
+$\Phi(x,c,y)=\Phi(y,c,x)$, input $x'$, middle $c$ and output $y'$
+always satisfy $\Phi(x',c,y')=0$, and an edge at a given vertex is
+determined by its input, middle and output at this vertex. In
+particular, for a given vertex $v$ and given numbers $x'$ and $c$, at
+most two edges at $v$ have input $x'$ and middle $c$, because their
+outputs are roots of $\Phi(x',c,Y)$.
+
+Assume $\|\cG\|>0$ and put $\Delta=\|\cG\|/(2B)$. By the pruning
+argument of Subsection~\ref{ss:conic} there is a subgraph $\cG'$ with
+at least one edge in which every vertex has degree at least $\Delta$,
+counted with multiplicity. We claim that
+\begin{equation}\label{eq:cubic-Delta}
+ \Delta\le2\exp\bigl(3MU(r+1)\bigr)B^{1+1/k}.
+\end{equation}
+Suppose not. Fix a vertex $v_0$ of $\cG'$ and an element $\beta>0$ of
+its coset, and let $\Psi$ be the word polynomial of case (V) for $k$
+and $\beta$.
+
+A walk is a sequence $(v_0,\epsilon_1,v_1,\ldots,\epsilon_k,v_k)$ in
+which $\epsilon_i$ is an edge of $\cG'$ joining $v_{i-1}$ and $v_i$.
+Let $x_{i-1}$, $c_i$, $y_i$ be the input, the middle and the output of
+$\epsilon_i$ at $v_{i-1}$. As in the proof of part (i),
+\[
+ g:=x_0/\beta\in\Gamma,\qquad\lambda_i:=x_i/y_i\in\Gamma
+ \quad(1\le i\le k-1),
+\]
+and $(y_1,\ldots,y_k)$ is a path over the point
+$\ba=(\ba_1,\ldots,\ba_k)$ with $\ba_1=(g,c_1)$ and
+$\ba_i=(\lambda_{i-1},c_i)$ for $i\ge2$. The walk is called admissible
+if $\ba$ is admissible.
+
+\emph{Many admissible walks.} Suppose that
+$(v_0,\epsilon_1,\ldots,v_{i-1})$ has been chosen, $1\le i\le k$, such
+that $(\ba_1,\ldots,\ba_{i-1})$ is admissible. Put $y_\ast=\beta$ if
+$i=1$ and $y_\ast=y_{i-1}$ if $i\ge2$; thus $y_\ast>0$ is determined
+by the walk chosen so far. An edge $\epsilon_i$ at $v_{i-1}$ with
+input $x$ and middle $c$ gives $\ba_i=(x/y_\ast,c)$. By
+Lemma~\ref{lem:admissible}(a), $(\ba_1,\ldots,\ba_i)$ is admissible
+unless
+\[
+ \tilde f_I(x,c)=0\quad\text{for some nonempty }I\subsetneq\fM,
+ \qquad\text{where}\quad
+ \tilde f_I(\vx,\vc)=f_I^{(i)}(\vx/y_\ast,\vc).
+\]
+Each $\tilde f_I$ is a nonzero polynomial of total degree at most
+$\dd_2$, and there are fewer than $2^M$ of them. The edges at
+$v_{i-1}$ correspond injectively to the triples (input, middle,
+output), and these are triples $(x,c,y)$ with $x$ in the coset of
+$v_{i-1}$, $x\in(0,1)$, $c,y\in A$ and $\Phi(x,c,y)=0$. By
+Lemma~\ref{lem:curve}, for each $I$ at most
+$\exp(2MU(r+1))B^{1+1/k}$ edges at $v_{i-1}$ satisfy
+$\tilde f_I(x,c)=0$. Hence fewer than
+\[
+ 2^M\exp\bigl(2MU(r+1)\bigr)B^{1+1/k}
+ \le\exp\bigl(3MU(r+1)\bigr)B^{1+1/k}<\Delta/2
+\]
+edges at $v_{i-1}$ are excluded, and at least $\Delta/2$ choices of
+$\epsilon_i$ keep the sequence admissible. So there are at least
+$(\Delta/2)^k$ admissible walks.
+
+\emph{Few admissible walks.} There are at most $B$ possibilities for
+the vertex $v_k$ and at most $B^k$ possibilities for the cosets of
+the middles $c_1,\ldots,c_k\in A$. Fix them, and fix elements
+$\beta'$ of the coset of $v_k$ and $\beta^{(l)}$ of the coset of
+$c_l$. An admissible walk with these data gives the tuple
+\[
+ \mathbf g=(g,\lambda_1,\ldots,\lambda_{k-1},
+ \vartheta_1,\ldots,\vartheta_k,\mu)\in\Gamma^{2k+1},\qquad
+ \vartheta_l=c_l/\beta^{(l)},\quad\mu=y_k/\beta' ,
+\]
+which satisfies the conditions of Lemma~\ref{lem:tuples} by
+Lemma~\ref{lem:admissible}(b). A tuple $\mathbf g$ arises from at
+most $2^k$ walks: $x_0=\beta g$ and $c_1=\beta^{(1)}\vartheta_1$ are
+determined, $\epsilon_1$ is one of the at most two edges at $v_0$
+with input $x_0$ and middle $c_1$, it determines $v_1$ and $y_1$, then
+$x_1=\lambda_1y_1$ and $c_2=\beta^{(2)}\vartheta_2$ are determined,
+and so on. By Lemma~\ref{lem:tuples} there are at most
+$B^{k+1}\cdot2^k\exp(\nu U(r+1))(\nu!\,\dd_1^\nu)^\nu$ admissible
+walks.
+
+Comparing the two bounds and using \eqref{eq:numerics} as in the
+proof of part (i),
+\[
+ \Delta\le4B^{1+1/k}\exp\Bigl(\frac\nu kU(r+1)\Bigr)
+ (\nu!\,\dd_1^\nu)^{\nu/k}\le\exp\bigl(3U(r+1)\bigr)B^{1+1/k},
+\]
+which contradicts the assumption that \eqref{eq:cubic-Delta} fails.
+This proves \eqref{eq:cubic-Delta}. Consequently
+\[
+ \cN(A)=\|\cG\|=2B\Delta\le4\exp\bigl(3MU(r+1)\bigr)B^{2+1/k}
+ \le\exp\bigl(C(k)(r+1)\bigr)B^{2+1/k}. \qedhere
+\]
+\end{proof}
+
+Let us record where the earlier bounds enter the proof of part (ii),
+to make clear that the argument is not circular. The walks are counted
+by Lemma~\ref{lem:tuples}, that is, by the unit equation theorem for
+the word polynomial of case (V). The excluded edges are counted by
+Lemma~\ref{lem:curve}, which uses the unit equation theorem directly
+together with the elementary Lemma~\ref{lem:binomial} (first kind),
+the bound of Lemma~\ref{lem:three-cosets} for three fixed cosets
+(second kind), and part (i) of the theorem (third kind).
+Part (i) was proved in Subsection~\ref{ss:conic} without any reference
+to the cubic.
+
+\section{Two angular estimates}\label{sec:angular}
+
+\subsection{Few cosets of cosines force additive structure of the
+angles}
+Let $\Theta\subset\R$ be a set of $m$ real numbers contained in an
+interval of length less than $\pi/2$; we think of its elements as
+angles. Put
+\[
+ \cC(\Theta)=\{\cos(\theta-\theta'):\theta,\theta'\in\Theta,\
+ \theta\ne\theta'\}\subset(0,1).
+\]
+
+\begin{lemma}\label{lem:shape}
+If $m\ge4$, then
+\[
+ \En^+(\Theta)\ge\frac{m^5}{32\,\cN(\cC(\Theta))}.
+\]
+\end{lemma}
+\begin{proof}
+For real $d,d'$ one has the identity
+\begin{equation}\label{eq:gram}
+ \Phi\bigl(\cos d,\cos d',\cos(d-d')\bigr)=0 .
+\end{equation}
+Indeed, with $\cos(d-d')=\cos d\cos d'+\sin d\sin d'$,
+\[
+ \cos(d-d')\bigl(\cos(d-d')-2\cos d\cos d'\bigr)
+ =\sin^2d\sin^2d'-\cos^2d\cos^2d'
+ =1-\cos^2d-\cos^2d' .
+\]
+(This is the vanishing of the Gram determinant of three unit vectors
+in the plane.)
+
+Let $\mathcal P$ be the set of pairs $(d,d')$ of the form
+$(\theta_1-\theta_0,\theta_2-\theta_0)$ with pairwise distinct
+$\theta_0,\theta_1,\theta_2\in\Theta$. For such a pair, the three
+numbers $\cos d$, $\cos d'$, $\cos(d-d')$ belong to
+$\cC(\Theta)$, since $d-d'=\theta_1-\theta_2$, and by
+\eqref{eq:gram} they form a zero of $\Phi$ in $\cC(\Theta)^3$. We
+claim that every triple in $\cC(\Theta)^3$ arises from at most two
+pairs $(d,d')\in\mathcal P$. The numbers $d,d'$ are nonzero
+and lie in $(-\pi/2,\pi/2)$, so $\cos d$ and $\cos d'$ determine
+$|d|$ and $|d'|$. If $d$ and $d'$ have the same sign, then
+$\cos(d-d')=\cos(|d|-|d'|)$, and otherwise
+$\cos(d-d')=\cos(|d|+|d'|)$; these two values differ by
+$2\sin|d|\sin|d'|\ne0$. So the triple determines $|d|$, $|d'|$
+and whether the signs agree, which leaves at most two pairs. Hence
+\[
+ |\mathcal P|\le2\,\cN(\cC(\Theta)).
+\]
+For real $d,d'$ let $n(d,d')$ be the number of
+$\theta\in\Theta$ with $\theta+d\in\Theta$ and
+$\theta+d'\in\Theta$. Then
+$\sum_{(d,d')\in\mathcal P}n(d,d')=m(m-1)(m-2)$, the number of
+triples of pairwise distinct elements of $\Theta$, and by the
+Cauchy--Schwarz inequality
+\[
+ \bigl(m(m-1)(m-2)\bigr)^2\le|\mathcal P|
+ \sum_{(d,d')\in\mathcal P}n(d,d')^2
+ \le2\,\cN(\cC(\Theta))\sum_{d,d'\in\R}n(d,d')^2 .
+\]
+The last sum counts the pairs of triples
+$(\theta_0,\theta_1,\theta_2),(\theta_0',\theta_1',\theta_2')
+\in\Theta^3$, coincidences allowed, with
+$\theta_1-\theta_0=\theta_1'-\theta_0'$ and
+$\theta_2-\theta_0=\theta_2'-\theta_0'$, that is, with
+$\theta_0'-\theta_0=\theta_1'-\theta_1=\theta_2'-\theta_2$. Sorting
+them by the common value $d_0$ of these differences, and noting that
+there are $r^+_\Theta(d_0)$ pairs $(\theta,\theta')\in\Theta^2$ with
+$\theta'-\theta=d_0$, we get
+\[
+ \sum_{d,d'}n(d,d')^2=\sum_{d_0}r^+_\Theta(d_0)^3
+ \le m\sum_{d_0}r^+_\Theta(d_0)^2=m\,\En^+(\Theta).
+\]
+Finally $(m-1)(m-2)\ge m^2/4$ for $m\ge4$, so
+$(m(m-1)(m-2))^2\ge m^6/16$. The lemma follows.
+\end{proof}
+
+For the next statement we fix a number $0<\eta<1/2$ and define, with
+$S=8192$ as in Lemma~\ref{lem:small} and $C(k)$ as in
+\eqref{eq:constants},
+\begin{equation}\label{eq:inversepar}
+ \varepsilon=\frac\eta{16S},\qquad
+ k=\Bigl\lceil\frac{16}\varepsilon\Bigr\rceil,\qquad
+ \tau=\frac\varepsilon{16(C(k)+4)} .
+\end{equation}
+
+\begin{proposition}[Angular inverse]\label{prop:inverse}
+Let $0<\eta<1/2$, and let $\varepsilon,k,\tau$ be given by
+\eqref{eq:inversepar}. There is a number $m_0=m_0(\eta)$ with the
+following property. Let $\Theta\subset\R$ be a set of $m\ge m_0$
+numbers in an interval of length less than $\pi/2$, and let
+$\Gamma\le\R_{>0}$ be a group with
+\[
+ \rk\Gamma\le\tau\log m,\qquad|\cC(\Theta)/\Gamma|\le m^{1+\tau}.
+\]
+Then there are a subset $\Theta'\subset\Theta$ with
+$|\Theta'|\ge m^{1-\eta}$ and a subgroup $\Omega\le\C^*$ with
+$\rk\Omega\le\eta\log m$ such that
+$\exp(\mathrm i\theta)\in\Omega$ for all $\theta\in\Theta'$.
+\end{proposition}
+\begin{proof}
+Let $m_0\ge4$ be so large that for all $m\ge m_0$
+\begin{equation}\label{eq:m0}
+ m^{7\varepsilon/8}\ge32\exp(C(k)),\qquad
+ m^{15\eta/16}\ge2^S,\qquad
+ \frac{15\eta}{16}\log m\ge S\log2+1 .
+\end{equation}
+Let $r=\rk\Gamma$ and $B=|\cC(\Theta)/\Gamma|$. Since
+$\cC(\Theta)\subset(0,1)$, Theorem~\ref{thm:counts}(ii) gives
+\[
+ \cN(\cC(\Theta))\le\exp\bigl(C(k)(r+1)\bigr)B^{2+1/k}
+ \le\exp(C(k))\,m^{C(k)\tau+(1+\tau)(2+1/k)},
+\]
+and Lemma~\ref{lem:shape} gives
+\[
+ \En^+(\Theta)\ge\frac1{32\exp(C(k))}\,
+ m^{3-1/k-(C(k)+2+1/k)\tau}.
+\]
+Here $1/k\le\varepsilon/16$ and
+$(C(k)+2+1/k)\tau\le(C(k)+4)\tau=\varepsilon/16$, so by the first
+condition in \eqref{eq:m0}
+\[
+ \En^+(\Theta)\ge\frac{m^{3-\varepsilon/8}}{32\exp(C(k))}
+ \ge m^{3-\varepsilon}.
+\]
+We apply Lemma~\ref{lem:small} to $X=\Theta$ in the group $(\R,+)$
+with $K=m^\varepsilon$. It gives a subgroup $V\le\R$ and
+$\theta_0\in\Theta$ such that $\Theta'=\Theta\cap(\theta_0+V)$
+satisfies
+\[
+ |\Theta'|\ge(2m^\varepsilon)^{-S}m=2^{-S}m^{1-\eta/16}\ge m^{1-\eta},
+ \qquad
+ \rk V\le S\log(2m^\varepsilon)=S\log2+\frac\eta{16}\log m ,
+\]
+by the second condition in \eqref{eq:m0}. Let $\Omega$ be the
+subgroup of $\C^*$ generated by $\exp(\mathrm i\theta_0)$ and the
+group $\{\exp(\mathrm ix):x\in V\}$. The latter is a homomorphic
+image of $V$, so its rank is at most $\rk V$, and
+\[
+ \rk\Omega\le S\log2+1+\frac\eta{16}\log m\le\eta\log m
+\]
+by the third condition in \eqref{eq:m0}. For $\theta\in\Theta'$ we
+have $\exp(\mathrm i\theta)
+=\exp(\mathrm i\theta_0)\exp(\mathrm i(\theta-\theta_0))\in\Omega$.
+\end{proof}
+
+The group $\Omega$ may contain roots of unity, and it depends on
+$\Theta$; in the application every circle has its own group.
+
+\subsection{Circles with radii in different square classes}
+We identify $\R^2$ with $\C$. Put
+\[
+ C_\circ=16F(3)=16\cdot18^9 .
+\]
+
+\begin{lemma}\label{lem:cap}
+Let $\Gamma\le\R_{>0}$ be a group of finite rank $r$, and let
+$\varrho_1,\ldots,\varrho_L>0$ be such that
+\[
+ \varrho_i^2/\varrho_j^2\notin\{\gamma^2:\gamma\in\Gamma\}
+ \qquad\text{for }i\ne j .
+\]
+Let $R\ge0$ be a real number. For each $i$ let $\mathcal Z_i$ be a set
+of $\ell\ge1$ complex numbers of modulus $1$, contained in a subgroup
+$\Omega_i\le\C^*$ of rank at most $R$. Let $q\in\R^2\setminus\{0\}$ be
+such that
+$q\cdot(\varrho_iz)>0$ for all $i$ and all $z\in \mathcal Z_i$. If the numbers
+$q\cdot(\varrho_iz)$, $1\le i\le L$, $z\in \mathcal Z_i$, meet $B_q$ cosets of
+$\Gamma$, then
+\[
+ B_q\ge\exp\bigl(-C_\circ(r+R+1)\bigr)\min(L\ell,\ell^2).
+\]
+\end{lemma}
+\begin{proof}
+Let $q=(q_1,q_2)$ and $\zeta=(q_1-\mathrm iq_2)/2\ne0$. For a complex
+number $z$ of modulus $1$ we have
+$q\cdot z=\operatorname{Re}(2\zeta z)=\zeta z+\bar\zeta z^{-1}$.
+Hence $q\cdot(\varrho_iz)=\pr_i(z)$ for $z\in \mathcal Z_i$, where
+\[
+ \pr_i(z)=\varrho_i\bigl(\zeta z+\bar\zeta z^{-1}\bigr).
+\]
+Put $E_\circ=\exp\bigl(3F(3)(r+R+1)\bigr)$.
+
+\emph{One circle.} Fix $i$ and a coset $\beta\Gamma$, $\beta>0$. If
+$z\in \mathcal Z_i$ and $\pr_i(z)=\beta\gamma$ with $\gamma\in\Gamma$, then
+\[
+ \varrho_i\zeta z+\varrho_i\bar\zeta z^{-1}-\beta\gamma=0 .
+\]
+This is a relation between three nonzero terms, so no nonempty proper
+subsum vanishes. By Lemma~\ref{lem:unit} on the group
+$\Omega_i\times\Gamma$, of rank at most $R+r$, with $\chi_0=z^{-1}$,
+the pair $(z^2,\gamma z)$ takes at most $\exp(F(2)(R+r+1))$ values.
+Each value determines $z$ up to sign. Hence at most
+$2\exp(F(2)(R+r+1))\le E_\circ$ elements $z\in \mathcal Z_i$ have
+$\pr_i(z)\in\beta\Gamma$.
+
+\emph{Two circles.} Fix $i\ne j$. Suppose that a coset of $\Gamma$
+contains $\pr_i(z)$ and $\pr_j(z')$ with $z\in \mathcal Z_i$, $z'\in \mathcal Z_j$. Then
+$\gamma:=\pr_i(z)/\pr_j(z')\in\Gamma$, and
+\[
+ \mathsf t_1+\mathsf t_2+\mathsf t_3+\mathsf t_4=0,\qquad
+ \mathsf t_1=\varrho_i\zeta z,\quad\mathsf t_2=\varrho_i\bar\zeta z^{-1},\quad
+ \mathsf t_3=-\gamma\varrho_j\zeta z',\quad
+ \mathsf t_4=-\gamma\varrho_j\bar\zeta z'^{-1}.
+\]
+All four terms are nonzero. We claim that no nonempty proper subsum
+vanishes. Otherwise, by the first remark after Lemma~\ref{lem:unit},
+the terms split into two pairs with sum zero. If
+$\mathsf t_1+\mathsf t_2=0$, then $\pr_i(z)=0$, which contradicts
+$\pr_i(z)>0$. If $\mathsf t_1+\mathsf t_3=0$ and $\mathsf t_2+\mathsf t_4=0$, then
+multiplying $\mathsf t_1=-\mathsf t_3$ and $\mathsf t_2=-\mathsf t_4$ gives
+$\varrho_i^2\zeta\bar\zeta=\gamma^2\varrho_j^2\zeta\bar\zeta$, that
+is, $\varrho_i^2/\varrho_j^2=\gamma^2$, which is excluded. If
+$\mathsf t_1+\mathsf t_4=0$ and $\mathsf t_2+\mathsf t_3=0$, multiplying gives the same
+relation. This proves the claim. By Lemma~\ref{lem:unit} on the group
+$\Omega_i\times\Omega_j\times\Gamma$, of rank at most $2R+r$, with
+$\chi_0=z^{-1}$, the triple
+$(z^2,\ \gamma zz',\ \gamma z/z')$ takes at most
+$\exp(F(3)(2R+r+1))$ values. A value of the triple determines $z$ up
+to sign, then $z'^2$ and so $z'$ up to sign, and then $\gamma$. So
+there are at most $4\exp(F(3)(2R+r+1))\le E_\circ$ triples
+$(z,z',\gamma)$. Different cosets containing values from both
+circles give different triples. Hence at most $E_\circ$ cosets of
+$\Gamma$ contain values of both $\pr_i$ on $\mathcal Z_i$ and $\pr_j$ on
+$\mathcal Z_j$.
+
+\emph{Counting.} For a coset $\kappa$ of $\Gamma$ let $L_\kappa$ be
+the number of $i$ such that $\kappa$ contains $\pr_i(z)$ for some
+$z\in \mathcal Z_i$. By the bound for one circle, every $i$ contributes to at
+least $\ell/E_\circ$ cosets, and it contributes to at most $\ell$.
+With the bound for two circles,
+\[
+ \frac{L\ell}{E_\circ}\le\sum_\kappa L_\kappa\le L\ell,\qquad
+ \sum_\kappa L_\kappa^2=\sum_\kappa L_\kappa
+ +\sum_{i\ne j}\#\{\kappa\text{ met by both }i\text{ and }j\}
+ \le L\ell+L^2E_\circ .
+\]
+There are $B_q$ cosets with $L_\kappa>0$, so the Cauchy--Schwarz
+inequality gives
+\[
+ \frac{L^2\ell^2}{E_\circ^2}\le B_q\bigl(L\ell+L^2E_\circ\bigr)
+ \le2B_qE_\circ L\max(\ell,L),
+\]
+that is, $B_q\ge\min(L\ell,\ell^2)/(2E_\circ^3)$. Finally
+$2E_\circ^3\le\exp(16F(3)(r+R+1))$.
+\end{proof}
+
+\begin{remark}
+The condition on the radii cannot be omitted. If
+$\Gamma=\langle2\rangle$, $\varrho_i=2^i$ and all $\mathcal Z_i$ are equal to
+one set of $\ell$ roots of unity in a short arc, then all circles
+give the same cosets, so $B_q\le\ell$, while $r=1$, $R=0$ and
+$\min(L\ell,\ell^2)=\ell^2$ for $L\ge\ell$; for large $\ell$ this is
+incompatible with the bound of the lemma.
+\end{remark}
+
+\section{Radii, parameters and the contradiction}\label{sec:final}
+
+\subsection{The parameters}
+All parameters are absolute constants, chosen in the following order.
+Recall $S=8192$, $F(n)=(6n)^{3n}$, the constant $C(k)$ of
+\eqref{eq:constants} and $C_\circ=16F(3)=16\cdot18^9$. We put
+\begin{equation}\label{eq:params}
+ \begin{gathered}
+ \eta=\frac1{64(C_\circ+2)},\qquad
+ \varepsilon=\frac\eta{16S},\qquad
+ k=\Bigl\lceil\frac{16}\varepsilon\Bigr\rceil,\qquad
+ \tau=\frac\varepsilon{16(C(k)+4)},\\
+ u_0=\min\Bigl\{\frac\tau{256},\frac1{256(C_\circ+30)}\Bigr\},\qquad
+ J=\Bigl\lceil\frac{8S}{u_0}\Bigr\rceil,\qquad
+ \Upsilon_J=(2S+2)2^J+2,\qquad
+ e_*=\frac{u_0}{16\Upsilon_J}.
+ \end{gathered}
+\end{equation}
+Thus $\varepsilon,k,\tau$ are the numbers attached to $\eta$ in
+\eqref{eq:inversepar}, and $\Upsilon_J$ is as in \eqref{eq:Upsilon}. Note
+that $0<\eta<1/2$, $0<\tau<1$, $u_0\le1/256$ and $e_*<u_0/16$.
+
+\begin{lemma}\label{lem:tower}
+The number $e=1/T_4(1024)$ of Theorem~\ref{thm:main} satisfies
+$0<e<e_*$.
+\end{lemma}
+\begin{proof}
+We have $18^9<2^{38}$, so $C_\circ+30<2^{42}$, $1/\eta<2^{48}$ and
+$1/\varepsilon=2^{17}/\eta=2^{23}(C_\circ+2)<2^{65}$. In particular
+$16/\varepsilon$ is an integer and $k=16/\varepsilon<2^{69}$.
+
+Next we bound $C(k)$. By \eqref{eq:constants},
+$(\dd_1+1)^\nu\le(2\cdot4^k)^{2k+1}=2^{(2k+1)^2}$ and
+$(\dd_2+1)^2\le(4\cdot16^k)^2=2^{8k+4}\le2^{(2k+1)^2}$, and
+$100<2^{(2k+1)^2}$, so $\log_2M\le(2k+1)^2<2^{140}$. Since $M\ge100$, we have
+$\log_2(6M)\le M/10$ and $2\log_2M+7\le M$, hence
+\[
+ \log_2C(k)=\log_2100+2\log_2M+3M\log_2(6M)\le M^2,\qquad
+ \log_2\log_2C(k)\le2\log_2M<2^{150}.
+\]
+Therefore $C(k)<T_3(150)$.
+
+Now $1/\tau=16(C(k)+4)/\varepsilon<2^{70}C(k)$, and
+$256(C_\circ+30)<2^{50}$, so $1/u_0<2^{78}C(k)$ and
+$J\le8S/u_0+1<2^{95}C(k)$. As $C(k)\ge U>2^{95}$, both $1/u_0$ and
+$J$ are less than $C(k)^2$. Finally $\Upsilon_J\le2^{15}\cdot2^J$, so
+\begin{align*}
+ \log_2\frac1{e_*}=\log_2\frac{16\Upsilon_J}{u_0}
+ &\le19+J+2\log_2C(k)<2C(k)^2\\
+ &<2\,T_3(150)^2
+ =2^{2T_2(150)+1}<2^{T_2(151)}=T_3(151),
+\end{align*}
+where we used $T_2(151)=T_2(150)^2\ge2T_2(150)+1$. Hence
+$1/e_*<T_4(151)<T_4(1024)$.
+\end{proof}
+
+The estimates in this proof are very wasteful. The size of $e$ is
+governed by the constant $C(k)$ of Theorem~\ref{thm:counts}, which is
+doubly exponential in a power of $k$, and by the factor $2^J$ in
+$\Upsilon_J$, where $J$ is of the size of $C(k)$; this accounts for the
+four exponentials. A change of the constants in
+\eqref{eq:constants} by bounded factors, or of $C(k)$ by a bounded
+power, would not affect Lemma~\ref{lem:tower}. The explicit constants
+of (E2) enter the value of $e$ only through the constant $S$; see
+the remark following the proof of Lemma~\ref{lem:small}.
+
+\subsection{Sector sets}
+
+\begin{proposition}\label{prop:sector}
+There is an absolute constant $N_*$ such that every sector set $P$
+with $N=|P|\ge N_*$ satisfies $|\DotSet(P)|>N^{3/4+e}$, where
+$e=1/T_4(1024)$.
+\end{proposition}
+\begin{proof}
+We use the parameters \eqref{eq:params}, and we let $N_*$ be an
+absolute constant such that every $N\ge N_*$ satisfies
+\begin{equation}\label{eq:thresholds}
+ \begin{gathered}
+ N\ge N_1(J,u_0/16),\qquad N^{3u_0}\ge K_1,\qquad
+ N^{11u_0/4}\ge8K_2^2(1+\log_2N),\\
+ N^{1/8}\ge m_0(\eta),\qquad N^{1/8}>\exp(C_\circ),
+ \end{gathered}
+\end{equation}
+where $N_1$ is the function of Lemma~\ref{lem:common}, $m_0$ that of
+Proposition~\ref{prop:inverse}, and $K_2,K_1$ are the constants of
+Section~\ref{sec:inputs}. Let $P$ be a sector set with $N\ge N_*$
+points, and suppose that
+\[
+ t=|\DotSet(P)|\le N^{3/4+e}.
+\]
+We shall derive a contradiction in five steps.
+
+\emph{Step 1: a common group.} By Lemma~\ref{lem:tower},
+$0<e<e_*<1/4$. The number $\varpi=\varpi(J,e)$ of \eqref{eq:Upsilon}
+satisfies
+\[
+ \varpi=\frac{2S}J+4\Upsilon_Je\le\frac{u_0}4+\frac{u_0}4=\frac{u_0}2 .
+\]
+We apply Lemma~\ref{lem:common} with $e'=e$ and
+$\varepsilon_0=u_0/16$. It gives a subset $P'\subset P$ with $h$
+points on each of its $D'$ rays, base points $b_i'\in P'$ and a group
+$\Gamma_0\le\R_{>0}$ such that
+$P'=\bigsqcup_iA_i'b_i'$, $1\in A_i'\subset\Gamma_0$, and
+\begin{equation}\label{eq:step1}
+ N'=D'h\ge N^{1-9u_0/16},\qquad
+ r:=\rk\Gamma_0\le\frac{9u_0}{16}\log N\le u_0\log N .
+\end{equation}
+
+\emph{Step 2: the numbers of rays and of points on a ray.} By
+\eqref{eq:dp}, applied to $P'$,
+\[
+ D'\ge\frac{N'^2}{4K_2^2t^2},\qquad
+ h=\frac{N'}{D'}\ge\frac{N'^2}{K_1t^2}.
+\]
+By \eqref{eq:step1} and $e<u_0/16$,
+\[
+ \frac{N'^2}{t^2}\ge N^{2-9u_0/8-3/2-2e}\ge N^{1/2-5u_0/4}.
+\]
+Put $B_0=t/h$. Then, by \eqref{eq:thresholds},
+\begin{equation}\label{eq:B0}
+ B_0\le K_1N^{3/4+e}N^{-1/2+5u_0/4}\le K_1N^{1/4+2u_0}
+ \le N^{1/4+5u_0},\qquad
+ D'\ge\frac{N^{1/2-5u_0/4}}{4K_2^2}.
+\end{equation}
+
+\emph{Step 3: rescaling to circles.} For any two rays $i,j$ of $P'$
+and $a\in A_i'$, the number $a(b_i'\cdot b_j')=(ab_i')\cdot b_j'$ is
+a dot product of two points of $P'$. So the coset
+$(b_i'\cdot b_j')\Gamma_0$ contains the $h$ elements
+$(b_i'\cdot b_j')A_i'$ of $\DotSet(P')\subset\DotSet(P)$. Different
+cosets are disjoint, hence
+\begin{equation}\label{eq:anchor-cosets}
+ \bigl|\{b_i'\cdot b_j':i,j\}/\Gamma_0\bigr|\le\frac th=B_0 .
+\end{equation}
+In particular the squared norms $|b_i'|^2=b_i'\cdot b_i'$ meet at most
+$B_0$ cosets of $\Gamma_0$. For every such coset $\kappa$ we choose
+one ray $i_\kappa$ with $|b_{i_\kappa}'|^2\in\kappa$ and put
+$\varrho_\kappa=|b_{i_\kappa}'|$. For a ray $i$ with
+$|b_i'|^2\in\kappa$ we put
+\[
+ \gamma_i=\frac{|b_i'|^2}{\varrho_\kappa^2}\in\Gamma_0,\qquad
+ p_i=\frac{b_i'}{\sqrt{\gamma_i}},\qquad\text{so that}\quad
+ |p_i|=\varrho_\kappa .
+\]
+The points $p_i$ need not belong to $P$. They have the same directions
+as the $b_i'$, so they are $D'$ points with distinct directions in the
+sector of $P$, and they lie on at most $B_0$ circles around the
+origin, with radii $\varrho_\kappa$. Let
+\[
+ \Gamma=\{x>0:x^2\in\Gamma_0\}.
+\]
+This is a subgroup of $\R_{>0}$ containing $\Gamma_0$, and
+$x\mapsto x^2$ is an isomorphism from $\Gamma$ onto $\Gamma_0$.
+Hence
+\begin{equation}\label{eq:Gamma}
+ \rk\Gamma=r,\qquad\{\gamma^2:\gamma\in\Gamma\}=\Gamma_0 .
+\end{equation}
+We note three properties. First,
+$p_i\cdot p_j=(b_i'\cdot b_j')/\sqrt{\gamma_i\gamma_j}$ with
+$\sqrt{\gamma_i\gamma_j}\in\Gamma$, and every coset of $\Gamma$ is a
+union of cosets of $\Gamma_0$; so by \eqref{eq:anchor-cosets}
+\begin{equation}\label{eq:aux-cosets}
+ \bigl|\{p_i\cdot p_j:i,j\}/\Gamma\bigr|\le B_0 .
+\end{equation}
+Second, for different cosets $\kappa\ne\kappa'$ the numbers
+$\varrho_\kappa^2$ and $\varrho_{\kappa'}^2$ lie in different cosets
+of $\Gamma_0$, so by \eqref{eq:Gamma}
+\begin{equation}\label{eq:radii}
+ \varrho_\kappa^2/\varrho_{\kappa'}^2\notin
+ \{\gamma^2:\gamma\in\Gamma\}.
+\end{equation}
+Third, we select circles of comparable occupancy. Each circle
+contains between $1$ and $D'\le N$ of the points $p_i$. We split the
+circles into the classes with $2^n\le(\text{number of points})<2^{n+1}$,
+$0\le n\le\log_2N$. One class contains at least $D'/(1+\log_2N)$ of
+the points. On each circle of this class we keep exactly $m:=2^n$
+points. Let $L$ be the number of these circles. Then $L\le B_0$ and
+$Lm\ge D'/(2(1+\log_2N))$, and by \eqref{eq:B0} and
+\eqref{eq:thresholds}
+\begin{equation}\label{eq:Lm}
+ Lm\ge\frac{N^{1/2-5u_0/4}}{8K_2^2(1+\log_2N)}\ge N^{1/2-4u_0},
+ \qquad
+ N\ge m\ge\frac{Lm}{B_0}\ge N^{1/4-9u_0}\ge N^{1/8}.
+\end{equation}
+
+\emph{Step 4: structure of the angles on each circle.} Fix an
+interval of length at most $\pi/6$ that contains an argument of every
+point of $P$, and consider one of the $L$ circles, with radius
+$\varrho_\kappa$. Let $\Theta_\kappa$ be the set of the arguments, in
+this interval, of the $m$ points kept on it. For two different kept
+points $p_i,p_j$ on this circle, with arguments $\theta_i,\theta_j$,
+we have $\cos(\theta_i-\theta_j)=p_i\cdot p_j/\varrho_\kappa^2$.
+Multiplication by $\varrho_\kappa^{-2}$ permutes the cosets of
+$\Gamma$, so by \eqref{eq:aux-cosets}
+\[
+ |\cC(\Theta_\kappa)/\Gamma|\le B_0 .
+\]
+We verify the hypotheses of Proposition~\ref{prop:inverse} for
+$\Theta_\kappa$ and $\Gamma$. First, $m\ge N^{1/8}\ge m_0(\eta)$ by
+\eqref{eq:Lm} and \eqref{eq:thresholds}. Second, since
+$u_0\le\tau/256$ and $1/4-9u_0\ge1/8$,
+\[
+ \rk\Gamma=r\le u_0\log N\le\frac\tau8\log N
+ \le\tau\Bigl(\frac14-9u_0\Bigr)\log N\le\tau\log m .
+\]
+Third, since $\tau<1$ and $u_0\le\tau/256$,
+\[
+ (1+\tau)\Bigl(\frac14-9u_0\Bigr)-\Bigl(\frac14+5u_0\Bigr)
+ =\frac\tau4-(14+9\tau)u_0\ge\frac\tau4-\frac{23\tau}{256}>0,
+\]
+so $B_0\le N^{1/4+5u_0}\le N^{(1+\tau)(1/4-9u_0)}\le m^{1+\tau}$.
+Proposition~\ref{prop:inverse} gives a subset of $\Theta_\kappa$ with
+at least $m^{1-\eta}$ elements and a group $\Omega_\kappa\le\C^*$ of
+rank at most $\eta\log m\le\eta\log N$ that contains
+$\exp(\mathrm i\theta)$ for all $\theta$ in this subset. We keep
+exactly
+\[
+ \ell:=\lceil m^{1-\eta}\rceil
+\]
+of these angles and let $\mathcal Z_\kappa$ be the set of the corresponding
+numbers $\exp(\mathrm i\theta)$. Thus the $\ell$ points
+$\varrho_\kappa z$, $z\in \mathcal Z_\kappa$, are among the points $p_i$.
+
+\emph{Step 5: the contradiction.} Let $q$ be one of the points $p_i$.
+For every $\kappa$ and every $z\in \mathcal Z_\kappa$ the number
+$q\cdot(\varrho_\kappa z)$ is a dot product of two of the points
+$p_i$; it is positive, because all $p_i$ lie in a sector of angle
+$\pi/6$, and by \eqref{eq:aux-cosets} these numbers meet at most
+$B_0$ cosets of $\Gamma$. By \eqref{eq:radii} and \eqref{eq:Gamma} we
+may apply Lemma~\ref{lem:cap} to the $L$ circles, with
+$R=\eta\log N$:
+\[
+ B_0\ge\exp\bigl(-C_\circ(r+R+1)\bigr)\min(L\ell,\ell^2)
+ \ge\exp(-C_\circ)\,N^{-C_\circ(u_0+\eta)}\min(L\ell,\ell^2).
+\]
+By \eqref{eq:Lm},
+\[
+ L\ell\ge Lm\cdot m^{-\eta}\ge N^{1/2-4u_0-\eta},\qquad
+ \ell^2\ge m^{2-2\eta}\ge N^{(2-2\eta)(1/4-9u_0)}
+ \ge N^{1/2-18u_0-\eta}.
+\]
+Together with $B_0\le N^{1/4+5u_0}$ this gives
+\[
+ N^{1/4-(C_\circ+23)u_0-(C_\circ+1)\eta}\le\exp(C_\circ).
+\]
+But $(C_\circ+23)u_0<1/256$ and $(C_\circ+1)\eta<1/64$ by
+\eqref{eq:params}, so the exponent on the left is greater than
+$1/8$, and we obtain $N^{1/8}<\exp(C_\circ)$, which contradicts
+\eqref{eq:thresholds}.
+\end{proof}
+
+\section{Reduction to a sector and proof of Theorem~\ref{thm:main}}
+\label{sec:proof}
+
+We use the reduction of \cite[Sections 2 and 7]{Lu}. Let
+$P_0\subset\R^2$ be a finite set with $N_0=|P_0|\ge2$. The plane
+without the origin is the union of twelve half-open sectors of angle
+$\pi/6$ with apex at the origin, and $P_0\setminus\{0\}$ has at least
+$N_0-1$ points. Hence one of the sectors contains a set
+$P\subset P_0$ with
+\[
+ N=|P|\ge\frac{N_0-1}{12}\ge\frac{N_0}{24} .
+\]
+The set $P$ is a sector set in the sense of
+Section~\ref{sec:notation}, and $\DotSet(P)\subset\DotSet(P_0)$.
+
+Let $N_*\ge1$ be the constant of Proposition~\ref{prop:sector}. If
+$N\ge N_*$, then $|\DotSet(P)|>N^{3/4+e}$. If $N<N_*$, then
+$|\DotSet(P)|\ge1>(N/N_*)^{3/4+e}$. In both cases
+\[
+ |\DotSet(P_0)|\ge|\DotSet(P)|\ge\Bigl(\frac N{N_*}\Bigr)^{3/4+e}
+ \ge\Bigl(\frac{N_0}{24N_*}\Bigr)^{3/4+e}.
+\]
+This proves Theorem~\ref{thm:main} for $|P_0|\ge2$ with
+$c_0=(24N_*)^{-(3/4+e)}$. A set with one element has one dot product,
+and $c_0<1$; for the empty set both sides are zero. \qed
+
+\medskip
+\noindent\textbf{Remarks.} (1) The proof gives slightly more than
+Theorem~\ref{thm:main}: the exponent $e$ can be replaced by the
+constant $e_*$ of \eqref{eq:params}. Indeed, the proof of
+Proposition~\ref{prop:sector} uses only $0<e\le e_*$, and the
+conditions \eqref{eq:thresholds} do not involve $e$.
+
+(2) The constant $c_0$ is effective in principle, but we have not
+computed it; it depends on the constants of the
+Szemer\'edi--Trotter theorem and of \cite[Theorem 1.2]{Lu}.
+
+\subsection*{Use of artificial intelligence}
+The initial ideas and the research direction are due to the author.
+The majority of the technical work was carried out by large language
+model agents under the author's direction and review, in sessions of
+OpenAI Codex and ChatGPT and of Anthropic Claude Code: the agents were
+used in developing, simplifying, and checking the arguments, and in
+preparing this note. The arguments of this note have not been
+formalized. The author takes full responsibility for the correctness
+and integrity of this note.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\bibitem{ESS}
+J.-H. Evertse, H. P. Schlickewei, and W. M. Schmidt,
+\emph{Linear equations in variables which lie in a multiplicative
+group}, Ann. of Math. (2) 155 (2002), 807--836.
+\bibitem{GGMT}
+W. T. Gowers, B. Green, F. Manners, and T. Tao,
+\emph{On a conjecture of Marton},
+Ann. of Math. (2) 201 (2025), 515--549.
+\bibitem{Lang}
+S. Lang,
+\emph{Algebra}, revised third edition,
+Graduate Texts in Mathematics 211, Springer, New York, 2002.
+\bibitem{Lu}
+Z. Lu,
+\emph{Distinct dot products and the multiplicative rank of
+directions}, preprint, 2026,
+\url{https://github.com/Lzp88/dot-product-three-quarters}.
+\bibitem{ST}
+E. Szemer\'edi and W. T. Trotter, Jr.,
+\emph{Extremal problems in discrete geometry},
+Combinatorica 3 (1983), 381--392.
+\bibitem{TV}
+T. Tao and V. Vu,
+\emph{Additive combinatorics},
+Cambridge Studies in Advanced Mathematics 105,
+Cambridge University Press, Cambridge, 2006. Errata:
+\url{https://terrytao.wordpress.com/books/additive-combinatorics/}.
+\end{thebibliography}
+\endgroup
+\end{document}

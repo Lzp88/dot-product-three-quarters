@@ -41,6 +41,22 @@ Consequently a set with `h` points other than the origin on each of `D`
 equally spaced rays has at least `h + c·hD / log⁶(2D)` distinct dot
 products.
 
+**Beyond 3/4.** The exponent `3/4` is not a barrier. The separate note
+[`paper/beyond_three_quarters.pdf`](paper/beyond_three_quarters.pdf) proves
+
+```
+|{p·q : p, q ∈ P}| ≥ c |P|^(3/4 + e)
+```
+
+with absolute constants `c > 0` and `e > 0`. The gain `e` is extremely
+small (the reciprocal of a tower of exponentials) and no attempt was made to
+optimize it. The proof uses the results of the paper, an energy estimate for
+the full set of dot products, the Balog–Szemerédi–Gowers and weak polynomial
+Freiman–Ruzsa theorems, and a count of the solutions of
+`x² + y² + z² − 2xyz = 1` in cosets of a group of small rank by the theorem
+of Evertse, Schlickewei and Schmidt on unit equations. The note is not
+formalized.
+
 ## How the proof goes
 
 Let `P` have `N` points on `D` rays through the origin, inside a sector of
@@ -107,7 +123,8 @@ are consistency tests, not a proof. Comments and corrections are welcome: please
 ## Repository layout
 
 ```
-paper/    LaTeX source and compiled PDF of the paper
+paper/    LaTeX source and compiled PDF of the paper, and of the separate
+          note beyond_three_quarters on the exponent 3/4 + e
 checks/   Python scripts testing statements of the paper on examples
   check_reduction.py       Section 2: coset counting, exact
   check_forests.py         Section 3: maximal inequality, signed forests, exact
