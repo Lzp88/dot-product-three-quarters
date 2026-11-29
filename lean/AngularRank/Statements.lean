@@ -1,13 +1,14 @@
 import AngularRank.MainDefs
 import AngularRank.RealDefs
 import AngularRank.IntegerDefs
+import AngularRank.EquallySpacedDefs
 
 /-!
 # The final statements, written with the definitions only
 
-This file imports mathlib and the five definition files of the project
-(`Defs`, `AssemblyDefs`, `RealDefs`, `MainDefs`, `IntegerDefs`) and nothing
-else. It restates the final theorems as propositions, so that their meaning
+This file imports mathlib and the six definition files of the project
+(`Defs`, `AssemblyDefs`, `RealDefs`, `MainDefs`, `IntegerDefs`,
+`EquallySpacedDefs`) and nothing else. It restates the final theorems as propositions, so that their meaning
 can be read without looking at any proof file. `AngularRank/Verify.lean` checks that the proved
 theorems have exactly these statements.
 -/
@@ -74,5 +75,29 @@ def DistinctDotProductsInteger : Prop :=
       (∀ p ∈ P, ∃ a b : ℤ, p = ((a : ℝ), (b : ℝ)) ∧ |(a : ℝ)| ≤ X ∧ |(b : ℝ)| ≤ X) →
       c * (P.card : ℝ) ≤
         ((dotSet P).card : ℝ) * Real.log (2 * X) * Real.log (2 * (P.card : ℝ))
+
+/-- Theorem 1.5 of the paper (equally spaced directions), from Dobrowolski's
+theorem: the multiplicative rank of the cosines `cos (k α)`, `1 ≤ k < D`, is
+at least `c D / log⁶ (2D)`. -/
+def EquallySpacedRank : Prop :=
+  DobrowolskiBound →
+    ∃ c : ℝ, 0 < c ∧ ∀ (D : ℕ) (α : ℝ), 2 ≤ D → 0 < (D : ℝ) * α →
+      (D : ℝ) * α ≤ Real.pi / 6 →
+      c * (D : ℝ) / Real.log (2 * (D : ℝ)) ^ 6 ≤
+        (mulRank (equallySpacedCosines D α) : ℝ)
+
+/-- The consequence of Theorem 1.5 for dot products, from Dobrowolski's
+theorem and Freiman's lemma: if `P` contains `h` points on each of the `D`
+rays with directions `β + i α`, then `P` has at least
+`h + c h D / log⁶ (2D)` distinct dot products. -/
+def EquallySpacedDotProducts : Prop :=
+  DobrowolskiBound → FreimanLemma →
+    ∃ c : ℝ, 0 < c ∧ ∀ (D h : ℕ) (α β : ℝ) (A : Fin D → Finset ℝ) (P : Finset (ℝ × ℝ)),
+      2 ≤ D → 0 < h → 0 < (D : ℝ) * α → (D : ℝ) * α ≤ Real.pi / 6 →
+      (∀ i, (A i).card = h) → (∀ i, ∀ r ∈ A i, 0 < r) →
+      (∀ i, ∀ r ∈ A i,
+        (r * Real.cos (β + (i : ℝ) * α), r * Real.sin (β + (i : ℝ) * α)) ∈ P) →
+      (h : ℝ) + c * (h : ℝ) * (D : ℝ) / Real.log (2 * (D : ℝ)) ^ 6 ≤
+        ((dotSet P).card : ℝ)
 
 end AngularRank.Statements

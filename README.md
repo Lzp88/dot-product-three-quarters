@@ -29,6 +29,18 @@ The points on each ray are arbitrary; only the directions are arithmetic.
 The bound is nearly linear when `X` is polynomial in `N`, and sharp up to
 the logarithm for the grid.
 
+**Equally spaced directions.** For `D ≥ 2` and `0 < Dα ≤ π/6`, the
+multiplicative rank `ρ` of the cosines `cos(kα)`, `1 ≤ k < D`, of the
+differences of the angles `0, α, …, (D−1)α` satisfies
+
+```
+ρ ≫ D / log⁶(2D).
+```
+
+Consequently a set with `h` points other than the origin on each of `D`
+equally spaced rays has at least `h + c·hD / log⁶(2D)` distinct dot
+products.
+
 ## How the proof goes
 
 Let `P` have `N` points on `D` rays through the origin, inside a sector of
@@ -66,15 +78,26 @@ angle `π/6`, and let `t` be the number of dot products.
   Szemerédi–Trotter theorem. For real
   directions the heights are not under control, and this is what separates
   `3/4` from a nearly linear bound.
+* For equally spaced directions write `z = e^{2iα}`, so that
+  `cos²(kα) = (1 + z^k)² / (4 z^k)`. If `cos α` is transcendental the
+  cosines are multiplicatively independent. Otherwise `z` is algebraic. If
+  its height is large, the product formula gives for most primes `p` a
+  place at which `Φ_{2p}(z)` is small and the other `Φ_{2q}(z)` are not. If
+  its height is small, Dobrowolski's theorem makes the degree of `z` large,
+  many conjugates are close to the unit circle and well separated, and a
+  large sieve inequality shows that the matrix `log|1 + z_σ^p|` has large
+  rank.
 
 ## Status
 
-This is a preprint. It has not been peer reviewed. The proofs of the four
+This is a preprint. It has not been peer reviewed. The proofs of the five
 theorems of the introduction are formalized in Lean 4 in [`lean/`](lean/):
 the angular rank theorem and the rank–height theorem with no hypothesis,
 the main theorem with the Szemerédi–Trotter theorem and Freiman's lemma as
-hypotheses, and the theorem for rational directions with Freiman's lemma
-as a hypothesis, since mathlib contains neither. For point sets with rational
+hypotheses, the theorem for rational directions with Freiman's lemma as a
+hypothesis, and the theorem for equally spaced directions with
+Dobrowolski's theorem (and Freiman's lemma, for its statement on dot
+products) as hypotheses, since mathlib contains none of the three. For point sets with rational
 coordinates the formal proof of the main theorem uses only the finite
 places. The remarks other than Remark 4.4 and the examples of the
 introduction are not formalized. The scripts in
@@ -96,7 +119,7 @@ checks/   Python scripts testing statements of the paper on examples
   results/                 captured outputs of the five scripts
   README.md                what each script tests and what it does not
 lean/     Lean 4 / mathlib formalization of the proofs of Theorems 1.1 to
-          1.4 (see lean/README.md)
+          1.5 (see lean/README.md)
 ```
 
 ## Reproducing

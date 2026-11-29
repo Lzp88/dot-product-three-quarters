@@ -1,7 +1,7 @@
 # Lean 4 formalization
 
 This directory contains a Lean 4 / mathlib formalization of the proofs of the
-four theorems of the introduction of the paper.
+five theorems of the introduction of the paper.
 
 * **Theorem 1.2** (the angular rank theorem) is proved with no hypothesis.
 * **Theorem 1.1** (`|Λ(P)| ≥ c |P|^{3/4}`) is proved from two classical
@@ -14,6 +14,12 @@ four theorems of the introduction of the paper.
   value, in particular for such integer points, then
   `|Λ(P)| ≥ c |P| / log(2X)`, with `c = (log 3)/960`) is proved from
   Freiman's lemma alone; the Szemerédi–Trotter theorem is not used.
+* **Theorem 1.5** (equally spaced directions: for `D ≥ 2` and
+  `0 < Dα ≤ π/6` the multiplicative rank of the cosines `cos(kα)`,
+  `1 ≤ k < D`, is at least `c D / log⁶(2D)`) is proved from Dobrowolski's
+  theorem on the Mahler measure of an algebraic integer, which is not
+  available in mathlib and is taken as a hypothesis. Its consequence for
+  dot products also uses Freiman's lemma.
 
 Everything else is proved here, including Auerbach's lemma, the two local
 theorems (Theorems 4.1 and 4.2) and the specialization lemma (Lemma 4.3).
@@ -58,6 +64,22 @@ def DistinctDotProductsRationalDirections : Prop :=
       (∀ p ∈ P, ∃ (a b : ℤ) (s : ℝ), 0 ≤ s ∧ p = (s * (a : ℝ), s * (b : ℝ)) ∧
         |(a : ℝ)| ≤ B ∧ |(b : ℝ)| ≤ B) →
       c * (P.card : ℝ) ≤ ((dotSet P).card : ℝ) * Real.log (2 * B)
+
+/-- Dobrowolski's theorem, in a weak form (in `EquallySpacedDefs.lean`). -/
+def DobrowolskiBound : Prop :=
+  ∃ b : ℝ, 0 < b ∧ ∀ f : ℤ[X], f.Monic → Irreducible f → f ≠ X →
+    (∀ n : ℕ, 0 < n → ¬ f ∣ X ^ n - 1) →
+    b / Real.log (2 * (f.natDegree : ℝ)) ^ 3 ≤
+      (f.map (Int.castRingHom ℂ)).logMahlerMeasure
+
+/-- Theorem 1.5 of the paper (equally spaced directions), from Dobrowolski's
+theorem. -/
+def EquallySpacedRank : Prop :=
+  DobrowolskiBound →
+    ∃ c : ℝ, 0 < c ∧ ∀ (D : ℕ) (α : ℝ), 2 ≤ D → 0 < (D : ℝ) * α →
+      (D : ℝ) * α ≤ Real.pi / 6 →
+      c * (D : ℝ) / Real.log (2 * (D : ℝ)) ^ 6 ≤
+        (mulRank (equallySpacedCosines D α) : ℝ)
 ```
 
 Here `dirX a b` and `dirY a b` are the coordinates of the unit vector in the
@@ -66,8 +88,15 @@ direction of the integer vector `(a, b)`. The file also contains
 coordinates) and `RationalSlopeBound` (Remark 4.4: `n ≤ 420 ρ²` for
 directions of rational slope), and `DistinctDotProductsInteger`, a weaker
 form of Theorem 1.3 for integer points with an additional factor
-`log(2|P|)`, which was proved first. `AngularRank/Verify.lean` proves the
-seven propositions:
+`log(2|P|)`, which was proved first. In the last statement
+`equallySpacedCosines D α` is the set of the numbers `cos (k α)`,
+`1 ≤ k < D`, and `logMahlerMeasure` is mathlib's logarithmic Mahler measure;
+the hypothesis says that a nonzero algebraic integer of degree `d` which is
+not a root of unity has Mahler measure at least `exp (b / log³ (2d))`. The
+file also contains `EquallySpacedDotProducts`, the statement of Theorem 1.5
+on dot products: `h` points with positive radii on each of `D` equally
+spaced rays give at least `h + c h D / log⁶ (2D)` dot products.
+`AngularRank/Verify.lean` proves the nine propositions:
 
 | Proposition | Proof | Hypotheses |
 | --- | --- | --- |
@@ -78,6 +107,8 @@ seven propositions:
 | `Statements.RankHeightInteger` | `verified_rank_height_integer` | none |
 | `Statements.DistinctDotProductsRationalDirections` | `verified_distinct_dot_products_rational_directions` | Freiman |
 | `Statements.DistinctDotProductsInteger` | `verified_distinct_dot_products_integer` | Freiman |
+| `Statements.EquallySpacedRank` | `verified_equally_spaced_rank` | Dobrowolski |
+| `Statements.EquallySpacedDotProducts` | `verified_equally_spaced_dot_products` | Dobrowolski, Freiman |
 
 The two statements for rational directions and rational points do not use
 Section 6 or Lemma 4.3: there the finite places suffice.
@@ -168,6 +199,20 @@ Names are relative to `AngularRank`. Those of Section 5 lie further inside
 | Lemma 8.2 (weighted rank cost) | `Reduction.weighted_rank_cost` | `RankIncrements.lean`, `WeightedPalette.lean`, `WeightedRankCost.lean` |
 | Theorem 1.3 (rational directions) | `Reduction.rational_direction_sector`, `distinct_dot_products_rational_directions`, `distinct_dot_products_integer_log` | `RationalRayHeights.lean`, `RationalDirections.lean` |
 | Integer points with two logarithms (first version) | `Reduction.integer_sector_sum`, `distinct_dot_products_integer` | `IntegerPrefix.lean`, `IntegerPoints.lean` |
+| Section 9, a transcendental cosine | `EquallySpaced.mulRank_of_transcendental` | `EquallySpaced/Transcendental.lean` |
+| Lemma 9.1 (from the cosines to `K`) | `EquallySpaced.rank_placeMatrix_le` | `EquallySpaced/RankTransfer.lean` |
+| Display (34), primes in a dyadic interval | `EquallySpaced.exists_card_dyadicPrimes_ge` | `EquallySpaced/DyadicPrimes.lean` |
+| Lemma 9.2 | `EquallySpaced.norm_one_add_lt_of_pow`, `EquallySpaced.altSum_exceptional_unique` | `EquallySpaced/RootProximity.lean` |
+| Lemma 9.3 | `EquallySpaced.place_altSum_of_ne_one`, `EquallySpaced.place_altSum_private` | `EquallySpaced/PlaceTools.lean` |
+| Lemma 9.4 (private entries) | `EquallySpaced.rank_fromRows_ge_half` | `EquallySpaced/MatrixPivot.lean` |
+| Proposition 9.5 (large height) | `EquallySpaced.large_height_rank` | `EquallySpaced/LargeHeight.lean` |
+| Lemma 9.6 (denominators) | `EquallySpaced.exists_denominator_polynomial`, `EquallySpaced.sum_log_conjugate_differences_ge` | `EquallySpaced/Denominators.lean` |
+| Lemma 9.7 (separated conjugates) | `EquallySpaced.exists_separated_conjugates` | `EquallySpaced/PoissonSeparation.lean` |
+| Lemma 9.8 (large sieve) | `EquallySpaced.large_sieve` | `EquallySpaced/LargeSieve.lean` |
+| Lemma 9.9 (rank from a correlation) | `EquallySpaced.sq_inner_le_rank_mul` | `EquallySpaced/TraceRank.lean` |
+| Proposition 9.10 (small height) | `EquallySpaced.frobenius_bound`, `EquallySpaced.separated_samples_rank`, `EquallySpaced.small_height_rank` | `EquallySpaced/Frobenius.lean`, `EquallySpaced/Spectral.lean`, `EquallySpaced/SmallHeight.lean` |
+| Display (38) and the degree of a root of unity | `EquallySpaced.heightSum_ge_of_not_torsion`, `EquallySpaced.totient_le_finrank_of_isPrimitiveRoot`, `EquallySpaced.le_totient_mul` | `EquallySpaced/Dobrowolski.lean`, `EquallySpaced/Totient.lean` |
+| Theorem 1.5 | `equally_spaced_rank`, `equally_spaced_dot_products` | `EquallySpaced.lean` |
 
 ## Constants
 
@@ -181,7 +226,9 @@ of the Szemerédi–Trotter theorem and a rank bound `n ≤ K ρ²`, one gets
 Theorem 1.3 holds with `c = (log 3)/960`: in a sector with `S` points the
 proof gives `(log 3)/2 · S ≤ 20 t log(2X)`, and the choice of the sector
 costs `24`. The first version for integer points, with two logarithms, has
-`c = 1/5760`.
+`c = 1/5760`. The constant of Theorem 1.5 is not explicit: it depends on the
+constant of Dobrowolski's theorem, and several thresholds are obtained from
+asymptotic comparisons of logarithms with powers.
 
 ## Differences from the text of the paper
 
@@ -264,6 +311,32 @@ Section 8:
   increases of the dimension and the identity
   `Σ_j (h_j − h_{j+1})(j − 1) = S − h_1`.
 
+Section 9:
+
+* Dobrowolski's theorem enters through `DobrowolskiBound`, a statement about
+  monic irreducible integer polynomials. For a generator which is not an
+  algebraic integer the bound (38) comes from its denominator `n ≥ 2`.
+* The archimedean rows are indexed by the complex embeddings `K →+* ℂ`, so a
+  complex place occurs twice, and the finite rows by mathlib's
+  `FinitePlace K`; `heightSum z` is the sum of `log⁺ |z|_v` over both.
+* In Lemma 9.6 the integer `n` and the ideal `(n, nz)` of norm `n^(d-1)` are
+  taken from mathlib's file on heights of number fields. The polynomial `h`
+  is obtained from the characteristic polynomial `χ` of the multiplication
+  by `nz` on the ring of integers, through `χ(nX) = ± n^(d-1) h(X)`.
+* The double sum over the conjugates in (35) runs over all ordered pairs;
+  its diagonal terms are `Real.log 0 = 0`.
+* The formal statement of Lemma 9.7 gives `m ≤ 400 |I|`; its proof gives
+  `m ≤ 220 |I|` as in the paper. The large sieve is proved with the
+  constant `64` in place of `32`: the points near `1` are those with real
+  part greater than `3/4`, and their imaginary parts are `δ/2`-separated.
+* In Proposition 9.10 the number of entries below `-k` is bounded by a
+  constant times `S P' (e^{-k} + (log(6m³) + 3)^{-2})` under the hypothesis
+  `(log(6m³) + 3)⁶ ≤ P'`, which avoids fractional powers of `P'`.
+* The count (34) of primes in a dyadic interval follows mathlib's proof of
+  Bertrand's postulate, keeping the primes of `(n, 2n]` as a factor.
+* The statement of Theorem 1.5 on dot products is for `h` points with
+  positive radii on each ray; the set may contain other points.
+
 Section 5:
 
 * The forest stores the occupied orbits up to a finite cutoff that is
@@ -319,11 +392,12 @@ and there is no `sorry` warning.
 
 ```
 AngularRank/Statements.lean, Verify.lean, Check.lean   final statements and axiom reports
-AngularRank/Defs.lean, AssemblyDefs.lean, RealDefs.lean, MainDefs.lean, IntegerDefs.lean   definitions
+AngularRank/Defs.lean, AssemblyDefs.lean, RealDefs.lean, MainDefs.lean, IntegerDefs.lean, EquallySpacedDefs.lean   definitions
 AngularRank/Rays.lean … Reduction.lean, RationalPoints.lean, MainTheorem.lean   Sections 2 and 7
 AngularRank/Basic.lean … TwoBudgets.lean, Auerbach.lean, Spreading.lean, Forest.lean, Example.lean   Section 3
 AngularRank/Places.lean … Real.lean, Specialization*.lean, CosineRelations.lean, RationalSlopes.lean   Section 4
 AngularRank/Local*.lean, Finite*.lean   Section 5
 AngularRank/Grid*.lean, Whitney*.lean, InfinitePlaces.lean   Section 6
 AngularRank/ZeroDefectBudget.lean, Integer*.lean, RankIncrements.lean, Weighted*.lean, Rational{RayHeights,Directions}.lean   Section 8
+AngularRank/EquallySpaced.lean, EquallySpaced/*.lean   Section 9
 ```
