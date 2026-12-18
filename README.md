@@ -1,11 +1,13 @@
 # Distinct dot products and the multiplicative rank of directions
 
+[![ci](https://github.com/Lzp88/dot-product-three-quarters/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Lzp88/dot-product-three-quarters/actions/workflows/ci.yml)
 [![Paperlane Lean: builds](https://pragyaangaur.dev/paperlane/lean/Lzp88/dot-product-three-quarters.svg)](https://pragyaangaur.dev/paperlane/lean/Lzp88/dot-product-three-quarters.html)
 
 Companion repository for the paper
 
 > Zhipeng Lu, *Distinct dot products and the multiplicative rank of
-> directions* (2026). [`paper/dot_products_three_quarters.pdf`](paper/dot_products_three_quarters.pdf)
+> directions* (2026), [arXiv:2612.19107](https://arxiv.org/abs/2612.19107).
+> [`paper/dot_products_three_quarters.pdf`](paper/dot_products_three_quarters.pdf)
 
 **Main result.** For every finite `P ⊂ ℝ²`,
 
