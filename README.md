@@ -1,5 +1,7 @@
 # Distinct dot products and the multiplicative rank of directions
 
+[![Paperlane Lean: builds](https://pragyaangaur.dev/paperlane/lean/Lzp88/dot-product-three-quarters.svg)](https://pragyaangaur.dev/paperlane/lean/Lzp88/dot-product-three-quarters.html)
+
 Companion repository for the paper
 
 > Zhipeng Lu, *Distinct dot products and the multiplicative rank of
